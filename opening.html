@@ -161,7 +161,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
 const $=s=>document.querySelector(s);
 const body=document.body, st=$('#stage'), lit=$('#lit'), lens=$('#lens'), clip=$('#clip'), inner=$('#inner'), rws=$('#rws'), frame=$('#shopf');
 const TXT='META ERECTION';
-const P={v:'A5',mode:'light',font:'heavy',speed:1.4,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:420,hold:500};
+const P={v:'A5',mode:'light',font:'heavy',speed:2.2,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:300,hold:180};
 const STAR=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3Cpolygon filter='url(%23b)' points='50.0,8.0 61.2,37.6 92.8,39.1 68.1,58.9 76.5,89.4 50.0,72.0 23.5,89.4 31.9,58.9 7.2,39.1 38.8,37.6'/%3E%3C/svg%3E")`;
 const VERS=[['A1','光が上から下へ'],['A2','ガラスのレンズ → バッグ'],['A3','下から上へ閉じてロゴ'],['A4','上から下へ消える'],['A5','下から上へ閉じて、ためてロゴ'],['B1','下から上へロゴに押し込む'],['B2','星の光 → ロゴに押し込む']];
 const FF={geist:"'Geist',sans-serif",mono:"'Geist Mono',monospace",heavy:"'Archivo Black',sans-serif"};
@@ -205,7 +205,10 @@ function run(){
   const f=document.fonts?document.fonts.load(`${FW[P.font]} 100px ${FF[P.font]}`,TXT).catch(()=>{}):Promise.resolve();
   f.then(start);
 }
+let prepped=false;
+function whenShop(id,f){shopReady().then(()=>{if(id!==run_id)return;if(!prepped){prepShop();geometry();prepped=true}f()})}
 function reset(){
+  prepped=false;
   cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];run_id++;
   [lit,lens,clip].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
   lit.style.visibility='';lit.style.transformOrigin='';lens.style.opacity='0';
@@ -219,14 +222,18 @@ function reset(){
 async function start(){
   reset();
   const id=run_id;
-  await shopReady();
-  if(id!==run_id)return;
-  prepShop();geometry();
+  if(P.v==='A2'||P.v==='A4'){
+    await shopReady();
+    if(id!==run_id)return;
+    prepShop();geometry();prepped=true;
+  }else{
+    shopReady().then(()=>{if(id===run_id&&!prepped){prepShop();geometry();prepped=true}});
+  }
   if(P.v==='A2')return startA2();
   if(P.v==='A4')return startA4();
   runLight();
 }
-function showShop(){body.className=shopClass();st.classList.add('done');reveal(reduce?'now':'seq')}
+function showShop(){const id=run_id;whenShop(id,()=>{body.className=shopClass();st.classList.add('done');reveal(reduce?'now':'seq')})}
 
 /* A1・A3・B1：ピンスポット */
 function runLight(){
@@ -284,7 +291,7 @@ function setPos(pos){
 }
 /* A3：光がロゴの高さで上下から閉じ、その線からロゴが開いて、残りが順に続く */
 function closeIris(sh,id){
-  const t0=performance.now(), d=Math.max(300,560/P.speed);
+  const t0=performance.now(), d=Math.max(220,560/P.speed);
   let shown=false;
   const tick=now=>{
     if(id!==run_id)return;
@@ -292,8 +299,8 @@ function closeIris(sh,id){
     spot(LCY,Math.max(0.5,sh*(1-e)),1);
     if(!shown&&p>=(P.v==='A5'?1:0.62)){
       shown=true;
-      const go=()=>{if(id!==run_id)return;body.className=shopClass();st.classList.remove('hairon');st.classList.add('done','fx');reveal('unfold');
-        if(P.end==='loop')later(start,seqLen()+1600);};
+      const go=()=>whenShop(id,()=>{body.className=shopClass();st.classList.remove('hairon');st.classList.add('done','fx');reveal('unfold');
+        if(P.end==='loop')later(start,seqLen()+1600);});
       if(P.v==='A5'){st.classList.add('hairon');later(go,P.hold)}else go();   /* A5：閉じきって一本の線を残し、ためてからロゴ */
     }
     if(p<1)raf=requestAnimationFrame(tick);else lit.style.visibility='hidden';
@@ -426,7 +433,7 @@ const OPCSS=(()=>{const {L,U,G,C,D}=SEL;let c=`
 .op-glass ${D}::after{content:'';position:absolute;left:7%;right:7%;top:2px;height:42%;border-radius:999px 999px 40% 40%/999px 999px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
 `;for(let k=1;k<=40;k++)c+=`.op-run ${G}:nth-child(${k}),.op-run ${C}:nth-child(${k}){--d0:calc(var(--ib,0ms) + ${k-1} * var(--is,0ms))}\n`;return c})();
 const OPC=['op-pre','op-run','op-now','op-slam','op-unfold','op-glass','op-nodock','op-dnow'];
-let LW=128, LH=35, LCY=39.5, BR=null;
+let LW=128, LH=35, LCY=37, BR=null;   /* ショップ読み込み前の仮の値（v6のロゴ位置） */
 const fdoc=()=>{try{return frame.contentDocument}catch(e){return null}};
 const fhtml=()=>{const d=fdoc();return d&&d.documentElement};
 function inject(){const d=fdoc();if(!d||!d.head||d.getElementById('op-style'))return;const t=d.createElement('style');t.id='op-style';t.textContent=OPCSS;d.head.appendChild(t)}
