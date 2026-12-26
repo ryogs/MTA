@@ -86,7 +86,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
   .dark.hairon .hair,.dark .hairon .hair{filter:brightness(1.6)}
   @keyframes fl{0%{opacity:.9;transform:scaleX(.15)}100%{opacity:0;transform:scaleX(1.1)}}
   </style>
-  <iframe id="shopf" src="shop.html" title="META ERECTION shop"></iframe>
+  <iframe id="shopf" src="shop.html?v=2612261603" title="META ERECTION shop"></iframe>
   <div class="lit" id="lit" aria-hidden="true"></div>
   <div id="lens" class="glass" aria-hidden="true"><div class="clip" id="clip"><div class="inner" id="inner"><div class="rws" id="rws"></div></div></div></div>
   <div class="flash"></div>
@@ -99,7 +99,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
 const $=s=>document.querySelector(s);
 const body=document.body, st=$('#stage'), lit=$('#lit'), lens=$('#lens'), clip=$('#clip'), inner=$('#inner'), rws=$('#rws'), frame=$('#shopf');
 const TXT='META ERECTION';
-const P={v:'A5',mode:'light',font:'heavy',speed:1.4,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:420,hold:500};
+const P={v:'A5',mode:'light',font:'heavy',speed:1.4,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:420,hold:650};
 const STAR=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3Cpolygon filter='url(%23b)' points='50.0,8.0 61.2,37.6 92.8,39.1 68.1,58.9 76.5,89.4 50.0,72.0 23.5,89.4 31.9,58.9 7.2,39.1 38.8,37.6'/%3E%3C/svg%3E")`;
 const VERS=[['A1','光が上から下へ'],['A2','ガラスのレンズ → バッグ'],['A3','下から上へ閉じてロゴ'],['A4','上から下へ消える'],['A5','下から上へ閉じて、ためてロゴ'],['B1','下から上へロゴに押し込む'],['B2','星の光 → ロゴに押し込む']];
 const FF={geist:"'Geist',sans-serif",mono:"'Geist Mono',monospace",heavy:"'Archivo Black',sans-serif"};
@@ -179,12 +179,9 @@ function runLight(){
   if(reduce){showShop();return}
   void st.offsetWidth;
   st.classList.add('play');
-  if(v==='A5'){   /* 下からせり上がる部分は省き、ロゴの高さで光った状態から、閉じてMTAが開くところだけ流す */
+  if(v==='A5'){   /* 光がせり上がって閉じる部分は省き、閉じきった線からMTAが開くところだけ流す */
     lit.querySelectorAll('.r').forEach(r=>r.style.setProperty('--d','-9999ms'));
-    const id5=run_id,t5=performance.now();
-    const tk=now=>{if(id5!==run_id)return;const p=Math.min(1,(now-t5)/260);spot(LCY,sh,p*p*(3-2*p));
-      if(p<1)raf=requestAnimationFrame(tk);else later(()=>closeIris(sh,id5),240);};
-    raf=requestAnimationFrame(tk);return;
+    closeIris(sh,run_id,true);return;   /* 閉じきった一本の線の状態から始める */
   }
   const id=run_id,t0=performance.now();
   let shopped=false;
@@ -228,8 +225,8 @@ function setPos(pos){
   lit.style.webkitMaskPosition=pos;lit.style.maskPosition=pos;
 }
 /* A3：光がロゴの高さで上下から閉じ、その線からロゴが開いて、残りが順に続く */
-function closeIris(sh,id){
-  const t0=performance.now(), d=Math.max(300,560/P.speed);
+function closeIris(sh,id,instant){
+  const t0=performance.now(), d=instant?1:Math.max(300,560/P.speed);
   let shown=false;
   const tick=now=>{
     if(id!==run_id)return;
