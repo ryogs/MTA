@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 
 body{margin:0}
 *{-webkit-tap-highlight-color:transparent}
+[data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [data-tile] img,[data-card] img{transition:filter 140ms ease}
 [data-hit] img{filter:brightness(0)!important;mix-blend-mode:normal!important}
 [data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
@@ -123,7 +124,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <div style="position: relative; animation: mFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards">
 <div ref="{{rowRef}}" onScroll="{{onRow}}" aria-label="Products" style="display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 30px 19% 0; scrollbar-width: none">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="3">
-<button type="button" onClick="{{p.open}}" aria-label="{{p.aria}}" data-card="1" style="flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; background: none; border: 0; padding: 0; margin: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<button type="button" onClick="{{p.open}}" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" aria-label="{{p.aria}}" data-card="1" style="flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; background: none; border: 0; padding: 0; margin: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
 <span data-shot="1" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 50vh; min-height: 300px; will-change: transform, opacity">
 <img src="{{p.shot.src}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; max-height: 92%; object-fit: contain; filter: {{p.shot.sh}}; mix-blend-mode: {{p.shot.mb}}; pointer-events: none">
 </span>
@@ -140,13 +141,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <div style="padding: 24px 16px 0; display: flex; align-items: center; gap: 14px">
-<span aria-hidden="true" style="flex: 1; height: 1px; background: #DCDCD8; position: relative; opacity: 0; transition: opacity 500ms ease"><span ref="{{barRef}}" style="position: absolute; left: 0; top: -3.5px; width: 8px; height: 8px; will-change: transform"><span data-dot-i="1" style="display: block; width: 8px; height: 8px; border-radius: 4px; background: #0E0E0E; transform: scale(0); transform-origin: center center; transition: transform 420ms cubic-bezier(0.3, 1.6, 0.45, 1)"></span></span></span>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: #DCDCD8; position: relative; opacity: 0; transition: opacity 500ms ease"><span ref="{{barRef}}" style="position: absolute; left: 0; top: -0.5px; height: 2px; width: 100%; transform-origin: left center; will-change: transform; background: #0E0E0E"></span></span>
 </div>
 </sc-if>
 <sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4px; padding: 0 6px; animation: mFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
-<div data-tile="1" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
+<div data-tile="1" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
 <div style="position: relative; width: 100%; height: clamp(90px, calc(26vh - 20px), 150px); overflow: hidden; transform: translateZ(0)">
 <div onScroll="{{onTile}}" aria-label="{{p.aria}}" style="position: absolute; inset: 0; display: flex; overflow: hidden; touch-action: pan-y">
 <sc-for list="{{p.slides}}" as="sl" hint-placeholder-count="2">
@@ -180,9 +181,9 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </sc-for>
 </div>
-<div aria-hidden="true" style="flex: none; height: 18px; display: flex; align-items: center; justify-content: center; gap: 3px">
+<div aria-hidden="true" style="flex: none; height: 18px; display: flex; align-items: center; justify-content: center; gap: 5px">
 <sc-for list="{{segs}}" as="sg" hint-placeholder-count="3">
-<span style="width: 10px; height: 2px; border-radius: 1px; background: {{sg.bg}}"></span>
+<span style="width: {{sg.w}}; height: {{sg.h}}; border-radius: 4px; background: {{sg.bg}}; transition: width 520ms cubic-bezier(0.3, 1.8, 0.45, 1), height 520ms cubic-bezier(0.3, 1.8, 0.45, 1), background-color 200ms ease"></span>
 </sc-for>
 </div>
 <div style="flex: none; display: flex; flex-direction: column; align-items: center; text-align: center">
@@ -333,7 +334,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <sc-if value="{{showVBar}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; right: 5px; top: {{vTop}}; bottom: 116px; width: 2px; z-index: 16; pointer-events: none; opacity: 0; transition: opacity 500ms ease">
 <span style="position: absolute; left: 0.5px; top: 0; bottom: 0; width: 1px; background: #DCDCD8"></span>
-<span ref="{{vBarRef}}" style="position: absolute; left: -3px; top: 0; width: 8px; height: 8px; will-change: transform"><span data-dot-i="1" style="display: block; width: 8px; height: 8px; border-radius: 4px; background: #0E0E0E; transform: scale(0); transform-origin: center center; transition: transform 420ms cubic-bezier(0.3, 1.6, 0.45, 1)"></span></span>
+<span ref="{{vBarRef}}" style="position: absolute; left: 0; top: 0; width: 2px; height: 100%; transform-origin: center top; transform: scaleY(0); will-change: transform; background: #0E0E0E"></span>
 </div>
 </sc-if>
 
@@ -483,7 +484,7 @@ class Component extends DCLogic {
       var max = r.scrollWidth - r.clientWidth;
       var p = max > 0 ? Math.min(1, Math.max(0, r.scrollLeft / max)) : 0;
       var n = self._n || 1;
-      b.style.transform = 'translate3d(' + (p * Math.max(0, b.parentElement.clientWidth - 8)).toFixed(1) + 'px,0,0)';
+      b.style.transform = 'scaleX(' + p + ')';
       // the centred product is full size; neighbours shrink and fade with their distance from the centre
       var cards = r.querySelectorAll('[data-card]');
       var mid = r.scrollLeft + r.clientWidth / 2;
@@ -538,7 +539,7 @@ class Component extends DCLogic {
       if (!sc || !b) return;
       var max = sc.scrollHeight - sc.clientHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, sc.scrollTop / max)) : 0;
-      b.style.transform = 'translate3d(0,' + (p * Math.max(0, b.parentElement.clientHeight - 8)).toFixed(1) + 'px,0)';
+      b.style.transform = 'scaleY(' + p + ')';
       // MTA posts: full size at the middle of the screen, smaller and fainter towards the edges
       var posts = sc.querySelectorAll('[data-post]');
       if (posts.length) {
@@ -556,28 +557,6 @@ class Component extends DCLogic {
       }
     };
     // custom bars show only while in use and fade out about 2s after the last scroll
-    // scroll dot: pops in, stretches along the scroll with speed, springs back to a circle, shrinks away when idle
-    this._pop = function (el, key, pos, axis) {
-      var d = el && el.querySelector('[data-dot-i]');
-      if (!d) return;
-      var last = self['_pl' + key];
-      self['_pl' + key] = pos;
-      var v = last == null ? 0 : Math.abs(pos - last);
-      var k = Math.min(2.4, 1 + v / 14), q = 1 / Math.sqrt(k);
-      d.style.transition = 'transform 90ms ease-out';
-      d.style.transform = axis === 'v' ? 'scale(' + q.toFixed(3) + ',' + k.toFixed(3) + ')' : 'scale(' + k.toFixed(3) + ',' + q.toFixed(3) + ')';
-      clearTimeout(self['_ps' + key]);
-      self['_ps' + key] = setTimeout(function () {
-        d.style.transition = 'transform 560ms cubic-bezier(0.3, 1.9, 0.45, 1)';
-        d.style.transform = 'scale(1)';
-      }, 110);
-      clearTimeout(self['_ph' + key]);
-      self['_ph' + key] = setTimeout(function () {
-        self['_pl' + key] = null;
-        d.style.transition = 'transform 320ms cubic-bezier(0.5, 0, 0.75, 0)';
-        d.style.transform = 'scale(0)';
-      }, 1250);
-    };
     this._flash = function (el, key) {
       if (!el) return;
       el.style.opacity = '1';
@@ -589,7 +568,7 @@ class Component extends DCLogic {
     this._onMain = function () {
       self._vUpd();
       var sc = self._sc, b = self._vbar;
-      if (sc && b && sc.scrollHeight - sc.clientHeight > 8) { self._flash(b.parentElement, 'v'); self._pop(b, 'v', sc.scrollTop, 'v'); }
+      if (sc && b && sc.scrollHeight - sc.clientHeight > 8) self._flash(b.parentElement, 'v');
     };
 
     var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
@@ -1223,11 +1202,18 @@ class Component extends DCLogic {
       return function (e) {
         var t = e && e.currentTarget, el = t && t.closest ? t.closest('[data-tile],[data-card]') : null;
         if (!el) { fn(); return; }
-        if (el.hasAttribute('data-hit')) return;
+        if (el._going) return;
+        el._going = true; clearTimeout(el._hitT);
         el.setAttribute('data-hit', '1');
-        setTimeout(function () { el.removeAttribute('data-hit'); fn(); }, 200);
+        setTimeout(function () { el._going = false; el.removeAttribute('data-hit'); fn(); }, 200);
       };
     };
+    // press and hold: the piece turns black while the finger stays on it; a scroll cancels it
+    var hitEl = function (e) { var t = e && e.currentTarget; return t && t.closest ? t.closest('[data-tile],[data-card]') : null; };
+    var hitDown = function (e) { var el = hitEl(e); if (!el) return; clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
+    var hitOff = function (e) { var el = hitEl(e); if (!el || el._going) return; clearTimeout(el._hitT); el.removeAttribute('data-hit'); };
+    var hitUp = function (e) { var el = hitEl(e); if (!el) return; setTimeout(function () { if (!el._going) { clearTimeout(el._hitT); el.removeAttribute('data-hit'); } }, 350); };
+    var noMenu = function (e) { e.preventDefault(); };
     var go = function (screen, extra) {
       return function () {
         self.setState(Object.assign({ screen: screen, sheet: '', toast: '', menu: false, menuPage: '', ccyOpen: false, catOpen: false }, extra || {}));
@@ -1327,7 +1313,7 @@ class Component extends DCLogic {
     var onRow = function (e) {
       var el = e.currentTarget;
       self._upd();
-      if (self._bar) { self._flash(self._bar.parentElement, 'h'); if (self._row) self._pop(self._bar, 'h', self._row.scrollLeft, 'h'); }
+      if (self._bar) self._flash(self._bar.parentElement, 'h');
       var first = el.firstElementChild;
       var step = first ? first.offsetWidth : el.clientWidth;
       var i = Math.max(0, Math.min(list.length - 1, Math.round(el.scrollLeft / step)));
@@ -1354,7 +1340,7 @@ class Component extends DCLogic {
 
     var prod = find(s.pid);
     var gallery = shots(prod);
-    var segs = gallery.map(function (g, i) { return { bg: i === s.img ? '#0E0E0E' : 'rgba(14, 14, 14, 0.18)' }; });
+    var segs = gallery.map(function (g, i) { var on = i === s.img; return { bg: on ? '#0E0E0E' : 'rgba(14, 14, 14, 0.18)', w: on ? '7px' : '10px', h: on ? '7px' : '2px' }; });
     var onGal = function (e) {
       var el = e.currentTarget;
       var i = Math.round(el.scrollLeft / el.clientWidth);
@@ -1558,7 +1544,7 @@ class Component extends DCLogic {
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
       coNote: 'お支払い：ご注文確定時に決済されます（クレジットカード / Apple Pay / Google Pay）。\n発送：ご注文確定後[0]営業日以内に発送します。\n返品・キャンセル：ご注文確定後のキャンセルは承れません。返品条件はPoliciesのReturnsをご確認ください。\n\nPayment is taken when you place the order. Orders ship within [0] business days. Orders cannot be cancelled once placed; see Returns under Policies. International orders: duties and taxes are paid by the recipient.',
       curLabel: pad(cur + 1) + ' / ' + pad(list.length),
-      rowRef: this._rowRef, barRef: this._barRef,
+      rowRef: this._rowRef, barRef: this._barRef, hitDown: hitDown, hitOff: hitOff, hitUp: hitUp, noMenu: noMenu,
       prod: prod, prodD: PATHS[prod.kind], gallery: gallery, segs: segs, hasSegs: gallery.length > 1, onGal: onGal,
       prodPrice: money(prod.price), prodCat: prod.cat.charAt(0) + prod.cat.slice(1).toLowerCase(),
       sizeHint: s.needSize && !s.size ? 'Select size' : '', sizeHintFg: '#0E0E0E',
