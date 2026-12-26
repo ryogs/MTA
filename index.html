@@ -195,7 +195,7 @@ function runLight(){
   st.classList.add('play');
   if(v==='A5'){   /* 光がせり上がって閉じる部分は省き、閉じきった線からMTAが開くところだけ流す */
     lit.querySelectorAll('.r').forEach(r=>r.style.setProperty('--d','-9999ms'));
-    kyuin(sh,run_id);return;   /* ロゴの高さで光ってから、キュイーンと加速して閉じる */
+    kyuin(sh,run_id,true);return;   /* 文字の帯は出さず、線がキュイーンと飛び出してロゴが開く */
   }
   const id=run_id,t0=performance.now();
   let shopped=false;
@@ -257,7 +257,13 @@ function closeIris(sh,id,instant){
   raf=requestAnimationFrame(tick);
 }
 /* A5：光の帯が一瞬見えて、加速しながら上下から潰れ、横に引き伸ばされて一本の線に。線が飛び出し、火花が走ってロゴが開く */
-function kyuin(sh,id){
+function kyuin(sh,id,noText){
+  if(noText){
+    lit.style.visibility='hidden';lit.innerHTML='';
+    later(()=>{if(id!==run_id)return;st.classList.add('kyu');
+      later(()=>{if(id!==run_id)return;body.className=shopClass();st.classList.remove('kyu');st.classList.add('done','fx');reveal('unfold');},P.hold);},160);
+    return;
+  }
   const tIn=180, tHold=220, tClose=340;
   lit.style.transformOrigin=`50% ${LCY}px`;
   const t0=performance.now();
