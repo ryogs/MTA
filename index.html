@@ -179,6 +179,13 @@ function runLight(){
   if(reduce){showShop();return}
   void st.offsetWidth;
   st.classList.add('play');
+  if(v==='A5'){   /* 下からせり上がる部分は省き、ロゴの高さで光った状態から、閉じてMTAが開くところだけ流す */
+    lit.querySelectorAll('.r').forEach(r=>r.style.setProperty('--d','-9999ms'));
+    const id5=run_id,t5=performance.now();
+    const tk=now=>{if(id5!==run_id)return;const p=Math.min(1,(now-t5)/260);spot(LCY,sh,p*p*(3-2*p));
+      if(p<1)raf=requestAnimationFrame(tk);else later(()=>closeIris(sh,id5),240);};
+    raf=requestAnimationFrame(tk);return;
+  }
   const id=run_id,t0=performance.now();
   let shopped=false;
   const tick=now=>{

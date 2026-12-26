@@ -14,6 +14,11 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 @media (min-width:520px){#frame{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:36px;box-shadow:0 0 0 1px rgba(14,14,14,.08),0 30px 80px rgba(14,14,14,.18)}}
 
 body{margin:0}
+*{-webkit-tap-highlight-color:transparent}
+[data-tile] img,[data-card] img{transition:filter 140ms ease}
+[data-hit] img{filter:brightness(0)!important;mix-blend-mode:normal!important}
+[data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
+[data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
 a{color:#0E0E0E}a:hover{color:#6A6A66}
 @keyframes mFadeIn{from{opacity:0}to{opacity:1}}
 button[data-press]{transition:transform 420ms cubic-bezier(0.3,1.45,0.45,1)}
@@ -123,7 +128,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <img src="{{p.shot.src}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; max-height: 92%; object-fit: contain; filter: {{p.shot.sh}}; mix-blend-mode: {{p.shot.mb}}; pointer-events: none">
 </span>
 <span data-cap="1" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; will-change: opacity">
-<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span>{{p.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span><span data-nm="1">{{p.name}}</span></span>
 <span style="color: #6A6A66">{{p.price}}</span>
 </span>
 </button>
@@ -135,13 +140,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <div style="padding: 24px 16px 0; display: flex; align-items: center; gap: 14px">
-<span aria-hidden="true" style="flex: 1; height: 1px; background: #DCDCD8; position: relative; opacity: 0; transition: opacity 500ms ease"><span ref="{{barRef}}" style="position: absolute; left: 0; top: -0.5px; height: 2px; width: 100%; transform-origin: left center; will-change: transform; background: #0E0E0E"></span></span>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: #DCDCD8; position: relative; opacity: 0; transition: opacity 500ms ease"><span ref="{{barRef}}" style="position: absolute; left: 0; top: -3.5px; width: 8px; height: 8px; will-change: transform"><span data-dot-i="1" style="display: block; width: 8px; height: 8px; border-radius: 4px; background: #0E0E0E; transform: scale(0); transform-origin: center center; transition: transform 420ms cubic-bezier(0.3, 1.6, 0.45, 1)"></span></span></span>
 </div>
 </sc-if>
 <sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4px; padding: 0 6px; animation: mFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
-<div style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
+<div data-tile="1" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
 <div style="position: relative; width: 100%; height: clamp(90px, calc(26vh - 20px), 150px); overflow: hidden; transform: translateZ(0)">
 <div onScroll="{{onTile}}" aria-label="{{p.aria}}" style="position: absolute; inset: 0; display: flex; overflow: hidden; touch-action: pan-y">
 <sc-for list="{{p.slides}}" as="sl" hint-placeholder-count="2">
@@ -152,7 +157,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <button type="button" onClick="{{p.open}}" style="margin-top: 6px; padding: 0 2px 22px; border: 0; background: none; text-align: center; color: #0E0E0E; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer">
-<span style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span>{{p.name}}</span>
+<span style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span><span data-nm="1">{{p.name}}</span></span>
 <span style="font-size: 11px; font-weight: 400; line-height: 1.25; color: #6A6A66; font-variant-numeric: tabular-nums">{{p.priceCode}}</span>
 </button>
 </div>
@@ -164,9 +169,9 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 
 <sc-if value="{{isProduct}}" hint-placeholder-val="{{ false }}">
 <main style="height: 100%; box-sizing: border-box; padding: 14px 16px 20px; display: flex; flex-direction: column">
-<div style="flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px"><h2 style="margin: 0; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">{{prod.name}}</h2><span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">{{pieceLine}}</span></div>
-<button type="button" onClick="{{openBag}}" aria-label="{{bagAria}}" style="flex: none; height: 44px; min-width: 44px; margin: -4px -4px 0 0; padding: 0; border-radius: 22px; border: 0; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; font: 500 11px 'Geist', sans-serif; font-variant-numeric: tabular-nums; color: #0E0E0E; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 H20 V20.5 H4 Z M8.5 8.5 V7.5 A3.5 3.5 0 0 1 15.5 7.5 V8.5" fill="none" stroke="#0E0E0E" stroke-width="1.3" stroke-linejoin="round"></path></svg></button>
+<div style="flex: none; position: relative; display: flex; justify-content: center; align-items: flex-start; padding: 0 48px">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-top: 4px"><h2 style="margin: 0; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">{{prod.name}}</h2><span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">{{pieceLine}}</span></div>
+<button type="button" onClick="{{openBag}}" aria-label="{{bagAria}}" style="position: absolute; right: -4px; top: -4px; flex: none; height: 44px; min-width: 44px; margin: 0; padding: 0; border-radius: 22px; border: 0; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; font: 500 11px 'Geist', sans-serif; font-variant-numeric: tabular-nums; color: #0E0E0E; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 H20 V20.5 H4 Z M8.5 8.5 V7.5 A3.5 3.5 0 0 1 15.5 7.5 V8.5" fill="none" stroke="#0E0E0E" stroke-width="1.3" stroke-linejoin="round"></path></svg></button>
 </div>
 <div onScroll="{{onGal}}" aria-label="Images" style="flex: 1; min-height: 0; margin: 0 -16px; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none">
 <sc-for list="{{gallery}}" as="g" hint-placeholder-count="3">
@@ -180,8 +185,8 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <span style="width: 10px; height: 2px; border-radius: 1px; background: {{sg.bg}}"></span>
 </sc-for>
 </div>
-<div style="flex: none; display: flex; flex-direction: column; align-items: flex-start">
-<div style="align-self: stretch; height: 100px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="align-self: stretch; height: 100px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center">
 <sc-if value="{{showInfo}}" hint-placeholder-val="{{ true }}">
 <span style="font: 400 9px/1.4 'Geist', sans-serif; color: #6A6A66">Information</span>
 <p tabindex="0" style="margin: 0 0 6px; width: 100%; max-height: 80px; overflow-y: auto; scrollbar-width: none; font: 500 13px/1.2 'Geist', sans-serif; letter-spacing: -0.01em; white-space: pre-line; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); padding-bottom: 14px; box-sizing: border-box">{{infoText}}</p>
@@ -196,7 +201,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <div aria-hidden="true" style="height: 6px; flex: none"></div>
 </sc-if>
 </div>
-<div style="align-self: stretch; display: flex; align-items: center; gap: 2px; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">
+<div style="align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 2px; padding-left: 12px; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">
 <span>{{prodPrice}}</span>
 <button type="button" onClick="{{openCur}}" aria-haspopup="listbox" aria-expanded="{{ccyExpanded}}" aria-label="{{ccyAria}}" style="height: 36px; padding: 0 6px; border: 0; background: none; display: flex; align-items: center; gap: 4px; font: inherit; letter-spacing: inherit; color: #8A8A86; cursor: pointer">{{ccy}}<svg width="7" height="8" viewBox="0 0 7 8" aria-hidden="true" style="transform: {{ccyTri}}; transition: transform 420ms cubic-bezier(0.3, 1.45, 0.45, 1)"><path d="M0 0 L7 4 L0 8 Z" fill="#8A8A86"></path></svg></button>
 </div>
@@ -328,7 +333,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <sc-if value="{{showVBar}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; right: 5px; top: {{vTop}}; bottom: 116px; width: 2px; z-index: 16; pointer-events: none; opacity: 0; transition: opacity 500ms ease">
 <span style="position: absolute; left: 0.5px; top: 0; bottom: 0; width: 1px; background: #DCDCD8"></span>
-<span ref="{{vBarRef}}" style="position: absolute; left: 0; top: 0; width: 2px; height: 100%; transform-origin: center top; transform: scaleY(0); will-change: transform; background: #0E0E0E"></span>
+<span ref="{{vBarRef}}" style="position: absolute; left: -3px; top: 0; width: 8px; height: 8px; will-change: transform"><span data-dot-i="1" style="display: block; width: 8px; height: 8px; border-radius: 4px; background: #0E0E0E; transform: scale(0); transform-origin: center center; transition: transform 420ms cubic-bezier(0.3, 1.6, 0.45, 1)"></span></span>
 </div>
 </sc-if>
 
@@ -478,7 +483,7 @@ class Component extends DCLogic {
       var max = r.scrollWidth - r.clientWidth;
       var p = max > 0 ? Math.min(1, Math.max(0, r.scrollLeft / max)) : 0;
       var n = self._n || 1;
-      b.style.transform = 'scaleX(' + p + ')';
+      b.style.transform = 'translate3d(' + (p * Math.max(0, b.parentElement.clientWidth - 8)).toFixed(1) + 'px,0,0)';
       // the centred product is full size; neighbours shrink and fade with their distance from the centre
       var cards = r.querySelectorAll('[data-card]');
       var mid = r.scrollLeft + r.clientWidth / 2;
@@ -533,7 +538,7 @@ class Component extends DCLogic {
       if (!sc || !b) return;
       var max = sc.scrollHeight - sc.clientHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, sc.scrollTop / max)) : 0;
-      b.style.transform = 'scaleY(' + p + ')';
+      b.style.transform = 'translate3d(0,' + (p * Math.max(0, b.parentElement.clientHeight - 8)).toFixed(1) + 'px,0)';
       // MTA posts: full size at the middle of the screen, smaller and fainter towards the edges
       var posts = sc.querySelectorAll('[data-post]');
       if (posts.length) {
@@ -551,6 +556,28 @@ class Component extends DCLogic {
       }
     };
     // custom bars show only while in use and fade out about 2s after the last scroll
+    // scroll dot: pops in, stretches along the scroll with speed, springs back to a circle, shrinks away when idle
+    this._pop = function (el, key, pos, axis) {
+      var d = el && el.querySelector('[data-dot-i]');
+      if (!d) return;
+      var last = self['_pl' + key];
+      self['_pl' + key] = pos;
+      var v = last == null ? 0 : Math.abs(pos - last);
+      var k = Math.min(2.4, 1 + v / 14), q = 1 / Math.sqrt(k);
+      d.style.transition = 'transform 90ms ease-out';
+      d.style.transform = axis === 'v' ? 'scale(' + q.toFixed(3) + ',' + k.toFixed(3) + ')' : 'scale(' + k.toFixed(3) + ',' + q.toFixed(3) + ')';
+      clearTimeout(self['_ps' + key]);
+      self['_ps' + key] = setTimeout(function () {
+        d.style.transition = 'transform 560ms cubic-bezier(0.3, 1.9, 0.45, 1)';
+        d.style.transform = 'scale(1)';
+      }, 110);
+      clearTimeout(self['_ph' + key]);
+      self['_ph' + key] = setTimeout(function () {
+        self['_pl' + key] = null;
+        d.style.transition = 'transform 320ms cubic-bezier(0.5, 0, 0.75, 0)';
+        d.style.transform = 'scale(0)';
+      }, 1250);
+    };
     this._flash = function (el, key) {
       if (!el) return;
       el.style.opacity = '1';
@@ -562,7 +589,7 @@ class Component extends DCLogic {
     this._onMain = function () {
       self._vUpd();
       var sc = self._sc, b = self._vbar;
-      if (sc && b && sc.scrollHeight - sc.clientHeight > 8) self._flash(b.parentElement, 'v');
+      if (sc && b && sc.scrollHeight - sc.clientHeight > 8) { self._flash(b.parentElement, 'v'); self._pop(b, 'v', sc.scrollTop, 'v'); }
     };
 
     var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
@@ -1192,6 +1219,15 @@ class Component extends DCLogic {
     var self = this;
     var s = this.state;
     var set = function (o) { return function () { self.setState(o); }; };
+    var hit = function (fn) {
+      return function (e) {
+        var t = e && e.currentTarget, el = t && t.closest ? t.closest('[data-tile],[data-card]') : null;
+        if (!el) { fn(); return; }
+        if (el.hasAttribute('data-hit')) return;
+        el.setAttribute('data-hit', '1');
+        setTimeout(function () { el.removeAttribute('data-hit'); fn(); }, 200);
+      };
+    };
     var go = function (screen, extra) {
       return function () {
         self.setState(Object.assign({ screen: screen, sheet: '', toast: '', menu: false, menuPage: '', ccyOpen: false, catOpen: false }, extra || {}));
@@ -1291,7 +1327,7 @@ class Component extends DCLogic {
     var onRow = function (e) {
       var el = e.currentTarget;
       self._upd();
-      if (self._bar) self._flash(self._bar.parentElement, 'h');
+      if (self._bar) { self._flash(self._bar.parentElement, 'h'); if (self._row) self._pop(self._bar, 'h', self._row.scrollLeft, 'h'); }
       var first = el.firstElementChild;
       var step = first ? first.offsetWidth : el.clientWidth;
       var i = Math.max(0, Math.min(list.length - 1, Math.round(el.scrollLeft / step)));
@@ -1313,7 +1349,7 @@ class Component extends DCLogic {
         catLabel: p.cat ? p.cat.charAt(0) + p.cat.slice(1).toLowerCase() : '',
         slides: shots(p),
         multi: true,
-        dots: p.imgs.map(function (v, i) { return { bg: i === 0 ? '#0E0E0E' : 'rgba(14, 14, 14, 0.22)' }; }), aria: p.id + ' ' + p.name, open: go('product', { pid: p.id, size: '', img: 0, acc: '', needSize: false, added: false }) };
+        dots: p.imgs.map(function (v, i) { return { bg: i === 0 ? '#0E0E0E' : 'rgba(14, 14, 14, 0.22)' }; }), aria: p.id + ' ' + p.name, open: hit(go('product', { pid: p.id, size: '', img: 0, acc: '', needSize: false, added: false })) };
     });
 
     var prod = find(s.pid);
