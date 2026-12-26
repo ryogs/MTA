@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 
 body{margin:0}
 *{-webkit-tap-highlight-color:transparent}
+html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:linear-gradient(to bottom,rgba(255,255,255,0),#FFFFFF 8px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [data-slot]::after{content:attr(data-no);position:absolute;left:50%;top:50%;height:86%;max-width:96%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0.92);background:#0E0E0E;color:#FFFFFF;font:500 10px 'Geist',sans-serif;letter-spacing:0.04em;display:flex;align-items:flex-end;justify-content:flex-start;padding:7px 8px;box-sizing:border-box;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
 [data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -339,7 +340,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-if>
 
 <sc-if value="{{showFade}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; z-index: 15; pointer-events: none; background: linear-gradient(to top, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent)"></div>
+<div data-fade="1" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; z-index: 15; pointer-events: none; background: linear-gradient(to top, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent)"></div>
 </sc-if>
 
 
@@ -464,6 +465,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </template>
 <script type="text/plain" id="logic">
+if (/[?&]cut4/.test(location.search)) document.documentElement.classList.add('cut4');
 class Component extends DCLogic {
   constructor(props) {
     super(props);

@@ -99,7 +99,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
   @keyframes fl{0%{opacity:.9;transform:scaleX(.15)}100%{opacity:0;transform:scaleX(1.1)}}
   </style>
   <iframe id="shopf" src="about:blank" title="META ERECTION shop"></iframe>
-  <script>document.getElementById('shopf').src='shop.html?t='+Date.now();</script>
+  <script>document.getElementById('shopf').src='shop.html?t='+Date.now()+location.search.replace(/^\?/,'&');</script>
   <div class="lit" id="lit" aria-hidden="true"></div>
   <div id="lens" class="glass" aria-hidden="true"><div class="clip" id="clip"><div class="inner" id="inner"><div class="rws" id="rws"></div></div></div></div>
   <div class="flash"></div>
