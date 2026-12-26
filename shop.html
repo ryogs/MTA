@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 
 body{margin:0}
 *{-webkit-tap-highlight-color:transparent}
+[data-fade][data-full="1"]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:rgba(255,255,255,0.55)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important}
 html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:linear-gradient(to bottom,rgba(255,255,255,0),#FFFFFF 8px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [data-slot]::after{content:attr(data-no);position:absolute;left:50%;top:50%;height:86%;max-width:96%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0.92);background:#0E0E0E;color:#FFFFFF;font:500 10px 'Geist',sans-serif;letter-spacing:0.04em;display:flex;align-items:flex-end;justify-content:flex-start;padding:7px 8px;box-sizing:border-box;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
@@ -340,7 +341,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-if>
 
 <sc-if value="{{showFade}}" hint-placeholder-val="{{ false }}">
-<div data-fade="1" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; z-index: 15; pointer-events: none; background: linear-gradient(to top, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent)"></div>
+<div data-fade="1" data-full="{{fadeFull}}" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; z-index: 15; pointer-events: none; background: linear-gradient(to top, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent)"></div>
 </sc-if>
 
 
@@ -473,7 +474,7 @@ class Component extends DCLogic {
     var demo = [{ key: 'd1', id: 'ME-02', size: 'M' }, { key: 'd2', id: 'ME-04', size: 'L' }];
     var screen = st === 'size' ? 'product' : (st === 'bag' || st === 'menu' || st === 'policies') ? 'index' : st === 'intro' ? 'open' : st;
     this.state = {
-      screen: screen, ccy: 'JPY', saved: [], view: 'grid', cur: 0, cat: 'ALL', pid: 'ME-01', size: '', img: 0, acc: '', info: 'policies', pol: '01',
+      screen: screen, ccy: 'JPY', saved: [], view: 'scroll', cur: 0, cat: 'ALL', pid: 'ME-01', size: '', img: 0, acc: '', info: 'policies', pol: '01',
       sheet: st === 'size' ? 'size' : st === 'bag' ? 'bag' : '',
       menu: st === 'menu' || st === 'policies', menuPage: st === 'policies' ? 'policies' : '',
       bag: st === 'bag' || st === 'checkout' ? demo : [],
@@ -1553,7 +1554,7 @@ class Component extends DCLogic {
         self.setState({ ccyOpen: true, catOpen: false, sheet: '', toast: '', ccyAt: 'top: ' + Math.round(r.bottom - root.top + 4) + 'px; left: ' + Math.round(r.left - root.left) + 'px' });
       }, currencies: currencies, ccy: ccy.code, sym: ccy.sym, ccyAria: 'Currency: ' + ccy.code + '. Change currency',
       cats: cats, products: products, dock: dock,
-      viewBtns: viewBtns, isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
+      viewBtns: viewBtns, fadeFull: screen === 'index' && s.view === 'grid' ? '1' : '0', isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
       rowPrev: rowStep(-1), rowNext: rowStep(1),
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
       coNote: 'お支払い：ご注文確定時に決済されます（クレジットカード / Apple Pay / Google Pay）。\n発送：ご注文確定後[0]営業日以内に発送します。\n返品・キャンセル：ご注文確定後のキャンセルは承れません。返品条件はPoliciesのReturnsをご確認ください。\n\nPayment is taken when you place the order. Orders ship within [0] business days. Orders cannot be cancelled once placed; see Returns under Policies. International orders: duties and taxes are paid by the recipient.',
