@@ -86,6 +86,16 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
   .hair{position:absolute;left:50%;top:var(--lcy,39px);width:var(--lw,128px);height:1px;margin-top:-.5px;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,#8E8E8A 25%,#C9C9C5 50%,#8E8E8A 75%,transparent);opacity:0;transform:translateX(-50%) scaleX(.2);transition:opacity .2s,transform .2s}
   .hairon .hair{opacity:1;transform:translateX(-50%) scaleX(1);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
   .dark.hairon .hair,.dark .hairon .hair{filter:brightness(1.6)}
+  /* キュイーン：光が加速して一本に潰れ、線が飛び出し、火花が走る */
+  .kyu .hair{opacity:1;animation:hairShot 460ms cubic-bezier(.2,1.5,.3,1) forwards}
+  @keyframes hairShot{0%{transform:translateX(-50%) scale(0,4)}45%{transform:translateX(-50%) scale(1.7,2)}100%{transform:translateX(-50%) scale(1,1)}}
+  .spark{position:absolute;left:50%;top:var(--lcy,39px);width:calc(var(--lw,128px) * 1.9);height:3px;margin-top:-1.5px;z-index:6;pointer-events:none;transform:translateX(-50%);overflow:hidden;opacity:0}
+  .spark::before{content:'';position:absolute;inset:0 auto 0 0;width:30%;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(14,14,14,.35) 40%,#0E0E0E 82%,transparent);transform:translateX(-110%)}
+  .kyu .spark{opacity:1;animation:sparkOut 120ms ease 300ms forwards}
+  .kyu .spark::before{animation:zip 300ms cubic-bezier(.7,0,.25,1) forwards}
+  @keyframes zip{to{transform:translateX(345%)}}
+  @keyframes sparkOut{to{opacity:0}}
+  .dark .spark::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.4) 40%,#FFFFFF 82%,transparent)}
   @keyframes fl{0%{opacity:.9;transform:scaleX(.15)}100%{opacity:0;transform:scaleX(1.1)}}
   </style>
   <iframe id="shopf" src="about:blank" title="META ERECTION shop"></iframe>
@@ -94,6 +104,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
   <div id="lens" class="glass" aria-hidden="true"><div class="clip" id="clip"><div class="inner" id="inner"><div class="rws" id="rws"></div></div></div></div>
   <div class="flash"></div>
   <div class="hair"></div>
+  <div class="spark"></div>
 </div>
 
 
@@ -102,7 +113,7 @@ body.shop{--amb:#FFFFFF;--ui:#0E0E0E;--line:#E6E6E2}
 const $=s=>document.querySelector(s);
 const body=document.body, st=$('#stage'), lit=$('#lit'), lens=$('#lens'), clip=$('#clip'), inner=$('#inner'), rws=$('#rws'), frame=$('#shopf');
 const TXT='META ERECTION';
-const P={v:'A5',mode:'light',font:'heavy',speed:1.4,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:420,hold:650};
+const P={v:'A5',mode:'light',font:'heavy',speed:1.4,spot:6,wd:0.68,lh:0.9,stripe:'off',end:'shop',star:64,stars:'5',srows:'1',dur:420,hold:520};
 const STAR=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3Cpolygon filter='url(%23b)' points='50.0,8.0 61.2,37.6 92.8,39.1 68.1,58.9 76.5,89.4 50.0,72.0 23.5,89.4 31.9,58.9 7.2,39.1 38.8,37.6'/%3E%3C/svg%3E")`;
 const VERS=[['A1','光が上から下へ'],['A2','ガラスのレンズ → バッグ'],['A3','下から上へ閉じてロゴ'],['A4','上から下へ消える'],['A5','下から上へ閉じて、ためてロゴ'],['B1','下から上へロゴに押し込む'],['B2','星の光 → ロゴに押し込む']];
 const FF={geist:"'Geist',sans-serif",mono:"'Geist Mono',monospace",heavy:"'Archivo Black',sans-serif"};
@@ -149,7 +160,7 @@ function run(){
 function reset(){
   cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];run_id++;
   [lit,lens,clip].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
-  lit.style.visibility='';lit.style.transformOrigin='';lens.style.opacity='0';
+  lit.style.visibility='';lit.style.transformOrigin='';lit.style.transform='';lens.style.opacity='0';
   ['maskImage','webkitMaskImage','maskSize','webkitMaskSize','maskRepeat','webkitMaskRepeat','maskPosition','webkitMaskPosition'].forEach(k=>lit.style[k]='');
   body.className=P.mode+(body.classList.contains('open')?' open':'');
   const vc={B1:'up',B2:'up b2',A2:'a2',A3:'a3',A5:'a3',A4:'a4'}[P.v]||'';
@@ -184,7 +195,7 @@ function runLight(){
   st.classList.add('play');
   if(v==='A5'){   /* 光がせり上がって閉じる部分は省き、閉じきった線からMTAが開くところだけ流す */
     lit.querySelectorAll('.r').forEach(r=>r.style.setProperty('--d','-9999ms'));
-    closeIris(sh,run_id,true);return;   /* 閉じきった一本の線の状態から始める */
+    kyuin(sh,run_id);return;   /* ロゴの高さで光ってから、キュイーンと加速して閉じる */
   }
   const id=run_id,t0=performance.now();
   let shopped=false;
@@ -242,6 +253,28 @@ function closeIris(sh,id,instant){
       if(P.v==='A5'){st.classList.add('hairon');later(go,P.hold)}else go();   /* A5：閉じきって一本の線を残し、ためてからロゴ */
     }
     if(p<1)raf=requestAnimationFrame(tick);else lit.style.visibility='hidden';
+  };
+  raf=requestAnimationFrame(tick);
+}
+/* A5：光の帯が一瞬見えて、加速しながら上下から潰れ、横に引き伸ばされて一本の線に。線が飛び出し、火花が走ってロゴが開く */
+function kyuin(sh,id){
+  const tIn=180, tHold=220, tClose=340;
+  lit.style.transformOrigin=`50% ${LCY}px`;
+  const t0=performance.now();
+  let closed=false;
+  const tick=now=>{
+    if(id!==run_id)return;
+    const t=now-t0;
+    if(t<tIn){const p=t/tIn;spot(LCY,sh*(0.85+0.15*p),p);raf=requestAnimationFrame(tick);return}
+    if(t<tIn+tHold){spot(LCY,sh,1);raf=requestAnimationFrame(tick);return}
+    const p=Math.min(1,(t-tIn-tHold)/tClose), e=p*p*p*p;            /* だんだん速く：最後の一瞬で一気に閉じる */
+    spot(LCY,Math.max(0.5,sh*(1-e)),1);
+    lit.style.transform=`scaleX(${1+0.45*e})`;
+    if(p<1){raf=requestAnimationFrame(tick);return}
+    if(closed)return;closed=true;
+    lit.style.visibility='hidden';lit.style.transform='';
+    st.classList.add('kyu');
+    later(()=>{if(id!==run_id)return;body.className=shopClass();st.classList.remove('kyu');st.classList.add('done','fx');reveal('unfold');},P.hold);
   };
   raf=requestAnimationFrame(tick);
 }
