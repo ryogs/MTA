@@ -21,8 +21,10 @@ body{margin:0}
 [data-fade][data-full="1"],[data-fade][data-full="2"]{background:rgba(255,255,255,0.55)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important}
 html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:linear-gradient(to bottom,rgba(255,255,255,0),#FFFFFF 8px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-[data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:var(--hw,auto);height:var(--hh,86%);aspect-ratio:var(--ha,1);max-width:100%;max-height:100%;transform:translate(calc(-50% + var(--hx,0px)),calc(-50% + var(--hy,0px))) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
-[data-hit] [data-slot]::after{opacity:1;transform:translate(calc(-50% + var(--hx,0px)),calc(-50% + var(--hy,0px))) scale(1)}
+[data-slot]{container-type:size}
+[data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:min(92cqw,92cqh);height:min(92cqw,92cqh);transform:translate(-50%,-50%) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
+[data-shot][data-slot]::after{width:min(94vw,max(50vh,300px));height:min(94vw,max(50vh,300px))}
+[data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
 [data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
 [data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
 a{color:#0E0E0E}a:hover{color:#6A6A66}
@@ -1259,7 +1261,7 @@ class Component extends DCLogic {
         var t = e && e.currentTarget, el = t && t.closest ? t.closest('[data-tile],[data-card]') : null;
         if (!el) { fn(); return; }
         if (el._going) return;
-        el._going = true; clearTimeout(el._hitT); fitHit(el);
+        el._going = true; clearTimeout(el._hitT);
         el.setAttribute('data-hit', '1');
         setTimeout(function () { el._going = false; el.removeAttribute('data-hit'); fn(); }, 200);
       };
@@ -1277,7 +1279,7 @@ class Component extends DCLogic {
       slot.style.setProperty('--hx', (r.left + r.width / 2 - cx).toFixed(1) + 'px'); slot.style.setProperty('--hy', (r.top + r.height / 2 - (sr.top + sr.height / 2)).toFixed(1) + 'px');
     };
     var hitEl = function (e) { var t = e && e.currentTarget; return t && t.closest ? t.closest('[data-tile],[data-card]') : null; };
-    var hitDown = function (e) { var el = hitEl(e); if (!el) return; fitHit(el); clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
+    var hitDown = function (e) { var el = hitEl(e); if (!el) return; clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
     var hitOff = function (e) { var el = hitEl(e); if (!el || el._going) return; clearTimeout(el._hitT); el.removeAttribute('data-hit'); };
     var hitUp = function (e) { var el = hitEl(e); if (!el) return; setTimeout(function () { if (!el._going) { clearTimeout(el._hitT); el.removeAttribute('data-hit'); } }, 350); };
     var noMenu = function (e) { e.preventDefault(); };
