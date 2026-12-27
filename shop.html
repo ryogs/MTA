@@ -21,8 +21,8 @@ body{margin:0}
 [data-fade][data-full="1"],[data-fade][data-full="2"]{background:rgba(255,255,255,0.55)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important}
 html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:linear-gradient(to bottom,rgba(255,255,255,0),#FFFFFF 8px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-[data-slot]::after{content:attr(data-no);position:absolute;left:50%;top:50%;height:86%;max-width:96%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0.92);background:#0E0E0E;color:#FFFFFF;font:500 10px 'Geist',sans-serif;letter-spacing:0.04em;display:flex;align-items:flex-end;justify-content:flex-start;padding:7px 8px;box-sizing:border-box;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
-[data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+[data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:var(--hw,auto);height:var(--hh,86%);aspect-ratio:var(--ha,1);max-width:100%;max-height:100%;transform:translate(calc(-50% + var(--hx,0px)),calc(-50% + var(--hy,0px))) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
+[data-hit] [data-slot]::after{opacity:1;transform:translate(calc(-50% + var(--hx,0px)),calc(-50% + var(--hy,0px))) scale(1)}
 [data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
 [data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
 a{color:#0E0E0E}a:hover{color:#6A6A66}
@@ -149,7 +149,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <div ref="{{rowRef}}" onScroll="{{onRow}}" aria-label="Products" style="display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 30px 19% 0; scrollbar-width: none">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="3">
 <button type="button" onClick="{{p.open}}" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" aria-label="{{p.aria}}" data-card="1" style="flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; background: none; border: 0; padding: 0; margin: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
-<span data-shot="1" data-slot="1" data-no="{{p.noLabel}}" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 50vh; min-height: 300px; will-change: transform, opacity">
+<span data-shot="1" data-slot="1" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 50vh; min-height: 300px; will-change: transform, opacity">
 <img src="{{p.shot.src}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; max-height: 92%; object-fit: contain; filter: {{p.shot.sh}}; mix-blend-mode: {{p.shot.mb}}; pointer-events: none">
 </span>
 <span data-cap="1" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; will-change: opacity">
@@ -180,7 +180,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-if>
 <sc-if value="{{p.isTile}}" hint-placeholder-val="{{ true }}">
 <div data-tile="1" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
-<div data-slot="1" data-no="{{p.noLabel}}" style="position: relative; width: 100%; height: {{tileH}}; overflow: hidden; transform: translateZ(0)">
+<div data-slot="1" style="position: relative; width: 100%; height: {{tileH}}; overflow: hidden; transform: translateZ(0)">
 <div onScroll="{{onTile}}" aria-label="{{p.aria}}" style="position: absolute; inset: 0; display: flex; overflow: hidden; touch-action: pan-y">
 <sc-for list="{{p.slides}}" as="sl" hint-placeholder-count="2">
 <button type="button" onClick="{{p.open}}" aria-label="{{sl.alt}}" style="flex: 0 0 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; cursor: pointer">
@@ -256,10 +256,12 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <div style="flex: none; display: flex; align-items: stretch; gap: 8px; margin-top: 10px; height: 48px">
-<button type="button" data-pop="1" onClick="{{buyNow}}" style="flex: none; padding: 0 13px 0 15px; border: 0; border-radius: 0; background: #E5322D; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font: 600 14px 'Geist', sans-serif; letter-spacing: -0.01em; cursor: pointer">Go to checkout<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8 H13 M9 3.5 L13.5 8 L9 12.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<sc-if value="{{showBuy}}" hint-placeholder-val="{{ true }}">
+<button type="button" data-pop="1" onClick="{{buyNow}}" style="flex: none; padding: 0 13px 0 15px; border: 0; border-radius: 0; background: {{buyBg}}; color: {{buyInk}}; box-shadow: {{buyRing}}; display: flex; align-items: center; gap: 8px; font: 600 14px 'Geist', sans-serif; letter-spacing: -0.01em; cursor: pointer">{{buyLabel}}<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8 H13 M9 3.5 L13.5 8 L9 12.5" fill="none" stroke="{{buyInk}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</sc-if>
 <button type="button" onClick="{{add}}" disabled="{{prodSold}}" aria-label="{{addLabel}}" style="flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 0; background: {{addBg}}; color: {{addInk}}; box-shadow: {{addRing}}; display: flex; align-items: stretch; cursor: {{addCursor}}; transition: background-color 200ms ease">
 <span style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px 'Geist', sans-serif; letter-spacing: -0.01em; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #E5322D; display: {{dotShow}}"></span>{{addLabel}}</span>
-<span aria-hidden="true" style="flex: none; width: 48px; display: flex; align-items: center; justify-content: center; border-left: 1px solid {{addSep}}"><svg width="14" height="14" viewBox="0 0 16 16"><path d="{{addIcon}}" fill="none" stroke="{{addInk}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span aria-hidden="true" style="flex: none; width: 48px; display: {{addPlus}}; align-items: center; justify-content: center; border-left: 1px solid {{addSep}}"><svg width="14" height="14" viewBox="0 0 16 16"><path d="{{addIcon}}" fill="none" stroke="{{addInk}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 </button>
 </div>
 </main>
@@ -1257,14 +1259,25 @@ class Component extends DCLogic {
         var t = e && e.currentTarget, el = t && t.closest ? t.closest('[data-tile],[data-card]') : null;
         if (!el) { fn(); return; }
         if (el._going) return;
-        el._going = true; clearTimeout(el._hitT);
+        el._going = true; clearTimeout(el._hitT); fitHit(el);
         el.setAttribute('data-hit', '1');
         setTimeout(function () { el._going = false; el.removeAttribute('data-hit'); fn(); }, 200);
       };
     };
     // press and hold: the piece turns black while the finger stays on it; a scroll cancels it
+    // 黒い面を、いま見えている写真の実際の大きさと位置に合わせる
+    var fitHit = function (el) {
+      var slot = el.querySelector('[data-slot]'); if (!slot) return;
+      var sr = slot.getBoundingClientRect(), cx = sr.left + sr.width / 2, best = null;
+      slot.querySelectorAll('img').forEach(function (im) { var r = im.getBoundingClientRect(); if (r.width && cx >= r.left - 1 && cx <= r.right + 1) best = { im: im, r: r }; });
+      if (!best || !best.im.naturalWidth) return;
+      var r = best.r, k = Math.min(r.width / best.im.naturalWidth, r.height / best.im.naturalHeight);
+      var w = best.im.naturalWidth * k, h = best.im.naturalHeight * k;
+      slot.style.setProperty('--hw', w.toFixed(1) + 'px'); slot.style.setProperty('--hh', h.toFixed(1) + 'px'); slot.style.setProperty('--ha', 'auto');
+      slot.style.setProperty('--hx', (r.left + r.width / 2 - cx).toFixed(1) + 'px'); slot.style.setProperty('--hy', (r.top + r.height / 2 - (sr.top + sr.height / 2)).toFixed(1) + 'px');
+    };
     var hitEl = function (e) { var t = e && e.currentTarget; return t && t.closest ? t.closest('[data-tile],[data-card]') : null; };
-    var hitDown = function (e) { var el = hitEl(e); if (!el) return; clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
+    var hitDown = function (e) { var el = hitEl(e); if (!el) return; fitHit(el); clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
     var hitOff = function (e) { var el = hitEl(e); if (!el || el._going) return; clearTimeout(el._hitT); el.removeAttribute('data-hit'); };
     var hitUp = function (e) { var el = hitEl(e); if (!el) return; setTimeout(function () { if (!el._going) { clearTimeout(el._hitT); el.removeAttribute('data-hit'); } }, 350); };
     var noMenu = function (e) { e.preventDefault(); };
@@ -1500,7 +1513,7 @@ class Component extends DCLogic {
 
     var bagItems = s.bag.map(function (b) {
       var q = find(b.id);
-      return { id: q.id, name: q.name, size: b.size, sizeTxt: pieceNo(q), meta: pieceNo(q) + ' · ' + (/^one size$/i.test(q.size || '') ? 'One size' : 'Size ' + (q.size || '')), price: money(q.price), d: PATHS[q.kind], shot: shots(q)[0], aria: 'Remove ' + q.name, remove: function () { self.setState({ bag: self.state.bag.filter(function (x) { return x.key !== b.key; }) }); } };
+      return { id: q.id, name: q.name, size: b.size, sizeTxt: '', meta: q.archive ? 'Archive · One of one' : 'One of one', price: money(q.price), d: PATHS[q.kind], shot: shots(q)[0], aria: 'Remove ' + q.name, remove: function () { self.setState({ bag: self.state.bag.filter(function (x) { return x.key !== b.key; }) }); } };
     });
     var intl = s.region === 'intl';
     var fieldDefs = (intl ? [
@@ -1649,7 +1662,7 @@ class Component extends DCLogic {
       prodPrice: money(prod.price), prodCat: prod.cat.charAt(0) + prod.cat.slice(1).toLowerCase(),
       sizeHint: s.needSize && !s.size ? 'Select size' : '', sizeHintFg: '#0E0E0E',
       addLabel: prod.sold ? 'Sold' : (inBag(prod.id) ? 'Reserved in your Bag' : 'Add to Bag'),
-      prodSold: !!prod.sold, addBg: prod.sold ? '#EDEDEA' : (inBag(prod.id) ? '#FFFFFF' : '#0E0E0E'), addInk: prod.sold ? '#8A8A86' : (inBag(prod.id) ? '#0E0E0E' : '#FFFFFF'), addSep: prod.sold ? '#DCDCD8' : (inBag(prod.id) ? '#0E0E0E' : 'rgba(255, 255, 255, 0.28)'), addRing: !prod.sold && inBag(prod.id) ? 'inset 0 0 0 1px #0E0E0E' : 'none', addIcon: prod.sold ? 'M3 8 H13' : (inBag(prod.id) ? 'M3 8.5 L6.5 12 L13 4.5' : 'M8 2 V14 M2 8 H14'), addFg: prod.sold ? '#8A8A86' : '#0E0E0E', addCursor: prod.sold ? 'default' : 'pointer',
+      prodSold: !!prod.sold, addBg: prod.sold ? '#EDEDEA' : (inBag(prod.id) ? '#FFFFFF' : '#0E0E0E'), addInk: prod.sold ? '#8A8A86' : (inBag(prod.id) ? '#0E0E0E' : '#FFFFFF'), addSep: prod.sold ? '#DCDCD8' : (inBag(prod.id) ? '#0E0E0E' : 'rgba(255, 255, 255, 0.28)'), addRing: !prod.sold && inBag(prod.id) ? 'inset 0 0 0 1px #0E0E0E' : 'none', addIcon: prod.sold ? '' : (inBag(prod.id) ? 'M3 8.5 L6.5 12 L13 4.5' : 'M8 2 V14 M2 8 H14'), addFg: prod.sold ? '#8A8A86' : '#0E0E0E', addCursor: prod.sold ? 'default' : 'pointer',
       dotShow: (prod.sold || inBag(prod.id)) ? 'block' : 'none',
       pieceLine: pieceNo(prod) + (prod.archive ? ' · Archive' : '') + ' · 1 of 1 · ' + (/^one size$/i.test(prod.size) ? 'One size' : 'Size ' + prod.size),
       infoText: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]\n\n' + accData.map(function (a) { return a.key.charAt(0) + a.key.slice(1).toLowerCase() + '\n' + a.body; }).join('\n\n'),
@@ -1658,7 +1671,7 @@ class Component extends DCLogic {
       total: money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
       sizes: sizes, sizeCols: sizeList.length, sizeNote: 'Measurements are listed under Size & Fit.',
       tShot: (function () { var t = s.tItem ? find(s.tItem.id) : prod; return shots(t)[0]; })(),
-      tMeta: (function () { if (!s.tItem) return ''; var t = find(s.tItem.id); return t.name + ' · ' + pieceNo(t); })(),
+      tMeta: (function () { if (!s.tItem) return ''; var t = find(s.tItem.id); return t.name; })(),
       toggleSum: function () { self.setState({ sumOpen: !self.state.sumOpen }); },
       sumExpanded: s.sumOpen ? 'true' : 'false', sumRows: s.sumOpen ? '1fr' : '0fr', sumRot: s.sumOpen ? 'rotate(180deg)' : 'none',
       sumShots: s.bag.slice(0, 3).map(function (b) { return shots(find(b.id))[0]; }),
@@ -1666,7 +1679,7 @@ class Component extends DCLogic {
       express: express, expCols: express.length, regions: regions, pays: pays,
       shipName: intl ? 'International shipping' : '国内配送',
       payLabel: 'Place order · ' + money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
-      sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#EFEFF1', pinfoSh: s.pinfo ? '0 6px 16px rgba(14, 14, 14, 0.18)' : 'inset 0 0 0 0.5px rgba(14, 14, 14, 0.06)', pinfoIcon: s.pinfo ? 'M4 4 L12 12 M12 4 L4 12' : 'M8 6.8 V12.6', pinfoDot: s.pinfo ? '0' : '1', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(90deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
+      sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, addPlus: prod.sold ? 'none' : 'flex', showBuy: !prod.sold || s.bag.length > 0, buyLabel: prod.sold ? 'Checkout · ' + s.bag.length : 'Go to checkout', buyBg: prod.sold ? '#FFFFFF' : '#E5322D', buyInk: prod.sold ? '#0E0E0E' : '#FFFFFF', buyRing: prod.sold ? 'inset 0 0 0 1px #0E0E0E' : 'none', pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#EFEFF1', pinfoSh: s.pinfo ? '0 6px 16px rgba(14, 14, 14, 0.18)' : 'inset 0 0 0 0.5px rgba(14, 14, 14, 0.06)', pinfoIcon: s.pinfo ? 'M4 4 L12 12 M12 4 L4 12' : 'M8 6.8 V12.6', pinfoDot: s.pinfo ? '0' : '1', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(90deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
       infoRows: [{ label: 'DESCRIPTION', body: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]' }].concat(accData.map(function (a) { return { label: a.key, body: a.body }; })),
       acc: acc, fields: fields,
       bagItems: bagItems, bagEmpty: bagEmpty, bagCount: s.bag.length, bagCountPad: pad(s.bag.length), bagAria: 'Bag, ' + s.bag.length + ' items',
