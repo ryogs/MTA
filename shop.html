@@ -15,6 +15,8 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 
 body{margin:0}
 *{-webkit-tap-highlight-color:transparent}
+@keyframes sheetUp{from{opacity:0;transform:translateY(40px)}}
+@keyframes bagUp{from{opacity:0;transform:translateY(14px) scale(0.96)}}
 [data-pop]:active{transform:scale(0.9)}
 [data-pop]{transition:transform 260ms cubic-bezier(0.3,1.6,0.45,1),background-color 240ms ease,box-shadow 240ms ease!important}
 @keyframes pInfo{from{opacity:0;transform:translateY(10px)}}
@@ -23,7 +25,7 @@ html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [data-slot]{container-type:size}
 [data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:min(92cqw,92cqh);height:min(92cqw,92cqh);transform:translate(-50%,-50%) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
-[data-shot][data-slot]::after{width:min(94vw,max(50vh,300px));height:min(94vw,max(50vh,300px))}
+[data-shot][data-slot]::after{width:min(calc(100vw - 98px),max(50vh,300px));height:min(calc(100vw - 98px),max(50vh,300px))}
 [data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
 [data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
 [data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
@@ -101,15 +103,15 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <sc-if value="{{isIndex}}" hint-placeholder-val="{{ false }}">
 <main style="padding-bottom: 140px">
 <div style="position: relative; z-index: 12; margin-top: -34px; padding: 0 16px; margin-bottom: 10px; display: flex; align-items: center; pointer-events: none; animation: mFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards">
-<div role="group" aria-label="View" style="pointer-events: auto; position: relative; display: flex; align-items: center; padding: 0 3px; margin-left: -2px; margin-right: auto; transform: translateY(-5.25px)">
+<div role="group" aria-label="View" onPointerDown="{{vsDown}}" onPointerMove="{{vsMove}}" onPointerUp="{{vsUp}}" onPointerCancel="{{vsUp}}" style="pointer-events: auto; touch-action: none; position: relative; display: flex; align-items: center; padding: 0 3px; margin-left: -2px; margin-right: auto; transform: translateY(-5.25px)">
 <span aria-hidden="true" style="position: absolute; left: 0; top: 50%; width: 58px; height: 32px; margin-top: -16px; border-radius: 16px; box-sizing: border-box; border: 1px solid #CFCFCB; background: rgba(255, 255, 255, 0.9)"></span>
 <span aria-hidden="true" style="position: absolute; left: 3px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: #0E0E0E; transform: translateX({{knobX}}); transition: transform 460ms cubic-bezier(0.3, 1.35, 0.45, 1)"></span>
 <sc-for list="{{viewBtns}}" as="v" hint-placeholder-count="2">
 <button type="button" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" aria-label="{{v.aria}}" style="position: relative; width: 26px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="{{v.icon}}" fill="none" stroke="{{v.fg}}" stroke-width="1.3" style="transition: stroke 240ms ease"></path></svg></button>
 </sc-for>
 </div>
-<button type="button" onClick="{{toggleCat}}" aria-haspopup="listbox" aria-expanded="{{catExpanded}}" aria-label="{{catAria}}" style="pointer-events: auto; width: 44px; height: 44px; margin-left: 0; margin-right: -4px; transform: translateY(-5.25px); padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent">
-<span style="position: relative; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.9)"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible; pointer-events: none"><circle cx="16" cy="16" r="15.5" fill="none" stroke="#CFCFCB" stroke-width="1"></circle><path d="M0.5 16 A15.5 15.5 0 0 1 31.5 16" fill="none" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="48.7 48.7" style="stroke-dashoffset: {{catDash}}; transition: stroke-dashoffset 460ms cubic-bezier(0.65, 0, 0.35, 1)"></path><path d="M0.5 16 A15.5 15.5 0 0 0 31.5 16" fill="none" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="48.7 48.7" style="stroke-dashoffset: {{catDash}}; transition: stroke-dashoffset 460ms cubic-bezier(0.65, 0, 0.35, 1)"></path></svg><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{catRot}}; transition: transform 420ms cubic-bezier(0.3, 1.45, 0.45, 1)"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#0E0E0E" stroke-width="1.8"></path></svg></span>
+<button type="button" data-pop="1" onClick="{{toggleCat}}" aria-haspopup="listbox" aria-expanded="{{catExpanded}}" aria-label="{{catAria}}" style="pointer-events: auto; height: 44px; margin-right: -2px; transform: translateY(-5.25px); padding: 0; border: 0; background: none; display: flex; align-items: center; cursor: pointer">
+<span style="height: 32px; min-width: 58px; padding: 0 10px 0 13px; box-sizing: border-box; border-radius: 16px; border: 1px solid {{catLine}}; background: {{catBg}}; color: {{catFg}}; display: flex; align-items: center; justify-content: center; gap: 7px; font: 500 10px 'Geist', sans-serif; letter-spacing: 0.12em; white-space: nowrap; transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease"><span>{{catBtnLabel}}</span><svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{catChev}}; transition: transform 360ms cubic-bezier(0.3, 1.4, 0.45, 1)"><path d="M5 9 L12 16 L19 9" fill="none" stroke="{{catFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 </button>
 </div>
 <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
@@ -123,7 +125,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <span data-lens="1" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 10px rgba(14, 14, 14, 0.14), inset 0 0 0 1px #FFFFFF, inset 0 -2px 4px rgba(14, 14, 14, 0.05); pointer-events: none; will-change: transform, width, height"></span>
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
 <sc-if value="{{c.sep}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 1px; height: 12px; align-self: center; margin: 0 4px 0 6px; background: #D6D6D2"></span></sc-if>
-<button type="button" role="option" aria-selected="{{c.pressed}}" onClick="{{c.pick}}" style="position: relative; height: 32px; padding: 0 9px; border: 0; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; font: 500 10px 'Geist', sans-serif; letter-spacing: {{c.ls}}; font-style: {{c.fs}}; text-align: left; white-space: nowrap; cursor: pointer">{{c.label}}<span style="display: {{c.supShow}}; margin-left: 3px; font: 500 8px 'Geist', sans-serif; letter-spacing: 0.04em; color: #8A8A86; transform: translateY(-3.5px); font-variant-numeric: tabular-nums">{{c.sup}}</span></button>
+<button type="button" role="option" aria-selected="{{c.pressed}}" onClick="{{c.pick}}" style="position: relative; height: 32px; padding: 0 9px; margin-left: {{c.ml}}; border: 0; border-radius: 999px; background: {{c.bg}}; box-shadow: {{c.ring}}; color: {{c.fg}}; display: flex; align-items: center; gap: 5px; font: 500 10px 'Geist', sans-serif; letter-spacing: {{c.ls}}; font-style: {{c.fs}}; text-align: left; white-space: nowrap; cursor: pointer">{{c.label}}<svg width="8" height="8" viewBox="0 0 16 16" aria-hidden="true" style="display: {{c.arrShow}}"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="{{c.fg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </sc-for>
 </div>
 </sc-if>
@@ -131,13 +133,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <sc-if value="{{showArch}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{leaveArch}}" aria-label="Back to the current collection" style="position: relative; display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); margin: 0 16px; padding: 0 0 14px; border: 0; background: none; color: #0E0E0E; cursor: pointer; animation: mFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards">
-<span aria-hidden="true" style="flex: none; width: 30px"></span>
-<span aria-hidden="true" style="flex: 1; height: 1px; background: #E2E2DE"></span>
-<span style="display: flex; align-items: baseline; gap: 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.02em">Archive</span>
-<span aria-hidden="true" style="flex: 1; height: 1px; background: #E2E2DE"></span>
-<span aria-hidden="true" style="flex: none; width: 30px; text-align: right; font: 400 10px 'Geist', sans-serif; letter-spacing: 0.06em; color: #8A8A86">Close</span>
-</button>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 0 0 18px; animation: mFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards">
+<div style="display: flex; flex-direction: column; gap: 7px">
+<h2 style="margin: 0; font: 300 30px/0.9 'Geist', sans-serif; letter-spacing: -0.035em">Archive</h2>
+<span style="font: 400 11px 'Geist', sans-serif; color: #8A8A86">Earlier pieces, kept on record.</span>
+</div>
+<button type="button" data-pop="1" onClick="{{leaveArch}}" aria-label="Back to the current collection" style="flex: none; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #0E0E0E; background: #FFFFFF; color: #0E0E0E; display: flex; align-items: center; gap: 6px; font: 500 10px 'Geist', sans-serif; letter-spacing: 0.12em; cursor: pointer"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3.5 M7.5 3.5 L3 8 L7.5 12.5" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>NOW</button>
+</div>
 </sc-if>
 <sc-if value="{{showTabs}}" hint-placeholder-val="{{ false }}">
 <div role="tablist" aria-label="Season" style="display: flex; justify-content: center; gap: 26px; padding: 0 0 4px; animation: mFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards">
@@ -429,6 +431,29 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 
 
 
+<sc-if value="{{ccySheet}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{closeCur}}" aria-label="Close currency list" tabindex="-1" style="position: absolute; inset: 0; z-index: 46; width: 100%; height: 100%; border: 0; background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: default; animation: mFadeIn 240ms ease both"></button>
+<div ref="{{curRef}}" data-sheet="1" role="dialog" aria-label="Currency" style="position: absolute; left: 10px; right: 10px; top: 64px; bottom: 10px; z-index: 47; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(14, 14, 14, 0.08), 0 18px 60px rgba(14, 14, 14, 0.18); display: flex; flex-direction: column; overflow: hidden; animation: sheetUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both">
+<div style="flex: none; height: 54px; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center">
+<span></span><span style="text-align: center; font: 600 15px 'Geist', sans-serif; letter-spacing: -0.01em">Currency</span>
+<button type="button" onClick="{{closeCur}}" style="height: 44px; padding: 0 16px 0 0; border: 0; background: none; text-align: right; font: 500 15px 'Geist', sans-serif; color: #0E0E0E; cursor: pointer">Done</button>
+</div>
+<label style="flex: none; margin: 0 14px; height: 38px; border-radius: 11px; background: #EFEFF1; display: flex; align-items: center; gap: 8px; padding: 0 12px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#8A8A86" stroke-width="1.6"></circle><path d="M11 11 L14.5 14.5" stroke="#8A8A86" stroke-width="1.6" stroke-linecap="round"></path></svg><input type="search" onInput="{{ccySearch}}" placeholder="Search" aria-label="Search currencies" autocomplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 400 16px 'Geist', sans-serif; color: #0E0E0E"></label>
+<p style="flex: none; margin: 10px 18px 4px; font: 400 11px/1.45 'Geist', sans-serif; color: #8A8A86">Prices are shown as an estimate. You are charged in Japanese yen (JPY).</p>
+<div style="flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px">
+<sc-if value="{{ccyHasSug}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 18px 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.08em; color: #8A8A86">SUGGESTED</div>
+<sc-for list="{{ccySug}}" as="cr" hint-placeholder-count="3">
+<button type="button" onClick="{{cr.pick}}" style="width: 100%; height: 50px; padding: 0 18px; border: 0; background: none; display: flex; align-items: center; gap: 10px; text-align: left; color: #0E0E0E; cursor: pointer; box-shadow: inset 18px -0.5px 0 #FFFFFF, inset 0 -0.5px 0 #E6E6E3"><span style="flex: 1; min-width: 0; font: {{cr.weight}} 15px 'Geist', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.name}}</span><span style="font: 400 13px 'Geist', sans-serif; color: #8A8A86">{{cr.tail}}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="visibility: {{cr.check}}"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</sc-for>
+</sc-if>
+<div style="padding: 18px 18px 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.08em; color: #8A8A86">ALL CURRENCIES</div>
+<sc-for list="{{ccyAll}}" as="cr" hint-placeholder-count="12">
+<button type="button" onClick="{{cr.pick}}" style="width: 100%; height: 50px; padding: 0 18px; border: 0; background: none; display: flex; align-items: center; gap: 10px; text-align: left; color: #0E0E0E; cursor: pointer; box-shadow: inset 18px -0.5px 0 #FFFFFF, inset 0 -0.5px 0 #E6E6E3"><span style="flex: 1; min-width: 0; font: {{cr.weight}} 15px 'Geist', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.name}}</span><span style="font: 400 13px 'Geist', sans-serif; color: #8A8A86">{{cr.tail}}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="visibility: {{cr.check}}"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ccyPop}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{closeCur}}" aria-label="Close currency menu" tabindex="-1" style="position: absolute; inset: 0; z-index: 46; width: 100%; height: 100%; border: 0; background: transparent; cursor: default"></button>
 <div ref="{{curRef}}" role="listbox" aria-label="Currency" onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerCancel="{{gUp}}" style="touch-action: none; position: absolute; {{curPos}}; z-index: 47; width: 228px; padding: 6px; box-sizing: border-box; border-radius: 16px; background: rgba(236, 236, 232, 0.55); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: 0 14px 40px rgba(14, 14, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(14, 14, 14, 0.05); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; transform-origin: {{curOrigin}}">
@@ -440,23 +465,24 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-if>
 
 <sc-if value="{{bagSheet}}" hint-placeholder-val="{{ false }}">
-<div ref="{{bagRef}}" role="dialog" aria-label="Bag" style="position: absolute; left: 14px; right: 14px; top: 78px; bottom: 112px; z-index: 41; border-radius: 28px; overflow: hidden; background: rgba(243, 243, 245, 0.55); backdrop-filter: blur(34px) saturate(150%); -webkit-backdrop-filter: blur(34px) saturate(150%); box-shadow: 0 0 0 0.5px rgba(14, 14, 14, 0.06), 0 18px 50px rgba(14, 14, 14, 0.10); display: flex; flex-direction: column; transform-origin: 50% 0%; animation: bagIn 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both">
+<div ref="{{bagRef}}" role="dialog" aria-label="Bag" style="position: absolute; left: 14px; right: 14px; {{bagPos}}; z-index: 41; overflow: hidden; background: #FFFFFF; border: 1px solid #0E0E0E; box-shadow: 0 24px 60px rgba(14, 14, 14, 0.16); display: flex; flex-direction: column; animation: bagUp 380ms cubic-bezier(0.22, 1.2, 0.36, 1) both">
+<div style="flex: none; height: 50px; padding: 0 6px 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0E0E0E"><span style="font: 500 12px 'Geist', sans-serif; letter-spacing: 0.14em">BAG <span style="color: #8A8A86; font-variant-numeric: tabular-nums">({{bagCount}})</span></span><button type="button" onClick="{{closeSheet}}" aria-label="Close bag" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="#0E0E0E" stroke-width="1.4" fill="none"></path></svg></button></div>
 <sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px"><p style="margin: 0; font: 500 12px 'Geist', sans-serif; letter-spacing: 0.12em; color: #0E0E0E">EMPTY</p></div>
+<div style="height: 150px; display: flex; align-items: center; justify-content: center; padding: 0 24px"><p style="margin: 0; font: 500 12px 'Geist', sans-serif; letter-spacing: 0.14em; color: #0E0E0E">EMPTY</p></div>
 </sc-if>
 <sc-if value="{{bagFull}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 0">
+<div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 16px 0">
 <sc-for list="{{bagItems}}" as="b" hint-placeholder-count="0">
-<div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 0.5px solid rgba(14, 14, 14, 0.12)">
-<span style="width: 56px; height: 72px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.55); flex: none; display: flex; align-items: center; justify-content: center"><img src="{{b.shot.thumb}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; object-fit: contain; filter: {{b.shot.shs}}; mix-blend-mode: {{b.shot.mb}}; pointer-events: none"></span>
+<div style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EAEAE6">
+<span style="width: 56px; height: 68px; border-radius: 0; overflow: hidden; background: #F4F4F6; flex: none; display: flex; align-items: center; justify-content: center"><img src="{{b.shot.thumb}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; object-fit: contain; filter: {{b.shot.shs}}; mix-blend-mode: {{b.shot.mb}}; pointer-events: none"></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font: 400 14px 'Geist', sans-serif">{{b.name}}</span><span style="font: 500 10px 'Geist', sans-serif; color: #6A6A66">{{b.meta}}</span><span style="font: 500 11px 'Geist', sans-serif">{{b.price}}</span></span>
 <button type="button" onClick="{{b.remove}}" aria-label="{{b.aria}}" style="width: 44px; height: 44px; margin-right: -12px; background: none; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="#6A6A66" stroke-width="1.3" fill="none"></path></svg></button>
 </div>
 </sc-for>
 </div>
-<div style="flex: none; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; font: 400 13px 'Geist', sans-serif"><span>Subtotal</span><span style="font-variant-numeric: tabular-nums">{{subtotal}}</span></div>
-<button type="button" onClick="{{goCheckout}}" style="height: 50px; border-radius: 25px; border: 0; background: #0E0E0E; color: #FFFFFF; font: 500 13px 'Geist', sans-serif; cursor: pointer">Checkout</button>
+<div style="flex: none; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; font: 500 14px 'Geist', sans-serif"><span style="font-size: 11px; letter-spacing: 0.14em">SUBTOTAL</span><span style="font-variant-numeric: tabular-nums">{{subtotal}}</span></div>
+<button type="button" data-pop="1" onClick="{{goCheckout}}" style="height: 50px; border-radius: 0; border: 0; background: #E5322D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 14px 'Geist', sans-serif; letter-spacing: -0.01em; cursor: pointer">Go to checkout<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8 H13 M9 3.5 L13.5 8 L9 12.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
 </sc-if>
 </div>
@@ -522,14 +548,58 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </template>
 <script type="text/plain" id="logic">
 if (/[?&]cut4/.test(location.search)) document.documentElement.classList.add('cut4');
+// ---- 通貨：場所から自動で選ぶ＋全通貨（レートはネットから、取れないときは手持ちの12通貨） ----
+var MTA_FX = { base: { JPY: 1, USD: 0.0066, EUR: 0.0061, GBP: 0.0052, CNY: 0.047, HKD: 0.051, TWD: 0.21, KRW: 9.2, SGD: 0.0087, AUD: 0.010, CAD: 0.0092, CHF: 0.0058 }, live: null, subs: [] };
+(function () {
+  try { var c = JSON.parse(localStorage.getItem('mta_fx') || 'null'); if (c && Date.now() - c.t < 12 * 3600e3) MTA_FX.live = c.rates; } catch (e) {}
+  if (!MTA_FX.live && window.fetch) {
+    fetch('https://open.er-api.com/v6/latest/JPY').then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.rates) return;
+      MTA_FX.live = j.rates;
+      try { localStorage.setItem('mta_fx', JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
+      MTA_FX.subs.forEach(function (f) { f(); });
+    }).catch(function () {});
+  }
+})();
+var MTA_EURO = 'AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC SM VA AD ME XK';
+var MTA_REGION = { JP: 'JPY', US: 'USD', GB: 'GBP', CN: 'CNY', HK: 'HKD', MO: 'MOP', TW: 'TWD', KR: 'KRW', SG: 'SGD', AU: 'AUD', NZ: 'NZD', CA: 'CAD', CH: 'CHF', LI: 'CHF',
+  TH: 'THB', MY: 'MYR', ID: 'IDR', PH: 'PHP', VN: 'VND', IN: 'INR', PK: 'PKR', BD: 'BDT', LK: 'LKR', NP: 'NPR', KH: 'KHR', MN: 'MNT', KZ: 'KZT', UZ: 'UZS',
+  AE: 'AED', SA: 'SAR', QA: 'QAR', KW: 'KWD', BH: 'BHD', OM: 'OMR', IL: 'ILS', JO: 'JOD', TR: 'TRY', GE: 'GEL', AM: 'AMD', AZ: 'AZN',
+  RU: 'RUB', UA: 'UAH', PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON', BG: 'BGN', RS: 'RSD', DK: 'DKK', SE: 'SEK', NO: 'NOK', IS: 'ISK',
+  MX: 'MXN', BR: 'BRL', AR: 'ARS', CL: 'CLP', CO: 'COP', PE: 'PEN', UY: 'UYU', ZA: 'ZAR', EG: 'EGP', NG: 'NGN', KE: 'KES', MA: 'MAD', GH: 'GHS' };
+var MTA_TZ = { 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN', 'Asia/Hong_Kong': 'HK', 'Asia/Macau': 'MO', 'Asia/Taipei': 'TW', 'Asia/Singapore': 'SG', 'Asia/Bangkok': 'TH',
+  'Asia/Kuala_Lumpur': 'MY', 'Asia/Jakarta': 'ID', 'Asia/Manila': 'PH', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA',
+  'Asia/Qatar': 'QA', 'Asia/Jerusalem': 'IL', 'Asia/Tbilisi': 'GE', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT',
+  'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE', 'Europe/Vienna': 'AT', 'Europe/Lisbon': 'PT', 'Europe/Athens': 'GR', 'Europe/Helsinki': 'FI', 'Europe/Zurich': 'CH', 'Europe/Stockholm': 'SE',
+  'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Warsaw': 'PL', 'Europe/Prague': 'CZ', 'Europe/Budapest': 'HU', 'Europe/Istanbul': 'TR', 'Europe/Moscow': 'RU', 'Europe/Kiev': 'UA', 'Europe/Kyiv': 'UA',
+  'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US',
+  'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Mexico_City': 'MX', 'America/Sao_Paulo': 'BR', 'America/Argentina/Buenos_Aires': 'AR', 'America/Santiago': 'CL', 'America/Bogota': 'CO', 'America/Lima': 'PE',
+  'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Pacific/Auckland': 'NZ', 'Africa/Johannesburg': 'ZA', 'Africa/Cairo': 'EG', 'Africa/Lagos': 'NG' };
+function mtaRegionCcy(r) { if (!r) return ''; r = String(r).toUpperCase(); return MTA_EURO.indexOf(r) !== -1 ? 'EUR' : (MTA_REGION[r] || ''); }
+function mtaDetectCcy() {
+  try { var saved = localStorage.getItem('mta_ccy'); if (saved) return saved; } catch (e) {}
+  var d = window.MTA_DATA || {};
+  var c = mtaRegionCcy(d.country);                                   // ① サーバーが分かる国（本番のWordPressで入る）
+  if (!c) { try { c = mtaRegionCcy(MTA_TZ[Intl.DateTimeFormat().resolvedOptions().timeZone]); } catch (e) {} }   // ② 端末の時間帯
+  if (!c) { try { (navigator.languages || [navigator.language]).some(function (l) { var x = mtaRegionCcy(new Intl.Locale(l).maximize().region); if (x) c = x; return !!x; }); } catch (e) {} }   // ③ 端末の言語
+  return c || 'JPY';
+}
+var MTA_CCY_NAMES = (function () { try { return new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { return null; } })();
+function mtaFmt(code, v) {
+  try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: code, currencyDisplay: 'symbol', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(v); }
+  catch (e) { return code + ' ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+}
+function mtaSym(code) { try { return mtaFmt(code, 0).replace(/[\d\s.,]/g, '') || code; } catch (e) { return code; } }
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    var me = this; MTA_FX.subs.push(function () { me.setState({ fxV: (me.state.fxV || 0) + 1 }); });
     var st = (props && props.start) || 'index';
     var demo = [{ key: 'd1', id: 'ME-02', size: 'M' }, { key: 'd2', id: 'ME-04', size: 'L' }];
     var screen = st === 'size' ? 'product' : (st === 'bag' || st === 'menu' || st === 'policies') ? 'index' : st === 'intro' ? 'open' : st;
     this.state = {
-      screen: screen, ccy: 'JPY', saved: [], view: 'grid', cur: 0, cat: 'ALL', pid: 'ME-01', size: '', img: 0, acc: '', info: 'policies', pol: '01',
+      screen: screen, ccy: mtaDetectCcy(), ccyQ: '', fxV: 0, saved: [], view: 'grid', cur: 0, cat: 'ALL', pid: 'ME-01', size: '', img: 0, acc: '', info: 'policies', pol: '01',
       sheet: st === 'size' ? 'size' : st === 'bag' ? 'bag' : '',
       menu: st === 'menu' || st === 'policies', menuPage: st === 'policies' ? 'policies' : '',
       bag: st === 'bag' || st === 'checkout' ? demo : [],
@@ -619,7 +689,7 @@ class Component extends DCLogic {
       if (!el) return;
       el.style.opacity = '1';
       clearTimeout(self['_ft' + key]);
-      self['_ft' + key] = setTimeout(function () { el.style.opacity = '0'; }, 1300);
+      self['_ft' + key] = setTimeout(function () { el.style.opacity = '0'; }, 870);
     };
     this._scRef = function (el) { self._sc = el; self._vUpd(); };
     this._vBarRef = function (el) { self._vbar = el; self._vUpd(); };
@@ -951,9 +1021,10 @@ class Component extends DCLogic {
     this._closeCur = function () {
       var c = self._curEl;
       if (!c) { self.setState({ ccyOpen: false }); return; }
-      c.style.transition = 'opacity 200ms ease-in, transform 240ms cubic-bezier(0.5, 0, 0.9, 0.4), filter 200ms ease-in';
-      c.style.opacity = '0'; c.style.filter = 'blur(4px)';
-      c.style.transform = c.getAttribute('data-inline') ? 'scale(0.5, 0.3)' : 'scale(0.7, 0.5)';
+      c.style.animation = 'none';
+      c.style.transition = 'opacity 200ms ease-in, transform 240ms cubic-bezier(0.5, 0, 0.9, 0.4)';
+      c.style.opacity = '0';
+      c.style.transform = c.getAttribute('data-sheet') ? 'translateY(40px)' : 'scale(0.7, 0.5)';
       setTimeout(function () { self.setState({ ccyOpen: false }); }, 230);
     };
 
@@ -1347,11 +1418,19 @@ class Component extends DCLogic {
       { code: 'SGD', sym: 'S$', rate: 0.0087 }, { code: 'AUD', sym: 'A$', rate: 0.010 },
       { code: 'CAD', sym: 'C$', rate: 0.0092 }, { code: 'CHF', sym: 'Fr.', rate: 0.0058 }
     ];
-    var ccy = CUR.filter(function (c) { return c.code === s.ccy; })[0] || CUR[0];
-    var money = function (jpy) {
-      var v = Math.round(jpy * ccy.rate);
-      return ccy.sym + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    };
+    var FX = MTA_FX.live || MTA_FX.base;
+    var ccyCode = FX[s.ccy] ? s.ccy : 'JPY';
+    var ccy = { code: ccyCode, sym: mtaSym(ccyCode), rate: FX[ccyCode] };
+    var money = function (jpy) { return mtaFmt(ccy.code, jpy * ccy.rate); };
+    var ccyName = function (c) { var n = ''; try { n = MTA_CCY_NAMES ? MTA_CCY_NAMES.of(c) : ''; } catch (e) {} return n && n !== c ? n : c; };
+    var pickCcy = function (c) { return function () { try { localStorage.setItem('mta_ccy', c); } catch (e) {} self.setState({ ccy: c }); clearTimeout(self._pickT); self._pickT = setTimeout(self._closeCur, 260); }; };
+    var ccyRow = function (c) { var on = c === ccy.code; return { code: c, name: ccyName(c), sym: mtaSym(c), tail: c + ' · ' + mtaSym(c), check: on ? 'visible' : 'hidden', weight: on ? '600' : '400', pick: pickCcy(c) }; };
+    var q = (s.ccyQ || '').trim().toLowerCase();
+    var allCodes = Object.keys(FX).filter(function (c) { return /^[A-Z]{3}$/.test(c); });
+    var matchQ = function (c) { return !q || c.toLowerCase().indexOf(q) !== -1 || ccyName(c).toLowerCase().indexOf(q) !== -1; };
+    var sugCodes = [mtaDetectCcy.call ? (function () { var d = window.MTA_DATA || {}; var x = mtaRegionCcy(d.country); try { x = x || mtaRegionCcy(MTA_TZ[Intl.DateTimeFormat().resolvedOptions().timeZone]); } catch (e) {} return x; })() : '', 'JPY', 'USD', 'EUR'].filter(function (c, i, a) { return c && FX[c] && a.indexOf(c) === i; });
+    var ccySug = q ? [] : sugCodes.map(ccyRow);
+    var ccyAll = allCodes.filter(matchQ).sort(function (a, b) { return ccyName(a).localeCompare(ccyName(b)); }).map(ccyRow);
     var currencies = CUR.map(function (c) {
       var on = c.code === ccy.code;
       return {
@@ -1374,8 +1453,8 @@ class Component extends DCLogic {
     var cats = catNames.map(function (c) {
       var on = s.cat === c;
       return {
-        label: c === 'ARCHIVE' ? 'Archive' : c, pressed: on ? 'true' : 'false', sep: c === 'ARCHIVE', ls: c === 'ARCHIVE' ? '0.02em' : '0.08em', fs: 'normal', sup: '', supShow: 'none',
-        bg: 'transparent', fg: c === 'ARCHIVE' && !on ? '#8A8A86' : '#0E0E0E',
+        label: c === 'ARCHIVE' ? 'ARCHIVE' : c, pressed: on ? 'true' : 'false', sep: false, ring: c === 'ARCHIVE' ? 'inset 0 0 0 1px #0E0E0E' : 'none', ml: c === 'ARCHIVE' ? '6px' : '0', arrShow: c === 'ARCHIVE' ? 'block' : 'none', ls: '0.08em', fs: 'normal', sup: '', supShow: 'none',
+        bg: c === 'ARCHIVE' && on ? '#0E0E0E' : 'transparent', fg: c === 'ARCHIVE' && on ? '#FFFFFF' : '#0E0E0E',
         pick: function () { self.setState({ cat: c, cur: 0 }); if (self._row) self._row.scrollLeft = 0; clearTimeout(self._pickT); self._pickT = setTimeout(self._closeCat, 380); }
       };
     });
@@ -1606,7 +1685,7 @@ class Component extends DCLogic {
       headerRight: screen === 'checkout' ? 'SECURE' : '',
       goOpen: go('open'), goIndex: go('index'), goInfo: go('info'), goCheckout: go('checkout'),
       placeOrder: go('done', { bag: [] }),
-      openBag: openBag, openSize: set({ sheet: 'size' }), closeSheet: this._closeSheet, bagRef: this._bagRef, scrimBg: s.sheet === 'bag' ? 'transparent' : 'rgba(14, 14, 14, 0.16)', bagFull: s.bag.length > 0,
+      openBag: openBag, openSize: set({ sheet: 'size' }), closeSheet: this._closeSheet, bagRef: this._bagRef, bagPos: screen === 'product' ? 'top: 62px; max-height: calc(100% - 140px); transform-origin: 85% 0%' : 'bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-height: calc(100% - 170px); transform-origin: 50% 100%', scrimBg: s.sheet === 'bag' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(14, 14, 14, 0.16)', bagFull: s.bag.length > 0,
       hasSheet: s.sheet !== '', sizeSheet: s.sheet === 'size', bagSheet: s.sheet === 'bag', curSheet: s.sheet === 'cur',
       menuOpen: !!s.menu, openMenu: set({ menu: true, menuPage: '', sheet: '', toast: '', ccyOpen: false }), closeMenu: this._closeMenu,
       menuRef: this._menuRef, menuScrimRef: this._menuScrimRef,
@@ -1621,7 +1700,7 @@ class Component extends DCLogic {
       }),
       catRef: this._catRef, catThumbRef: this._catThumbRef, onCat: this._onCat, onTile: this._onTile,
       catOpen: !!s.catOpen, toggleCat: s.catOpen ? this._closeCat : set({ catOpen: true, ccyOpen: false }), closeCat: this._closeCat, catPopRef: this._catPopRef,
-      catExpanded: s.catOpen ? 'true' : 'false', catRows: s.catOpen && !s.catClosing ? '1fr' : '0fr', catDash: s.catOpen && !s.catClosing ? '0' : '48.7', catRot: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catBd: s.catOpen ? '#0E0E0E' : '#CFCFCB',
+      catExpanded: s.catOpen ? 'true' : 'false', catBtnLabel: curCat === 'ARCHIVE' ? 'ARCHIVE' : curCat, catOn: !!(s.catOpen && !s.catClosing), catBg: s.catOpen && !s.catClosing ? '#0E0E0E' : 'rgba(255, 255, 255, 0.9)', catFg: s.catOpen && !s.catClosing ? '#FFFFFF' : '#0E0E0E', catLine: s.catOpen && !s.catClosing ? '#0E0E0E' : '#CFCFCB', catChev: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catRows: s.catOpen && !s.catClosing ? '1fr' : '0fr', catDash: s.catOpen && !s.catClosing ? '0' : '48.7', catRot: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catBd: s.catOpen ? '#0E0E0E' : '#CFCFCB',
       catChev: s.catOpen ? 'M6 15 L12 9 L18 15' : 'M6 9 L12 15 L18 9',
       catNow: curCat, catNowCount: pad(list.length), catAria: 'Category: ' + curCat + '. Change category',
       logoRef: this._logoRef, blurRef: this._blurRef, maskRef: this._maskRef, openMainRef: this._openMainRef,
@@ -1644,8 +1723,8 @@ class Component extends DCLogic {
         self.setState({ saved: isSaved(prod.id) ? sv.filter(function (x) { return x !== prod.id; }) : sv.concat([prod.id]) });
       },
       starFill: isSaved(prod.id) ? '#0E0E0E' : 'none', savedPressed: isSaved(prod.id) ? 'true' : 'false',
-      openCur: screen === 'product' && s.ccyOpen ? this._closeCur : set({ ccyOpen: true, pinfo: false, sheet: '', toast: '', ccyAt: '' }),
-      ccyPop: !!s.ccyOpen && screen !== 'product', ccyInline: !!s.ccyOpen && screen === 'product', showInfo: !(s.ccyOpen && screen === 'product'), ccyTri: s.ccyOpen ? 'rotate(180deg)' : 'none',
+      openCur: s.ccyOpen ? this._closeCur : set({ ccyOpen: true, ccyQ: '', pinfo: false, sheet: '', toast: '', ccyAt: '' }),
+      ccyPop: false, ccyInline: false, ccySheet: !!s.ccyOpen, ccySug: ccySug, ccyAll: ccyAll, ccyHasSug: ccySug.length > 0, ccySearch: function (e) { self.setState({ ccyQ: e.target.value }); }, showInfo: !(s.ccyOpen && screen === 'product'), ccyTri: s.ccyOpen ? 'rotate(180deg)' : 'none',
       gDown: this._gDown, gMove: this._gMove, gUp: this._gUp, tapLens: this._tapLens, closeCur: this._closeCur, curRef: this._curRef,
       ccyOpen: !!s.ccyOpen, ccyExpanded: s.ccyOpen ? 'true' : 'false', curPos: screen === 'product' ? 'bottom: 150px; left: 12px' : (s.ccyAt || 'top: 48px; right: 10px'), curOrigin: screen === 'product' ? 'bottom left' : (!s.ccyAt ? 'top right' : 'top left'),
       ccyBd: s.ccyOpen ? '#0E0E0E' : '#CFCFCB',
@@ -1654,6 +1733,9 @@ class Component extends DCLogic {
         self.setState({ ccyOpen: true, catOpen: false, sheet: '', toast: '', ccyAt: 'top: ' + Math.round(r.bottom - root.top + 4) + 'px; left: ' + Math.round(r.left - root.left) + 'px' });
       }, currencies: currencies, ccy: ccy.code, sym: ccy.sym, ccyAria: 'Currency: ' + ccy.code + '. Change currency',
       cats: cats, products: products, dock: dock,
+      vsDown: function (e) { self._vsx = e.clientX; self._vsDone = false; },
+      vsMove: function (e) { if (self._vsx == null || self._vsDone) return; var dx = e.clientX - self._vsx; if (Math.abs(dx) < 12) return; self._vsDone = true; var v = dx > 0 ? 'scroll' : 'grid'; if (self.state.view !== v) self.setState({ view: v, cur: 0 }); },
+      vsUp: function () { self._vsx = null; },
       viewBtns: viewBtns, knobX: s.view === 'grid' ? '0px' : '26px', showArch: arch && s.screen === 'index', archCount: pad(list.length), leaveArch: function () { self.setState({ cat: 'ALL', cur: 0 }); if (self._row) self._row.scrollLeft = 0; }, tileH: arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)', fadeH: s.screen === 'index' && s.view === 'grid' ? 'max(72px, calc(100dvh - ' + (arch ? 319.5 : 291.5) + 'px - 3 * ' + (arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)') + '))' : '76px', gridItems: gridItems, seasonTabs: seasonTabs, showTabs: VARIANT === 'B' && s.screen === 'index', fadeFull: screen === 'index' && s.view === 'grid' ? (arch ? '2' : '1') : '0', isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
       rowPrev: rowStep(-1), rowNext: rowStep(1),
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
