@@ -66,11 +66,11 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <div style="height: calc(17vh - 66px); min-height: 50px"></div>
 <div style="height: 44px; margin-bottom: 10px"></div>
 <div aria-hidden="true" onDblClick="{{vidDbl}}" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0E0E0E; transform: translateZ(0); -webkit-touch-callout: none; user-select: none; -webkit-user-select: none">
-<video ref="{{mtaVidRef}}" src="/_blob/854e6c01834aecdf0c4081b4d3974d17" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" disablePictureInPicture="{{ true }}" controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1" onPause="{{mtaKeepPlaying}}" style="display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<video ref="{{mtaVidRef}}" src="{{filmSrc}}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" disablePictureInPicture="{{ true }}" controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1" onPause="{{mtaKeepPlaying}}" style="display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
 <div style="position: absolute; inset: 0"></div>
 </div>
 <div data-vc="1" style="margin-top: 8px; height: 24px; box-sizing: border-box; border: 1px solid #DCDCD8; border-radius: 4px; background: #FFFFFF; display: flex; align-items: center; gap: 2px; padding: 0 2px; font: 400 9px 'Geist', sans-serif; font-variant-numeric: tabular-nums; color: #0E0E0E; -webkit-user-select: none; user-select: none"><button type="button" data-vc-play="1" onClick="{{vcToggle}}" aria-label="Play or pause" style="flex: none; width: 22px; height: 22px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent"><svg width="8" height="8" viewBox="0 0 16 16" aria-hidden="true"><path data-vc-icon="1" d="M3.5 2 L13.5 8 L3.5 14 Z" fill="#0E0E0E"></path></svg></button><span data-vc-cur="1" style="flex: none; min-width: 20px">0:00</span><div data-vc-bar="1" onPointerDown="{{vcDown}}" onPointerMove="{{vcMove}}" onPointerUp="{{vcUp}}" onPointerCancel="{{vcUp}}" style="flex: 1; height: 22px; margin: 0 5px; display: flex; align-items: center; touch-action: none; cursor: pointer"><span style="position: relative; flex: 1; height: 2px; border-radius: 1px; background: #C9C9C5; overflow: hidden"><span data-vc-fill="1" style="position: absolute; inset: 0; border-radius: 1px; background: #0E0E0E; transform-origin: left center; transform: scaleX(0)"></span></span></div><span data-vc-dur="1" style="flex: none; min-width: 20px; text-align: right">0:00</span><button type="button" onClick="{{vcFull}}" aria-label="Full screen" style="flex: none; width: 22px; height: 22px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent"><svg width="8" height="8" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1.5 H14.5 V6.5 M14.5 1.5 L9.5 6.5 M6.5 14.5 H1.5 V9.5 M1.5 14.5 L6.5 9.5" fill="none" stroke="#0E0E0E" stroke-width="1.8"></path></svg></button></div>
-<p style="margin: 16px 0 0; font: 400 13px/1.55 'Geist', 'Hiragino Sans', 'Noto Sans JP', sans-serif; color: #0E0E0E; white-space: pre-line">[Text — credits and a few words about the film.]</p>
+<p style="margin: 16px 0 0; font: 400 13px/1.55 'Geist', 'Hiragino Sans', 'Noto Sans JP', sans-serif; color: #0E0E0E; white-space: pre-line">{{filmText}}</p>
 <div style="display: flex; justify-content: center; padding-top: 6px"><button type="button" data-like="1" onClick="{{vidLike}}" aria-pressed="{{vidPressed}}" aria-label="Like video" style="position: relative; width: 44px; height: 40px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent"><svg data-heart="1" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow: visible"><path d="M12 20.3 C12 20.3 3.6 15.1 3.6 9.3 C3.6 6.6 5.6 4.6 8.1 4.6 C9.8 4.6 11.2 5.5 12 6.9 C12.8 5.5 14.2 4.6 15.9 4.6 C18.4 4.6 20.4 6.6 20.4 9.3 C20.4 15.1 12 20.3 12 20.3 Z" fill="{{vidFill}}" stroke="{{vidStroke}}" stroke-width="1.5" stroke-linejoin="round" style="transition: fill 160ms ease, stroke 160ms ease"></path></svg></button></div>
 </div>
 
@@ -1399,7 +1399,10 @@ class Component extends DCLogic {
     var SEASON_NAME = { AW26: 'Autumn–Winter 2026', SS26: 'Spring–Summer 2026', AW25: 'Autumn–Winter 2025' };
     var ARCH = { 'ME-01': 'AW25', 'ME-02': 'AW25', 'ME-03': 'SS26', 'ME-04': 'SS26' };
     var SOLD = { 'ME-01': 1, 'ME-02': 1, 'ME-03': 1, 'ME-06': 1, 'ME-11': 1 };
-    P.forEach(function (p) { p.season = ARCH[p.id] || NOW; p.archive = !!ARCH[p.id]; if (SOLD[p.id]) p.sold = true; });
+    // 本番（WordPress）では window.MTA_DATA に商品・投稿・ページが入る。無いときは上のデモデータ
+    var D = window.MTA_DATA && window.MTA_DATA.live ? window.MTA_DATA : null;
+    if (D) P = (D.products || []).map(function (q) { return Object.assign({ size: '', imgs: [], info: [] }, q); });
+    else P.forEach(function (p) { p.season = ARCH[p.id] || NOW; p.archive = !!ARCH[p.id]; if (SOLD[p.id]) p.sold = true; });
     var VIEWS = [
       { label: 'Front', vb: '0 0 200 200', tf: '' },
       { label: 'Back', vb: '0 0 200 200', tf: 'translate(200 0) scale(-1 1)' },
@@ -1407,7 +1410,7 @@ class Component extends DCLogic {
     ];
     var LABELS = ['front', 'back', 'detail'];
     var shots = function (p) {
-      return p.imgs.map(function (src, i) { var cut = /\.png$/.test(src); var base = src.replace(/\.(png|jpg)$/, ''); return { src: base + '.webp', thumb: base + '-s.webp', alt: p.name + ', ' + (LABELS[i] || 'detail'), sh: cut ? 'drop-shadow(0 12px 14px rgba(14, 14, 14, 0.16)) drop-shadow(0 2px 3px rgba(14, 14, 14, 0.10))' : 'none', shs: cut ? 'drop-shadow(0 5px 5px rgba(14, 14, 14, 0.14))' : 'none', mb: cut ? 'normal' : 'multiply' }; });
+      return p.imgs.map(function (src, i) { var o = typeof src === 'object' ? src : null; var cut = o ? !!o.cut : /\.png$/.test(src); var base = o ? '' : src.replace(/\.(png|jpg)$/, ''); return { src: o ? o.src : base + '.webp', thumb: o ? (o.thumb || o.src) : base + '-s.webp', alt: p.name + ', ' + (LABELS[i] || 'detail'), sh: cut ? 'drop-shadow(0 12px 14px rgba(14, 14, 14, 0.16)) drop-shadow(0 2px 3px rgba(14, 14, 14, 0.10))' : 'none', shs: cut ? 'drop-shadow(0 5px 5px rgba(14, 14, 14, 0.14))' : 'none', mb: cut ? 'normal' : 'multiply' }; });
     };
     // sample rates (per 1 JPY) — placeholders until a live multi-currency plugin is connected
     var CUR = [
@@ -1439,7 +1442,7 @@ class Component extends DCLogic {
         pick: function () { self.setState({ ccy: c.code }); clearTimeout(self._pickT); self._pickT = setTimeout(self._closeCur, 380); }
       };
     });
-    var find = function (id) { for (var i = 0; i < P.length; i++) { if (P[i].id === id) return P[i]; } return P[0]; };
+    var find = function (id) { for (var i = 0; i < P.length; i++) { if (P[i].id === id) return P[i]; } return P[0] || { id: '', name: '', cat: '', price: 0, size: '', imgs: [], info: [] }; };
     var pad = function (x) { return (x < 10 ? '0' : '') + x; };
 
     var isSaved = function (id) { return s.saved.indexOf(id) !== -1; };
@@ -1447,7 +1450,7 @@ class Component extends DCLogic {
     // A: ARCHIVE is the last item of the category panel. B: a separate AW26 / ARCHIVE switch; categories filter inside either
     var arch = VARIANT === 'A' ? s.cat === 'ARCHIVE' : !!s.arch;
     var pool = P.filter(function (p) { return p.archive === arch; });
-    var catNames = ['ALL'].concat(['TOPS', 'BOTTOMS', 'OUTER', 'ACC'].filter(function (c) { return (VARIANT === 'A' ? P.filter(function (p) { return !p.archive; }) : pool).some(function (p) { return p.cat === c; }); }));
+    var catNames = ['ALL'].concat((D ? (D.cats || []) : ['TOPS', 'BOTTOMS', 'OUTER', 'ACC']).filter(function (c) { return (VARIANT === 'A' ? P.filter(function (p) { return !p.archive; }) : pool).some(function (p) { return p.cat === c; }); }));
     if (VARIANT === 'A') catNames.push('ARCHIVE');
     var match = function (p, c) { return c === 'ALL' || c === 'ARCHIVE' || (c === 'SAVED' ? isSaved(p.id) : p.cat === c); };
     var cats = catNames.map(function (c) {
@@ -1460,7 +1463,7 @@ class Component extends DCLogic {
     });
     var curCat = (s.cat === 'SAVED' && !s.saved.length) || (VARIANT === 'B' && s.cat !== 'ALL' && !pool.some(function (p) { return p.cat === s.cat; })) ? 'ALL' : s.cat;
     var list = pool.filter(function (p) { return match(p, curCat); });
-    if (arch) list.reverse();   // 入力順の下から：新しくアーカイブに入ったものが上
+    if (arch && !D) list.reverse();   // 本番はWordPress側で「新しくアーカイブに入った順」に並べて渡す   // 入力順の下から：新しくアーカイブに入ったものが上
     var seasonTabs = [{ id: false, label: NOW }, { id: true, label: 'ARCHIVE' }].map(function (t) {
       var on = arch === t.id;
       return { label: t.label, fg: on ? '#0E0E0E' : '#8A8A86', line: on ? '#0E0E0E' : 'transparent', pressed: on ? 'true' : 'false',
@@ -1543,6 +1546,12 @@ class Component extends DCLogic {
       } };
     });
     var pieceNo = function (q) { return 'No. ' + q.id.slice(3).padStart(3, '0'); };
+    // 本番：バッグの中身をWooCommerceのカートに入れて、WooCommerceの決済ページへ（KOMOJU / PayPal）
+    var toWoo = function (ids) {
+      var w = ids.map(function (id) { var q = find(id); return q.wid; }).filter(Boolean);
+      var url = D.cartUrl + encodeURIComponent(w.join(','));
+      try { (window.top || window).location.href = url; } catch (e) { window.location.href = url; }
+    };
     var inBag = function (id) { return s.bag.some(function (b) { return b.id === id; }); };
     var doAdd = function () {
       var st = self.state;
@@ -1561,6 +1570,7 @@ class Component extends DCLogic {
       var st = self.state, bag = st.bag;
       if (!prod.sold && !bag.some(function (b) { return b.id === prod.id; })) bag = bag.concat([{ key: String(Date.now()) + Math.random(), id: prod.id, size: prod.size }]);
       if (!bag.length) { self.setState({ sheet: 'bag', toast: '' }); return; }
+      if (D) { self.setState({ bag: bag }); toWoo(bag.map(function (b) { return b.id; })); return; }
       go('checkout', { bag: bag, pinfo: false })();
     };
     var accData = [
@@ -1585,6 +1595,10 @@ class Component extends DCLogic {
       { num: '03', title: 'Privacy Policy', body: '[事業者名]（以下「当店」）は、お客様の個人情報を以下のとおり取り扱います。\n\n取得する情報\n氏名、住所、電話番号、メールアドレス、注文内容、閲覧情報（Cookie等）。カード情報は決済代行会社が処理し、当店は保持しません。\n\n利用目的\n商品の発送、ご注文に関する連絡、お問い合わせへの対応、サービスの改善。ご希望の方へのお知らせの配信。\n\n第三者提供\n配送業者・決済代行会社など業務に必要な委託先を除き、法令に基づく場合のほか、同意なく第三者に提供しません。\n\n開示・訂正・削除\nご本人からの請求には、Contactの窓口で速やかに対応します。\n\nEnglish summary\nWe collect the details needed to process and ship your order and to answer enquiries. Card details are handled by our payment processor and never stored by us. We share data only with the carriers and processors needed to fulfil an order, or where the law requires. To access, correct or delete your data, write to us via Contact.' },
       { num: '04', title: 'Legal Notice', body: '特定商取引法に基づく表記\nNotice under the Act on Specified Commercial Transactions\n\n販売業者 / Seller：[名称]\n運営統括責任者 / Representative：[氏名]\n所在地 / Address：[住所]\n電話番号 / Phone：[電話番号]\nメール / Email：[メールアドレス]\n販売価格 / Prices：各商品ページに税込で表示\n商品代金以外の料金 / Other charges：送料（Shipping参照）。海外発送は関税・輸入税が別途かかります。\n支払方法 / Payment：クレジットカード、Apple Pay、Google Pay\n支払時期 / Payment timing：ご注文確定時\n引渡時期 / Delivery：ご注文確定後[0]営業日以内に発送\n返品・交換 / Returns：Returns参照' }
     ];
+    if (D && D.pages) {
+      if (D.pages.contact != null) PAGES[2].body = D.pages.contact;
+      if (D.pages.policies && D.pages.policies.length) POLICIES = D.pages.policies.map(function (r, i) { return { num: pad(i + 1), title: r.title, body: r.body }; });
+    }
     var pageData = PAGES.filter(function (p) { return p.id === s.info; })[0] || PAGES[1];
     var page = { title: pageData.title, body: pageData.body || '', hasBody: !!pageData.body, isPolicies: pageData.id === 'policies' };
     var policies = POLICIES.map(function (r) {
@@ -1657,7 +1671,7 @@ class Component extends DCLogic {
       showHeader: screen === 'index' || screen === 'info' || screen === 'checkout' || screen === 'mta',
       showDock: screen === 'index' || screen === 'info',
       isMta: screen === 'mta', goMta: this._goMta, mtaVidRef: this._mtaVidRef, mtaKeepPlaying: this._mtaKeepPlaying,
-      mtaVidDisplay: screen === 'mta' ? 'block' : 'none',
+      mtaVidDisplay: screen === 'mta' && (D ? !!(D.film && D.film.src) : true) ? 'block' : 'none',
       mtaCurrent: screen === 'mta' ? 'page' : 'false', mtaMarkFill: screen === 'mta' ? '#0E0E0E' : '#A3A39F',
       showCcyHeader: false,
       markRef: this._markRef,
@@ -1674,16 +1688,17 @@ class Component extends DCLogic {
       vidLike: self._like('v'), vidDbl: self._dblLike('v'),
       vidPressed: (s.liked || {}).v ? 'true' : 'false', vidFill: (s.liked || {}).v ? '#FF4930' : 'none', vidStroke: (s.liked || {}).v ? '#FF4930' : '#8A8A86',
       menuCur: function () { self.setState({ menu: false, menuPage: '', ccyOpen: true }); },
-      mtaPosts: [
+      hasFilm: D ? !!(D.film && D.film.src) : true, filmSrc: D && D.film ? D.film.src : '/_blob/854e6c01834aecdf0c4081b4d3974d17', filmText: D ? (D.film && D.film.text) || '' : '[Text — credits and a few words about the film.]',
+      mtaPosts: (D ? (D.posts || []) : [
         { src: '/_blob/b21088bdc89af186d7196aa928c17567', alt: 'MTA post', title: '[Post title — studio]', date: '[Date]' },
         { src: '/_blob/fe28fdc5671ab17629ad45421e4c7cc7', alt: 'MTA post', title: '[Post title — night shoot]', date: '[Date]' },
         { src: '/_blob/2925ab1166bb2988fd3e8f4b6bd10fbf', alt: 'MTA post', title: '[Post title — reference]', date: '[Date]' }
-      ].map(function (m, i) {
+      ]).map(function (m, i) {
         var on = !!(s.liked || {})[i];
         return Object.assign({}, m, { like: self._like(i), dbl: self._dblLike(i), pressed: on ? 'true' : 'false', fill: on ? '#FF4930' : 'none', stroke: on ? '#FF4930' : '#8A8A86' });
       }),
       headerRight: screen === 'checkout' ? 'SECURE' : '',
-      goOpen: go('open'), goIndex: go('index'), goInfo: go('info'), goCheckout: go('checkout'),
+      goOpen: go('open'), goIndex: go('index'), goInfo: go('info'), goCheckout: D ? function () { toWoo(self.state.bag.map(function (b) { return b.id; })); } : go('checkout'),
       placeOrder: go('done', { bag: [] }),
       openBag: openBag, openSize: set({ sheet: 'size' }), closeSheet: this._closeSheet, bagRef: this._bagRef, bagPos: screen === 'product' ? 'top: 62px; max-height: calc(100% - 140px); transform-origin: 85% 0%' : 'bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-height: calc(100% - 170px); transform-origin: 50% 100%', scrimBg: s.sheet === 'bag' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(14, 14, 14, 0.16)', bagFull: s.bag.length > 0,
       hasSheet: s.sheet !== '', sizeSheet: s.sheet === 'size', bagSheet: s.sheet === 'bag', curSheet: s.sheet === 'cur',
@@ -1764,7 +1779,7 @@ class Component extends DCLogic {
       shipName: intl ? 'International shipping' : '国内配送',
       payLabel: 'Place order · ' + money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
       sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, addPlus: prod.sold ? 'none' : 'flex', showBuy: !prod.sold || s.bag.length > 0, buyLabel: prod.sold ? 'Checkout · ' + s.bag.length : 'Go to checkout', buyBg: prod.sold ? '#FFFFFF' : '#E5322D', buyInk: prod.sold ? '#0E0E0E' : '#FFFFFF', buyRing: prod.sold ? 'inset 0 0 0 1px #0E0E0E' : 'none', pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#EFEFF1', pinfoSh: s.pinfo ? '0 6px 16px rgba(14, 14, 14, 0.18)' : 'inset 0 0 0 0.5px rgba(14, 14, 14, 0.06)', pinfoIcon: s.pinfo ? 'M4 4 L12 12 M12 4 L4 12' : 'M8 6.8 V12.6', pinfoDot: s.pinfo ? '0' : '1', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(90deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
-      infoRows: [{ label: 'DESCRIPTION', body: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]' }].concat(accData.map(function (a) { return { label: a.key, body: a.body }; })),
+      infoRows: D ? (prod.info && prod.info.length ? prod.info : []).concat(D.shipping ? [{ label: 'SHIPPING', body: D.shipping }] : []) : [{ label: 'DESCRIPTION', body: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]' }].concat(accData.map(function (a) { return { label: a.key, body: a.body }; })),
       acc: acc, fields: fields,
       bagItems: bagItems, bagEmpty: bagEmpty, bagCount: s.bag.length, bagCountPad: pad(s.bag.length), bagAria: 'Bag, ' + s.bag.length + ' items',
       coBg: bagEmpty ? '#8A8A86' : '#0E0E0E',

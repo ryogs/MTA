@@ -1,0 +1,41 @@
+<?php
+/**
+ * Every normal page (checkout, order received, policy pages…) uses this simple layout.
+ * The home page never reaches this file: functions.php shows the opening + shop instead.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class( 'mta-page' ); ?>>
+<?php wp_body_open(); ?>
+<header class="mta-top">
+	<a class="mta-back" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Back to the shop">
+		<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3.5 M7.5 3.5 L3 8 L7.5 12.5" fill="none" stroke="#0E0E0E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+	</a>
+	<a class="mta-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/app/mta-logo.png' ); ?>" alt="META ERECTION"></a>
+	<span class="mta-secure">SECURE</span>
+</header>
+<main class="mta-main">
+<?php
+while ( have_posts() ) :
+	the_post();
+	if ( ! ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() ) ) ) :
+		?>
+		<h1 class="mta-title"><?php the_title(); ?></h1>
+		<?php
+	endif;
+	the_content();
+endwhile;
+?>
+</main>
+<?php wp_footer(); ?>
+</body>
+</html>
