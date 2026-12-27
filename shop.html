@@ -188,7 +188,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <button type="button" onClick="{{p.open}}" style="margin-top: 6px; padding: 0 2px 22px; border: 0; background: none; text-align: center; color: #0E0E0E; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer">
-<span style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span><span data-nm="1">{{p.name}}</span></span>
+<span style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: block; text-align: center"><span aria-hidden="true" style="width: 5px; height: 5px; margin: 0 5px 0 0; border-radius: 50%; background: #E5322D; vertical-align: 0.18em; display: {{p.dotI}}"></span><span data-nm="1">{{p.name}}</span></span>
 <span style="font-size: 11px; font-weight: 400; line-height: 1.25; color: {{p.priceFg}}; letter-spacing: {{p.priceLs}}; font-variant-numeric: tabular-nums">{{p.priceCode}}</span>
 </button>
 </div>
@@ -203,6 +203,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <main style="height: 100%; box-sizing: border-box; padding: 10px 16px 16px; display: flex; flex-direction: column">
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between; height: 44px">
 <button type="button" onClick="{{goIndex}}" aria-label="Back to all pieces" style="width: 44px; height: 44px; margin-left: -6px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 1px solid #CFCFCB; background: rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3.5 M7.5 3.5 L3 8 L7.5 12.5" fill="none" stroke="#0E0E0E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
+<button type="button" onClick="{{toggleInfo}}" aria-expanded="{{pinfoAria}}" style="height: 44px; padding: 0; border: 0; background: none; cursor: pointer"><span style="height: 30px; padding: 0 12px 0 14px; border-radius: 15px; box-sizing: border-box; border: 1px solid {{pinfoLine}}; background: {{pinfoBg}}; color: {{pinfoFg}}; display: flex; align-items: center; gap: 7px; font: 500 12px 'Geist', sans-serif; letter-spacing: 0; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease">Information<svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true" style="transform: {{pinfoRot}}; transition: transform 300ms cubic-bezier(0.3, 1.3, 0.5, 1)"><path d="M8 2 V14 M2 8 H14" fill="none" stroke="{{pinfoFg}}" stroke-width="1.6"></path></svg></span></button>
 <button type="button" onClick="{{openBag}}" aria-label="{{bagAria}}" style="height: 40px; margin-right: -2px; padding: 0 15px 0 13px; border: 0; border-radius: 20px; background: #0E0E0E; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font: 500 13px 'Geist', sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 6px 16px rgba(14, 14, 14, 0.18); cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5 H19.5 L18.5 20.5 H5.5 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8.5 10.5 V7 A3.5 3.5 0 0 1 15.5 7 V10.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path></svg><span>{{bagCount}}</span></button>
 </div>
 <div style="flex: 1; min-height: 0; position: relative">
@@ -235,10 +236,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </sc-if>
 </div>
-<div data-segs="1" aria-hidden="true" style="flex: none; height: 16px; display: flex; align-items: center; justify-content: center; gap: 4px">
+<div aria-hidden="true" style="flex: none; height: 16px; display: flex; align-items: center; justify-content: center">
+<div data-segs="1" style="position: relative; display: flex; align-items: center; gap: 4px">
 <sc-for list="{{segs}}" as="sg" hint-placeholder-count="3">
-<span style="width: {{sg.w}}; height: {{sg.h}}; border-radius: 3px; background: {{sg.bg}}; transition: width 240ms ease-out, height 240ms ease-out, background-color 200ms ease"></span>
+<span style="width: 8px; height: 1.5px; border-radius: 1px; background: rgba(14, 14, 14, 0.2); opacity: {{sg.op}}"></span>
 </sc-for>
+<span data-gdot="1" style="position: absolute; left: 1.5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #0E0E0E; transform: translateX({{gdotX}}); will-change: transform"></span>
+</div>
 </div>
 <div style="flex: none; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-top: 4px">
 <h2 style="margin: 0; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">{{prod.name}}</h2>
@@ -247,10 +251,12 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <button type="button" onClick="{{openCur}}" aria-haspopup="listbox" aria-expanded="{{ccyExpanded}}" aria-label="{{ccyAria}}" style="height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; cursor: pointer"><span style="height: 26px; padding: 0 9px 0 11px; border-radius: 13px; box-sizing: border-box; border: 1px solid #CFCFCB; display: flex; align-items: center; gap: 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.06em; color: #0E0E0E">{{ccy}}<svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{ccyTri}}; transition: transform 300ms ease"><path d="M5 9 L12 16 L19 9" fill="none" stroke="#0E0E0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
 </div>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 8px; margin-top: 8px">
-<button type="button" onClick="{{buyNow}}" style="flex: none; height: 44px; padding: 0 14px; border: 1px solid #0E0E0E; border-radius: 0; background: none; color: #0E0E0E; font: 500 12px 'Geist', sans-serif; letter-spacing: 0.01em; cursor: pointer">Go to checkout</button>
-<button type="button" onClick="{{add}}" disabled="{{prodSold}}" style="flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: none; color: {{addFg}}; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em; white-space: nowrap; cursor: {{addCursor}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #E5322D; display: {{dotShow}}"></span>{{addLabel}}</button>
-<button type="button" onClick="{{toggleInfo}}" aria-expanded="{{pinfoAria}}" aria-label="Information" style="flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid #0E0E0E; border-radius: 0; background: {{pinfoBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 200ms ease"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="transform: {{pinfoRot}}; transition: transform 300ms cubic-bezier(0.3, 1.3, 0.5, 1)"><path d="M8 2 V14 M2 8 H14" fill="none" stroke="{{pinfoFg}}" stroke-width="1.4"></path></svg></button>
+<div style="flex: none; display: flex; align-items: stretch; gap: 8px; margin-top: 10px; height: 48px">
+<button type="button" onClick="{{buyNow}}" style="flex: none; padding: 0 16px; border: 1px solid #0E0E0E; border-radius: 0; background: #FFFFFF; color: #0E0E0E; font: 500 14px 'Geist', sans-serif; letter-spacing: -0.01em; cursor: pointer">Go to checkout</button>
+<button type="button" onClick="{{add}}" disabled="{{prodSold}}" aria-label="{{addLabel}}" style="flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 0; background: {{addBg}}; color: {{addInk}}; box-shadow: {{addRing}}; display: flex; align-items: stretch; cursor: {{addCursor}}; transition: background-color 200ms ease">
+<span style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px 'Geist', sans-serif; letter-spacing: -0.01em; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #E5322D; display: {{dotShow}}"></span>{{addLabel}}</span>
+<span aria-hidden="true" style="flex: none; width: 48px; display: flex; align-items: center; justify-content: center; border-left: 1px solid {{addSep}}"><svg width="14" height="14" viewBox="0 0 16 16"><path d="{{addIcon}}" fill="none" stroke="{{addInk}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</button>
 </div>
 </main>
 </sc-if>
@@ -1391,8 +1397,8 @@ class Component extends DCLogic {
     };
     var products = list.map(function (p) {
       return { isTile: true, isHead: false, seasonTag: '', tagShow: 'none', priceFg: p.sold ? '#0E0E0E' : '#6A6A66', priceLs: p.sold ? '0.12em' : '0',
-        dot: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'block' : 'none', id: p.id, num: p.id.slice(3), saved: isSaved(p.id), name: p.name, price: p.sold ? 'SOLD' : money(p.price), d: PATHS[p.kind], shot: shots(p)[0], alt: p.name,
-        priceCode: p.sold ? 'SOLD' : money(p.price).replace(ccy.sym, '') + ' ' + ccy.code,
+        dot: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'block' : 'none', dotI: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'inline-block' : 'none', id: p.id, num: p.id.slice(3), saved: isSaved(p.id), name: p.name, price: p.sold ? 'SOLD' : money(p.price), d: PATHS[p.kind], shot: shots(p)[0], alt: p.name,
+        priceCode: p.sold ? 'SOLD' : money(p.price),
         catLabel: p.cat ? p.cat.charAt(0) + p.cat.slice(1).toLowerCase() : '',
         slides: shots(p),
         multi: true,
@@ -1411,21 +1417,21 @@ class Component extends DCLogic {
     }
     var prod = find(s.pid);
     var gallery = shots(prod);
-    var segs = gallery.map(function (g, i) { var on = i === s.img; return { bg: on ? '#0E0E0E' : 'rgba(14, 14, 14, 0.18)', w: on ? '5px' : '8px', h: on ? '5px' : '1.5px' }; });
+    var segs = gallery.map(function (g, i) { return { op: i === s.img ? '0' : '1' }; });
     var onGal = function (e) {
       var el = e.currentTarget;
       var i = Math.round(el.scrollLeft / el.clientWidth);
       // move the dot straight in the page while the finger is swiping; save the index only once the swipe has settled,
       // so the whole page is not redrawn in the middle of the swipe
-      if (el._galI == null) el._galI = self.state.img;
-      if (i !== el._galI) {
-        el._galI = i;
-        var box = el.parentElement && el.parentElement.querySelector('[data-segs]');
-        if (box) for (var k = 0; k < box.children.length; k++) {
-          var on = k === i, c = box.children[k].style;
-          c.width = on ? '5px' : '8px'; c.height = on ? '5px' : '1.5px'; c.background = on ? '#0E0E0E' : 'rgba(14, 14, 14, 0.18)';
-        }
+      // 指の動きにそのまま合わせて丸を動かし、丸の下の線だけ消す（再描画なし）
+      var box = el.parentElement && el.parentElement.parentElement && el.parentElement.parentElement.querySelector('[data-segs]');
+      if (box) {
+        var pos = el.scrollLeft / Math.max(1, el.clientWidth), kids = box.children, n = kids.length - 1;
+        for (var k = 0; k < n; k++) kids[k].style.opacity = String(Math.min(1, Math.abs(pos - k)));
+        var dot = box.querySelector('[data-gdot]');
+        if (dot) dot.style.transform = 'translateX(' + (pos * 12).toFixed(2) + 'px)';
       }
+      el._galI = i;
       clearTimeout(self._galT);
       self._galT = setTimeout(function () { if (el._galI !== self.state.img) self.setState({ img: el._galI }); }, 180);
     };
@@ -1635,11 +1641,11 @@ class Component extends DCLogic {
       coNote: 'お支払い：ご注文確定時に決済されます（クレジットカード / Apple Pay / Google Pay）。\n発送：ご注文確定後[0]営業日以内に発送します。\n返品・キャンセル：ご注文確定後のキャンセルは承れません。返品条件はPoliciesのReturnsをご確認ください。\n\nPayment is taken when you place the order. Orders ship within [0] business days. Orders cannot be cancelled once placed; see Returns under Policies. International orders: duties and taxes are paid by the recipient.',
       curLabel: pad(cur + 1) + ' / ' + pad(list.length),
       rowRef: this._rowRef, barRef: this._barRef, hitDown: hitDown, hitOff: hitOff, hitUp: hitUp, noMenu: noMenu,
-      prod: prod, prodD: PATHS[prod.kind], gallery: gallery, segs: segs, hasSegs: gallery.length > 1, onGal: onGal,
+      prod: prod, prodD: PATHS[prod.kind], gallery: gallery, segs: segs, gdotX: (s.img * 12) + 'px', hasSegs: gallery.length > 1, onGal: onGal,
       prodPrice: money(prod.price), prodCat: prod.cat.charAt(0) + prod.cat.slice(1).toLowerCase(),
       sizeHint: s.needSize && !s.size ? 'Select size' : '', sizeHintFg: '#0E0E0E',
       addLabel: prod.sold ? 'Sold' : (inBag(prod.id) ? 'Reserved in your Bag' : 'Add to Bag'),
-      prodSold: !!prod.sold, addFg: prod.sold ? '#8A8A86' : '#0E0E0E', addCursor: prod.sold ? 'default' : 'pointer',
+      prodSold: !!prod.sold, addBg: prod.sold ? '#EDEDEA' : (inBag(prod.id) ? '#FFFFFF' : '#0E0E0E'), addInk: prod.sold ? '#8A8A86' : (inBag(prod.id) ? '#0E0E0E' : '#FFFFFF'), addSep: prod.sold ? '#DCDCD8' : (inBag(prod.id) ? '#0E0E0E' : 'rgba(255, 255, 255, 0.28)'), addRing: !prod.sold && inBag(prod.id) ? 'inset 0 0 0 1px #0E0E0E' : 'none', addIcon: prod.sold ? 'M3 8 H13' : (inBag(prod.id) ? 'M3 8.5 L6.5 12 L13 4.5' : 'M8 2 V14 M2 8 H14'), addFg: prod.sold ? '#8A8A86' : '#0E0E0E', addCursor: prod.sold ? 'default' : 'pointer',
       dotShow: (prod.sold || inBag(prod.id)) ? 'block' : 'none',
       pieceLine: pieceNo(prod) + (prod.archive ? ' · Archive' : '') + ' · 1 of 1 · ' + (/^one size$/i.test(prod.size) ? 'One size' : 'Size ' + prod.size),
       infoText: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]\n\n' + accData.map(function (a) { return a.key.charAt(0) + a.key.slice(1).toLowerCase() + '\n' + a.body; }).join('\n\n'),
@@ -1656,7 +1662,7 @@ class Component extends DCLogic {
       express: express, expCols: express.length, regions: regions, pays: pays,
       shipName: intl ? 'International shipping' : '国内配送',
       payLabel: 'Place order · ' + money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
-      sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : 'transparent', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(45deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
+      sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#FFFFFF', pinfoLine: s.pinfo ? '#0E0E0E' : '#CFCFCB', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(45deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
       infoRows: [{ label: 'DESCRIPTION', body: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]' }].concat(accData.map(function (a) { return { label: a.key, body: a.body }; })),
       acc: acc, fields: fields,
       bagItems: bagItems, bagEmpty: bagEmpty, bagCount: s.bag.length, bagCountPad: pad(s.bag.length), bagAria: 'Bag, ' + s.bag.length + ' items',
