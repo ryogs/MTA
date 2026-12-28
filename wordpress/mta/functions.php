@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.1.2' );
+define( 'MTA_VERSION', '1.1.3' );
 
 require get_template_directory() . '/inc/studio.php';
 
@@ -295,6 +295,14 @@ add_action( 'template_redirect', function () {
 		mta_render( 'soon' );
 	}
 }, 0 );
+
+/* Visitors never need the list of WordPress users (it would show login names). */
+add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {
+	if ( null === $result && preg_match( '#^/wp/v2/users#', $request->get_route() ) && ! is_user_logged_in() ) {
+		return new WP_Error( 'mta_users', 'Not available', array( 'status' => 401 ) );
+	}
+	return $result;
+}, 9, 3 );
 
 /* The public data addresses of WordPress / WooCommerce stay closed too. Payment notifications use other addresses. */
 add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {

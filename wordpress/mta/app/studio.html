@@ -160,7 +160,7 @@ function api(path, body){
       var j; try { j = JSON.parse(t); } catch (e) { j = null; }
       if (r.ok && j) return j;
       if (j && (j.code === 'rest_cookie_invalid_nonce' || j.code === 'rest_forbidden')) throw new Error('ログインの期限が切れました。ページを読み込み直してください。');
-      throw new Error(j && j.message ? j.message.replace(/<[^>]*>/g, '') : r.status === 413 ? 'ファイルが大きすぎます。' : 'サーバーにつながりませんでした（' + r.status + '）。もう一度お試しください。');
+      throw new Error(j && j.message ? j.message.replace(/<[^>]*>/g, '') : r.status === 413 ? 'ファイルが大きすぎます。' : r.status === 403 ? 'サーバーのセキュリティ設定が、この場所からの通信を止めています（403）。海外から使うときは、サーバーパネルの「REST API アクセス制限」をOFFにしてください。' : 'サーバーにつながりませんでした（' + r.status + '）。もう一度お試しください。');
     });
   }, function(){ throw new Error('通信できませんでした。電波を確認して、もう一度お試しください。'); })
   .finally(function(){ load(false); });
