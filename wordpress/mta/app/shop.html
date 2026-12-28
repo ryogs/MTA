@@ -15,7 +15,9 @@ html,body{margin:0;height:100%;background:#E9E9E6;overscroll-behavior:none}
 @media (min-width:520px){#frame{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:36px;box-shadow:0 0 0 1px rgba(14,14,14,.08),0 30px 80px rgba(14,14,14,.18)}}
 
 body{margin:0}
-*{-webkit-tap-highlight-color:transparent}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
 @keyframes sheetUp{from{opacity:0;transform:translateY(40px)}}
 @keyframes bagUp{from{opacity:0;transform:translateY(14px) scale(0.96)}}
 [data-pop]:active{transform:scale(0.9)}
@@ -24,9 +26,11 @@ body{margin:0}
 [data-fade][data-full="1"],[data-fade][data-full="2"]{background:rgba(255,255,255,0.55)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;mask-image:linear-gradient(to bottom,transparent,#000 14px)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important}
 html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(80px,calc(100dvh - 686px))!important;background:linear-gradient(to bottom,rgba(255,255,255,0),#FFFFFF 8px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 [data-tile],[data-card]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-[data-slot]{container-type:size}
-[data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:min(92cqw,92cqh);height:min(92cqw,92cqh);transform:translate(-50%,-50%) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
-[data-shot][data-slot]::after{width:min(calc(100vw - 98px),max(50vh,300px));height:min(calc(100vw - 98px),max(50vh,300px))}
+[data-slot]{container-type:size;--sq:min(98cqw,98cqh)}
+[data-shot][data-slot]{--sq:min(calc(100vw - 98px),max(50vh,300px))}
+[data-slot] img{width:calc(var(--sq) * 0.95)!important;height:calc(var(--sq) * 0.95)!important;object-fit:contain!important}
+[data-hit] [data-slot] img{opacity:0!important;transition:opacity 0s 90ms}
+[data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:var(--sq);height:var(--sq);transform:translate(-50%,-50%) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
 [data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
 [data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
 [data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
@@ -317,12 +321,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 
 <section style="border: 1px solid #0E0E0E; font: 400 14px 'Geist', sans-serif">
 <sc-for list="{{bagItems}}" as="b" hint-placeholder-count="2">
-<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E2E2DE"><img src="{{b.shot.thumb}}" alt="" decoding="async" draggable="false" style="flex: none; width: 46px; height: 52px; object-fit: contain; filter: {{b.shot.shs}}; pointer-events: none"><span style="flex: 1; min-width: 0">{{b.name}}</span><span style="font-variant-numeric: tabular-nums">{{b.price}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E2E2DE"><img src="{{b.shot.thumb}}" alt="" decoding="async" draggable="false" style="flex: none; width: 46px; height: 52px; object-fit: contain; filter: {{b.shot.shs}}; pointer-events: none"><span style="flex: 1; min-width: 0">{{b.name}}</span><span style="font-variant-numeric: tabular-nums">{{b.yen}}</span></div>
 </sc-for>
 <div style="padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 7px; font-variant-numeric: tabular-nums">
 <div style="display: flex; justify-content: space-between; color: #6A6A66"><span>Shipping to {{landName}}</span><span>{{shipping}}</span></div>
 <div style="display: {{dutyShow}}; justify-content: space-between; color: #6A6A66"><span>US import duties (prepaid)</span><span>{{duty}}</span></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px; font-weight: 500"><span>Total</span><span style="font-size: 20px; letter-spacing: -0.02em">{{total}}</span></div>
+<div style="display: {{apxShow}}; justify-content: space-between; color: #6A6A66"><span>In your currency, about</span><span>{{apx}}</span></div>
 </div>
 </section>
 
@@ -418,6 +423,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <button type="button" onClick="{{closeCur}}" style="height: 44px; padding: 0 16px 0 0; border: 0; background: none; text-align: right; font: 500 15px 'Geist', sans-serif; color: #0E0E0E; cursor: pointer">Done</button>
 </div>
 <label style="flex: none; margin: 0 14px; height: 38px; border-radius: 11px; background: #EFEFF1; display: flex; align-items: center; gap: 8px; padding: 0 12px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#8A8A86" stroke-width="1.6"></circle><path d="M11 11 L14.5 14.5" stroke="#8A8A86" stroke-width="1.6" stroke-linecap="round"></path></svg><input type="search" onInput="{{ccySearch}}" placeholder="Search" aria-label="Search currencies" autocomplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 400 16px 'Geist', sans-serif; color: #0E0E0E"></label>
+<p style="flex: none; margin: 12px 18px 4px; font: 400 12px/1.5 'Geist', sans-serif; color: #6A6A66">Prices are set in Japanese yen and converted at today’s exchange rate. Payment is made in yen.</p>
 <div style="flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px">
 <sc-if value="{{ccyHasSug}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 16px 18px 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.08em; color: #8A8A86">SUGGESTED</div>
@@ -1671,7 +1677,7 @@ class Component extends DCLogic {
 
     var bagItems = s.bag.map(function (b) {
       var q = find(b.id);
-      return { id: q.id, name: q.name, size: b.size, sizeTxt: '', meta: q.archive ? 'Archive · One of one' : 'One of one', price: money(q.price), d: PATHS[q.kind], shot: shots(q)[0], aria: 'Remove ' + q.name, remove: function () { self.setState({ bag: self.state.bag.filter(function (x) { return x.key !== b.key; }) }); } };
+      return { id: q.id, name: q.name, size: b.size, sizeTxt: '', meta: q.archive ? 'Archive · One of one' : 'One of one', price: money(q.price), yen: mtaFmt('JPY', q.price), d: PATHS[q.kind], shot: shots(q)[0], aria: 'Remove ' + q.name, remove: function () { self.setState({ bag: self.state.bag.filter(function (x) { return x.key !== b.key; }) }); } };
     });
     var land = s.land || mtaCountry();
     if (!MTA_LANDS.some(function (l) { return l.code === land; })) land = 'JP';
@@ -1689,15 +1695,10 @@ class Component extends DCLogic {
     var shipJPY = mtaShip(land, s.bag.length);
     var isUS = /^(US|PR|VI|GU|MP|AS)$/.test(land);
     var dutyJPY = isUS && goodsJPY * FX.USD <= 2500 ? Math.round(goodsJPY * 0.2) : 0;
-    var PAYS = ccy.code !== 'JPY' ? [
-      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard' },
-      { k: 'paypal', label: 'PayPal', note: '' }
-    ] : [
-      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard · JCB · Amex' },
-      { k: 'paypay', label: 'PayPay', note: '' },
-      { k: 'konbini', label: 'Convenience store (Japan)', note: '' },
-      { k: 'paypal', label: 'PayPal', note: '' }
-    ];
+    var PAYS = [
+      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard · Amex · JCB' },
+      { k: 'apple', label: 'Apple Pay', note: '' }
+    ].concat(land === 'JP' ? [{ k: 'paypay', label: 'PayPay', note: '' }, { k: 'konbini', label: 'Convenience store', note: '' }] : [], [{ k: 'paypal', label: 'PayPal', note: '' }]);
     var payK = PAYS.some(function (m) { return m.k === s.pay; }) ? s.pay : 'card';
     var pays = PAYS.map(function (m, i) {
       var on = m.k === payK;
@@ -1809,7 +1810,7 @@ class Component extends DCLogic {
       viewBtns: viewBtns, knobX: s.view === 'grid' ? '0px' : '26px', showArch: arch && s.screen === 'index', archCount: pad(list.length), leaveArch: function () { self.setState({ cat: 'ALL', cur: 0 }); if (self._row) self._row.scrollLeft = 0; }, tileH: arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)', fadeH: s.screen === 'index' && s.view === 'grid' ? 'max(72px, calc(100dvh - ' + (arch ? 319.5 : 291.5) + 'px - 3 * ' + (arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)') + '))' : '76px', gridItems: gridItems, seasonTabs: seasonTabs, showTabs: VARIANT === 'B' && s.screen === 'index', fadeFull: screen === 'index' && s.view === 'grid' ? (arch ? '2' : '1') : '0', isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
       rowPrev: rowStep(-1), rowNext: rowStep(1),
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
-      coNote: 'You are charged ' + ccy.code + ' when you place the order.\nReturns and cancellations: see Policies.',
+      coNote: (ccy.code === 'JPY' ? '' : 'You pay in Japanese yen. Your card company converts it to your currency.\n') + 'Returns and cancellations: see Policies.',
       curLabel: pad(cur + 1) + ' / ' + pad(list.length),
       rowRef: this._rowRef, barRef: this._barRef, hitDown: hitDown, hitOff: hitOff, hitUp: hitUp, noMenu: noMenu,
       prod: prod, prodD: PATHS[prod.kind], gallery: gallery, segs: segs, gdotX: (s.img * 12) + 'px', hasSegs: gallery.length > 1, onGal: onGal,
@@ -1821,8 +1822,8 @@ class Component extends DCLogic {
       pieceLine: pieceNo(prod) + (prod.archive ? ' · Archive' : '') + ' · 1 of 1 · ' + (/^one size$/i.test(prod.size) ? 'One size' : 'Size ' + prod.size),
       infoText: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]\n\n' + accData.map(function (a) { return a.key.charAt(0) + a.key.slice(1).toLowerCase() + '\n' + a.body; }).join('\n\n'),
       subtotal: money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0)),
-      shipping: money(shipJPY),
-      total: money(goodsJPY + shipJPY + dutyJPY),
+      shipping: mtaFmt('JPY', shipJPY),
+      total: mtaFmt('JPY', goodsJPY + shipJPY + dutyJPY),
       sizes: sizes, sizeCols: sizeList.length, sizeNote: 'Measurements are listed under Size & Fit.',
       tShot: (function () { var t = s.tItem ? find(s.tItem.id) : prod; return shots(t)[0]; })(),
       tMeta: (function () { if (!s.tItem) return ''; var t = find(s.tItem.id); return t.name; })(),
@@ -1830,9 +1831,9 @@ class Component extends DCLogic {
       sumExpanded: s.sumOpen ? 'true' : 'false', sumRows: s.sumOpen ? '1fr' : '0fr', sumRot: s.sumOpen ? 'rotate(180deg)' : 'none',
       sumShots: s.bag.slice(0, 3).map(function (b) { return shots(find(b.id))[0]; }),
       sumLabel: s.bag.length + (s.bag.length === 1 ? ' item' : ' items'),
-      pays: pays, landName: landName, lands: MTA_LANDS.map(function (l) { return { code: l.code, name: l.name, sel: l.code === land }; }), pickLand: function (e) { self.setState({ land: e.target.value }); }, dutyShow: dutyJPY ? 'flex' : 'none', duty: money(dutyJPY),
+      pays: pays, landName: landName, lands: MTA_LANDS.map(function (l) { return { code: l.code, name: l.name, sel: l.code === land }; }), pickLand: function (e) { self.setState({ land: e.target.value }); }, dutyShow: dutyJPY ? 'flex' : 'none', duty: mtaFmt('JPY', dutyJPY), apxShow: ccy.code === 'JPY' ? 'none' : 'flex', apx: money(goodsJPY + shipJPY + dutyJPY),
       shipHint: 'Shipped from Tokyo by tracked express mail. ' + (isUS ? 'Import duties are paid in advance, so there is nothing to pay on delivery.' : intl ? 'Import duties and taxes are paid by you on delivery.' : ''),
-      payLabel: 'Place order · ' + money(goodsJPY + shipJPY + dutyJPY),
+      payLabel: 'Place order · ' + mtaFmt('JPY', goodsJPY + shipJPY + dutyJPY),
       sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, addPlus: prod.sold ? 'none' : 'flex', showBuy: !prod.sold || s.bag.length > 0, buyLabel: prod.sold ? 'Checkout · ' + s.bag.length : 'Go to checkout', buyBg: prod.sold ? '#FFFFFF' : '#E5322D', buyInk: prod.sold ? '#0E0E0E' : '#FFFFFF', buyRing: prod.sold ? 'inset 0 0 0 1px #0E0E0E' : 'none', pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#EFEFF1', pinfoSh: s.pinfo ? '0 6px 16px rgba(14, 14, 14, 0.18)' : 'inset 0 0 0 0.5px rgba(14, 14, 14, 0.06)', pinfoIcon: s.pinfo ? 'M4 4 L12 12 M12 4 L4 12' : 'M8 6.8 V12.6', pinfoDot: s.pinfo ? '0' : '1', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(90deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
       infoText: D ? (prod.info || '') : '[Free text — write anything here: the story of the piece, fabric, measurements, condition, care.]\n\n[Line breaks and blank lines are kept as typed. Long texts scroll inside this card.]', shipNote: (D && D.shipping) || 'Ships worldwide from Tokyo, Japan.\nEnter your delivery address at checkout to see the shipping cost.', shipShow: 'grid',
       acc: acc, fields: fields,

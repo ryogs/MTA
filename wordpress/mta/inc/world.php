@@ -2,7 +2,8 @@
 /**
  * WORLD — selling abroad: charge currency, shipping by region, English checkout.
  *
- * Prices are stored in yen. A visitor who chose euros in the shop sees euros in the checkout and is charged in euros.
+ * Prices are stored in yen and charged in yen. The shop shows them in the visitor's currency, the checkout shows both.
+ * Optional (studio > 設定 > 通貨): charge in the visitor's currency instead.
  * Exchange rates: open.er-api.com, refreshed twice a day. The settings are in /studio/ > 設定.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,8 +34,16 @@ function mta_fx_raw() {
 	return $saved;
 }
 
+/** Charge in the visitor's currency? Off = everybody pays in yen (lower fee, all card brands). */
+function mta_multi() {
+	return (bool) get_option( 'mta_multi', 0 );
+}
+
 /** Percent added to foreign prices, for the conversion fees of KOMOJU and PayPal. */
 function mta_fx_margin() {
+	if ( ! mta_multi() ) {
+		return 0; // charged in yen: the shop shows the plain rate of the day
+	}
 	return min( 15, max( 0, (float) get_option( 'mta_fx_margin', 3 ) ) );
 }
 
@@ -53,7 +62,7 @@ function mta_fx_rates() {
 /** The currency that is charged when the shop shows $c. Old rates (4 days) are never used to charge: then it is yen. */
 function mta_charge_ccy( $c ) {
 	$c = strtoupper( (string) $c );
-	if ( 'JPY' === $c || ! get_option( 'mta_multi', 1 ) || 'JPY' !== get_option( 'woocommerce_currency' ) || time() - mta_fx_raw()['t'] > 4 * DAY_IN_SECONDS ) {
+	if ( 'JPY' === $c || ! mta_multi() || 'JPY' !== get_option( 'woocommerce_currency' ) || time() - mta_fx_raw()['t'] > 4 * DAY_IN_SECONDS ) {
 		return 'JPY';
 	}
 	$rates = mta_fx_rates();
@@ -131,7 +140,17 @@ add_filter( 'woocommerce_package_rates', function ( $rates ) {
 
 /* Only ways to pay that can charge this currency. */
 add_filter( 'woocommerce_available_payment_gateways', function ( $list ) {
-	$c = mta_ccy();
+	$c  = mta_ccy();
+	$to = function_exists( 'WC' ) && WC()->customer ? WC()->customer->get_billing_country() : '';
+	if ( $to && 'JP' !== $to && mta_is_buying() ) {
+		foreach ( array( 'konbini', 'pay_easy', 'bank_transfer', 'paypay', 'linepay', 'merpay', 'rakutenpay', 'aupay', 'docomo', 'softbank', 'komoju_au', 'paidy', 'web_money', 'bit_cash', 'net_cash' ) as $jp ) {
+			foreach ( array_keys( $list ) as $id ) {
+				if ( 0 === strpos( $id, 'komoju_' ) && false !== strpos( $id, $jp ) ) {
+					unset( $list[ $id ] ); // only works for people in Japan
+				}
+			}
+		}
+	}
 	if ( 'JPY' === $c ) {
 		return $list;
 	}
@@ -355,6 +374,17 @@ add_filter( 'woocommerce_get_country_locale', function ( $all ) {
 	return $all;
 } );
 add_filter( 'woocommerce_order_item_permalink', '__return_false' );
+
+/** Under the "Checkout" title: the total in the visitor's own currency, kept up to date while they fill in the form. */
+function mta_approx_line() {
+	$want  = isset( $_COOKIE['mta_ccy'] ) ? (string) $_COOKIE['mta_ccy'] : 'JPY';
+	$rates = mta_fx_rates();
+	if ( 'JPY' === $want || 'JPY' !== mta_ccy() || empty( $rates[ $want ] ) ) {
+		return;
+	}
+	echo '<p class="mta-approx">You pay in Japanese yen. <span id="mta-approx"></span>Your card company converts it to your currency.</p>';
+	wp_add_inline_script( 'wc-blocks-checkout', '(function(){var c=' . wp_json_encode( $want ) . ',r=' . (float) $rates[ $want ] . ',e=document.getElementById("mta-approx"),last="";function f(){var s=window.wp&&wp.data&&wp.data.select("wc/store/cart");if(!s||!e)return;var t=s.getCartTotals();if(!t||t.currency_code!=="JPY")return;var v=Number(t.total_price)*r,x="";if(v>0){try{x=new Intl.NumberFormat("en-US",{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}catch(_){x=c+" "+Math.round(v)}x="The total is about "+x+". "}if(x!==last){last=x;e.textContent=x}}if(window.wp&&wp.data){wp.data.subscribe(f);f()}})();' );
+}
 
 /* ---------- texts ---------- */
 

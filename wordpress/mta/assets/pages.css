@@ -61,3 +61,4 @@ body.mta-page{font-family:'Geist',-apple-system,BlinkMacSystemFont,'Hiragino San
 .woocommerce-customer-details address{border:1px solid var(--edge,#CFCFCB)!important;border-radius:0!important;padding:14px!important;font-style:normal;font-size:14px;width:auto!important;box-sizing:border-box}
 .woocommerce-order-overview::before,.woocommerce-order-overview::after{display:none!important}
 .woocommerce-order-overview li{border-bottom:0!important}
+.mta-approx{font-size:13px;line-height:1.55;color:var(--sub);margin:-10px 0 20px}

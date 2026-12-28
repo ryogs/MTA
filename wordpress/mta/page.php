@@ -39,6 +39,7 @@ while ( have_posts() ) :
 		?>
 		<h1 class="mta-title">Checkout</h1>
 		<?php
+		mta_approx_line();
 	endif;
 	the_content();
 	if ( function_exists( 'is_checkout' ) && is_checkout() && ! is_order_received_page() ) :

@@ -261,7 +261,8 @@ function mta_st_products() {
 			$cats[] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
 		}
 	}
-	return array( 'items' => array_map( 'mta_st_product_row', $list ), 'cats' => $cats );
+	$note = trim( (string) get_theme_mod( 'mta_shipping', '' ) );
+	return array( 'items' => array_map( 'mta_st_product_row', $list ), 'cats' => $cats, 'ship' => $note ? $note : MTA_SHIP_NOTE );
 }
 
 function mta_st_product_get( WP_REST_Request $r ) {
@@ -743,8 +744,8 @@ function mta_st_settings() {
 			$r = mta_ship_rates()[ $k ];
 			return array( 'id' => $k, 'name' => mta_regions()[ $k ][1], 'first' => (string) $r[0], 'more' => (string) $r[1] );
 		}, array_keys( mta_regions() ) ),
-		'multi'      => (bool) get_option( 'mta_multi', 1 ),
-		'margin'     => mta_fx_margin(),
+		'multi'      => mta_multi(),
+		'margin'     => (float) get_option( 'mta_fx_margin', 3 ),
 		'usDuty'     => mta_us_duty(),
 		'fxAge'      => mta_fx_raw()['t'] ? human_time_diff( mta_fx_raw()['t'] ) : '',
 		'fxOk'       => time() - mta_fx_raw()['t'] <= 4 * DAY_IN_SECONDS,

@@ -13,7 +13,8 @@ Studio (the shop owner's own admin)
 - Code: inc/studio.php (data) and app/studio.html (screen).
 
 Selling abroad (inc/world.php)
-- Prices are stored in yen. The visitor is charged in the currency they chose, when KOMOJU / PayPal support it (else US dollars).
+- Prices are stored and charged in yen. The shop shows them in the visitor's currency, the checkout shows both.
+- Optional: charge in the visitor's currency (/studio/ > settings > currency).
 - Shipping by region from Tokyo, prepaid US import duty, exchange margin: /studio/ > settings.
 - The checkout is English unless the browser is Japanese.
 
