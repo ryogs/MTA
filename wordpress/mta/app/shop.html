@@ -33,8 +33,21 @@ html.cut4 [data-fade]{height:max(80px,calc(100vh - 686px))!important;height:max(
 [data-hit] [data-slot] img{opacity:0!important;transition:opacity 0s 90ms}
 [data-slot]::after{content:'';position:absolute;left:50%;top:50%;width:var(--sq);height:var(--sq);transform:translate(-50%,-50%) scale(0.94);background:#0E0E0E;opacity:0;pointer-events:none;z-index:2;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
 [data-hit] [data-slot]::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
-[data-nm]{padding:1px 4px;margin:0 -4px;transition:background-color 140ms ease,color 140ms ease}
-[data-hit] [data-nm]{background:#0E0E0E;color:#FFFFFF}
+[data-tile]{container-type:inline-size}
+[data-slot]::before{content:'';position:absolute;z-index:3;pointer-events:none;border-radius:50%;background:#E5322D;opacity:0;transform:scale(0.2);transition:opacity 80ms ease,transform 340ms cubic-bezier(0.3,1.6,0.45,1) 40ms;width:var(--dt);height:var(--dt);right:calc(50% - var(--sq) / 2 + var(--dm));top:calc(50% - var(--sq) / 2 + var(--dm));--dt:calc(var(--sq) * 0.2);--dm:calc(var(--sq) * 0.1)}
+[data-hit] [data-slot][data-dot="1"]::before{opacity:1;transform:none}
+[data-line]{position:relative;transition:transform 260ms cubic-bezier(0.3,1.6,0.45,1);--bw:min(98cqw,calc(var(--th) * 0.98))}
+[data-card] [data-line]{--bw:min(calc(100vw - 98px),max(50vh,300px))}
+[data-line]::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:var(--bw);transform:translateX(-50%) scaleX(0.94);background:#0E0E0E;opacity:0;transition:opacity 120ms ease,transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
+[data-hit] [data-line]::before{opacity:1;transform:translateX(-50%)}
+[data-nm]{position:relative;display:inline-block;max-width:100%;text-wrap:balance;transition:color 140ms ease}
+[data-hit] [data-nm]{color:#FFFFFF;transform:scale(var(--nf,1))}
+[data-pr]{transition:transform 260ms cubic-bezier(0.3,1.6,0.45,1)}
+[data-hit] [data-line]{transform:translateY(var(--up,0px))}
+[data-hit] [data-pr]{transform:translateY(calc(var(--up,0px) + 5px))}
+[data-hit] [data-tg]{opacity:0}
+[data-rd]{position:relative;transition:opacity 80ms ease}
+[data-hit] [data-rd]{opacity:0}
 a{color:#0E0E0E}a:hover{color:#6A6A66}
 @keyframes mFadeIn{from{opacity:0}to{opacity:1}}
 button[data-press]{transition:transform 420ms cubic-bezier(0.3,1.45,0.45,1)}
@@ -175,12 +188,12 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <div ref="{{rowRef}}" onScroll="{{onRow}}" aria-label="Products" style="display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 30px 19% 0; scrollbar-width: none">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="3">
 <button type="button" onClick="{{p.open}}" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" aria-label="{{p.aria}}" data-card="1" style="flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; background: none; border: 0; padding: 0; margin: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
-<span data-shot="1" data-slot="1" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 50vh; min-height: 300px; will-change: transform, opacity">
+<span data-shot="1" data-slot="1" data-dot="{{p.dotOn}}" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 50vh; min-height: 300px; will-change: transform, opacity">
 <img src="{{p.shot.src}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; max-height: 92%; object-fit: contain; filter: {{p.shot.sh}}; mix-blend-mode: {{p.shot.mb}}; pointer-events: none">
 </span>
 <span data-cap="1" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; will-change: opacity">
-<span style="display: {{p.tagShow}}; font-weight: 400; font-size: 10px; letter-spacing: 0.14em; color: #8A8A86">{{p.seasonTag}}</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span><span data-nm="1">{{p.name}}</span></span>
-<span style="color: #6A6A66">{{p.price}}</span>
+<span data-tg="1" style="display: {{p.tagShow}}; font-weight: 400; font-size: 10px; letter-spacing: 0.14em; color: #8A8A86">{{p.seasonTag}}</span><span data-line="1" style="display: flex; align-items: center; justify-content: center"><span data-rd="1" aria-hidden="true" style="width: 6px; height: 6px; margin: 0 6px 0 -12px; border-radius: 50%; background: #E5322D; display: {{p.dot}}"></span><span data-nm="1">{{p.name}}</span></span>
+<span data-pr="1" style="color: #6A6A66">{{p.price}}</span>
 </span>
 </button>
 </sc-for>
@@ -205,8 +218,8 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </sc-if>
 <sc-if value="{{p.isTile}}" hint-placeholder-val="{{ true }}">
-<div data-tile="1" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
-<div data-slot="1" style="position: relative; width: 100%; height: {{tileH}}; transform: translateZ(0)">
+<div data-tile="1" onPointerDown="{{hitDown}}" onPointerUp="{{hitUp}}" onPointerCancel="{{hitOff}}" onPointerLeave="{{hitOff}}" onContextMenu="{{noMenu}}" style="min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; --th: {{tileH}}">
+<div data-slot="1" data-dot="{{p.dotOn}}" style="position: relative; width: 100%; height: {{tileH}}; transform: translateZ(0)">
 <div onScroll="{{onTile}}" aria-label="{{p.aria}}" style="position: absolute; left: 0; right: 0; top: -8px; bottom: -26px; padding: 8px 0 26px; box-sizing: border-box; display: flex; overflow: hidden; touch-action: pan-y">
 <sc-for list="{{p.slides}}" as="sl" hint-placeholder-count="2">
 <button type="button" onClick="{{p.open}}" aria-label="{{sl.alt}}" style="flex: 0 0 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; cursor: pointer">
@@ -216,8 +229,8 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <button type="button" onClick="{{p.open}}" style="position: relative; z-index: 1; margin-top: 6px; padding: 0 2px 22px; border: 0; background: none; text-align: center; color: #0E0E0E; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer">
-<span style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: block; text-align: center"><span aria-hidden="true" style="width: 5px; height: 5px; margin: 0 5px 0 0; border-radius: 50%; background: #E5322D; vertical-align: 0.18em; display: {{p.dotI}}"></span><span data-nm="1">{{p.name}}</span></span>
-<span style="font-size: 11px; font-weight: 400; line-height: 1.25; color: {{p.priceFg}}; letter-spacing: {{p.priceLs}}; font-variant-numeric: tabular-nums">{{p.priceCode}}</span>
+<span data-line="1" style="font-size: 11px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.25; display: block; text-align: center"><span data-rd="1" aria-hidden="true" style="width: 5px; height: 5px; margin: 0 5px 0 -10px; border-radius: 50%; background: #E5322D; vertical-align: 0.18em; display: {{p.dotI}}"></span><span data-nm="1">{{p.name}}</span></span>
+<span data-pr="1" style="font-size: 11px; font-weight: 400; line-height: 1.25; color: {{p.priceFg}}; letter-spacing: {{p.priceLs}}; font-variant-numeric: tabular-nums">{{p.priceCode}}</span>
 </button>
 </div>
 </sc-if>
@@ -1396,24 +1409,23 @@ class Component extends DCLogic {
         if (!el) { fn(); return; }
         if (el._going) return;
         el._going = true; clearTimeout(el._hitT);
-        el.setAttribute('data-hit', '1');
+        fitNm(el); el.setAttribute('data-hit', '1');
         setTimeout(function () { el._going = false; el.removeAttribute('data-hit'); fn(); }, 200);
       };
     };
     // press and hold: the piece turns black while the finger stays on it; a scroll cancels it
-    // 黒い面を、いま見えている写真の実際の大きさと位置に合わせる
-    var fitHit = function (el) {
-      var slot = el.querySelector('[data-slot]'); if (!slot) return;
-      var sr = slot.getBoundingClientRect(), cx = sr.left + sr.width / 2, best = null;
-      slot.querySelectorAll('img').forEach(function (im) { var r = im.getBoundingClientRect(); if (r.width && cx >= r.left - 1 && cx <= r.right + 1) best = { im: im, r: r }; });
-      if (!best || !best.im.naturalWidth) return;
-      var r = best.r, k = Math.min(r.width / best.im.naturalWidth, r.height / best.im.naturalHeight);
-      var w = best.im.naturalWidth * k, h = best.im.naturalHeight * k;
-      slot.style.setProperty('--hw', w.toFixed(1) + 'px'); slot.style.setProperty('--hh', h.toFixed(1) + 'px'); slot.style.setProperty('--ha', 'auto');
-      slot.style.setProperty('--hx', (r.left + r.width / 2 - cx).toFixed(1) + 'px'); slot.style.setProperty('--hy', (r.top + r.height / 2 - (sr.top + sr.height / 2)).toFixed(1) + 'px');
+    // 名前が帯の幅をはみ出すときだけ、押している間すこし縮める
+    var fitNm = function (el) {
+      var n = el.querySelector('[data-nm]'), l = el.querySelector('[data-line]'); if (!n || !l) return;
+      var bw = parseFloat(getComputedStyle(l, '::before').width), rg = document.createRange(); rg.selectNodeContents(n); var w = el.hasAttribute('data-hit') ? 0 : rg.getBoundingClientRect().width;
+      if (bw && w) n.style.setProperty('--nf', Math.min(1, (bw - 12) / w).toFixed(3));
+      // 帯をスクエアのすぐ下（4px）にそろえる
+      var sl = el.querySelector('[data-slot]'); if (!sl || el.hasAttribute('data-hit')) return;
+      var sr = sl.getBoundingClientRect(), sq = parseFloat(getComputedStyle(sl, '::after').width);
+      if (sq) el.style.setProperty('--up', (sr.top + sr.height / 2 + sq / 2 + 4 - (l.getBoundingClientRect().top - 3)).toFixed(1) + 'px');
     };
     var hitEl = function (e) { var t = e && e.currentTarget; return t && t.closest ? t.closest('[data-tile],[data-card]') : null; };
-    var hitDown = function (e) { var el = hitEl(e); if (!el) return; clearTimeout(el._hitT); el._hitT = setTimeout(function () { el.setAttribute('data-hit', '1'); }, 70); };
+    var hitDown = function (e) { var el = hitEl(e); if (!el) return; clearTimeout(el._hitT); el._hitT = setTimeout(function () { fitNm(el); el.setAttribute('data-hit', '1'); }, 70); };
     var hitOff = function (e) { var el = hitEl(e); if (!el || el._going) return; clearTimeout(el._hitT); el.removeAttribute('data-hit'); };
     var hitUp = function (e) { var el = hitEl(e); if (!el) return; setTimeout(function () { if (!el._going) { clearTimeout(el._hitT); el.removeAttribute('data-hit'); } }, 350); };
     var noMenu = function (e) { e.preventDefault(); };
@@ -1563,7 +1575,7 @@ class Component extends DCLogic {
     };
     var products = list.map(function (p) {
       return { isTile: true, isHead: false, seasonTag: '', tagShow: 'none', priceFg: p.sold ? '#0E0E0E' : '#6A6A66', priceLs: p.sold ? '0.12em' : '0',
-        dot: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'block' : 'none', dotI: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'inline-block' : 'none', id: p.id, num: p.id.slice(3), saved: isSaved(p.id), name: p.name, price: p.sold ? 'SOLD' : money(p.price), d: PATHS[p.kind], shot: shots(p)[0], alt: p.name,
+        dot: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'block' : 'none', dotOn: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? '1' : '0', dotI: (p.sold || s.bag.some(function (b) { return b.id === p.id; })) ? 'inline-block' : 'none', id: p.id, num: p.id.slice(3), saved: isSaved(p.id), name: p.name, price: p.sold ? 'SOLD' : money(p.price), d: PATHS[p.kind], shot: shots(p)[0], alt: p.name,
         priceCode: p.sold ? 'SOLD' : money(p.price),
         catLabel: p.cat ? p.cat.charAt(0) + p.cat.slice(1).toLowerCase() : '',
         slides: shots(p),
