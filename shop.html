@@ -33,6 +33,11 @@ a{color:#0E0E0E}a:hover{color:#6A6A66}
 @keyframes mFadeIn{from{opacity:0}to{opacity:1}}
 button[data-press]{transition:transform 420ms cubic-bezier(0.3,1.45,0.45,1)}
 button[data-mta]:active>span{transform:translateY(2px);filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0.5px 0 rgba(14,14,14,0.22)) drop-shadow(0 1px 2px rgba(14,14,14,0.18))!important;transition:transform 80ms ease-out,filter 80ms ease-out!important}
+@media (max-width:350px){[data-catl="false"]{display:none}}
+@keyframes reel{to{transform:translateX(-50%)}}
+@keyframes doorIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+[data-door]:active{transform:scale(0.985)}
+@media (prefers-reduced-motion:reduce){[data-reel]{animation:none!important}}
 @keyframes popUp{from{opacity:0;transform:translateY(14px) scale(0.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes bagIn{from{opacity:0;transform:translateY(-10px) scale(0.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 button[data-press]:active{transform:scale(0.88);transition:transform 90ms ease-out}
@@ -57,7 +62,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 <div style="position: absolute; left: 50%; top: 8px; bottom: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 8px">
 <sc-if value="{{showCcyHeader}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{openCur}}" aria-haspopup="listbox" aria-expanded="{{ccyExpanded}}" aria-label="{{ccyAria}}" style="height: 44px; margin-right: -6px; padding: 0 6px; border: 0; background: none; display: flex; align-items: center; cursor: pointer"><span style="height: 28px; padding: 0 8px 0 11px; border-radius: 999px; border: 1px solid #CFCFCB; display: flex; align-items: center; gap: 5px; font: 500 10px 'Geist', sans-serif; letter-spacing: 0.06em; color: #0E0E0E"><span style="color: #6A6A66">{{sym}}</span>{{ccy}}<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#0E0E0E" stroke-width="1.8"></path></svg></span></button></sc-if>
-<button type="button" data-mta="1" onClick="{{starGo}}" onPointerDown="{{pressDown}}" onPointerUp="{{pressUp}}" onPointerLeave="{{pressUp}}" onPointerCancel="{{pressUp}}" aria-label="{{starAria}}" aria-current="{{mtaCurrent}}" style="position: relative; height: 48px; padding: 0 6px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent"><span ref="{{markRef}}" aria-hidden="true" style="position: relative; display: block; width: 128px; height: 35px; pointer-events: none; filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 1.5px 0 rgba(14, 14, 14, 0.22)) drop-shadow(0 4px 5px rgba(14, 14, 14, 0.20)); transition: transform 260ms cubic-bezier(0.3, 1.45, 0.45, 1), filter 260ms ease"><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0px, #000 0px, #000 3px, transparent 3px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0px, #000 0px, #000 3px, transparent 3px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, #000 3px, #000 6px, transparent 6px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, #000 3px, #000 6px, transparent 6px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6px, #000 6px, #000 9px, transparent 9px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6px, #000 6px, #000 9px, transparent 9px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 9px, #000 9px, #000 12px, transparent 12px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 9px, #000 9px, #000 12px, transparent 12px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span></span><svg data-mtaarrow="1" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0E0E0E" stroke-width="1.2" stroke-linecap="square" style="position: absolute; top: 2px; right: 0; pointer-events: none"><path d="M7.2 0.8L1.2 6.8M1.2 2.6V6.8H5.4"></path></svg></button>
+<button type="button" data-mta="1" onClick="{{starGo}}" onPointerDown="{{pressDown}}" onPointerUp="{{pressUp}}" onPointerLeave="{{pressUp}}" onPointerCancel="{{pressUp}}" aria-label="{{starAria}}" aria-current="{{mtaCurrent}}" style="position: relative; height: 48px; padding: 0 6px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent"><span ref="{{markRef}}" aria-hidden="true" style="position: relative; display: block; width: 128px; height: 35px; pointer-events: none; filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 1.5px 0 rgba(14, 14, 14, 0.22)) drop-shadow(0 4px 5px rgba(14, 14, 14, 0.20)); transition: transform 260ms cubic-bezier(0.3, 1.45, 0.45, 1), filter 260ms ease"><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0px, #000 0px, #000 3px, transparent 3px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0px, #000 0px, #000 3px, transparent 3px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, #000 3px, #000 6px, transparent 6px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, #000 3px, #000 6px, transparent 6px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6px, #000 6px, #000 9px, transparent 9px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6px, #000 6px, #000 9px, transparent 9px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span><span data-band="1" style="position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 9px, #000 9px, #000 12px, transparent 12px, transparent 12px); mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent 9px, #000 9px, #000 12px, transparent 12px, transparent 12px); will-change: transform, opacity"><img src="/_blob/d03e3886756dca9a7ef0590282c3ec5c" alt="" draggable="false" style="display: block; width: 128px; height: auto; pointer-events: none"></span></span><svg data-mtaarrow="1" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#0E0E0E" stroke-width="1.2" stroke-linecap="square" style="position: absolute; top: 2px; right: 0; pointer-events: none; will-change: transform, opacity"><path d="M7.2 0.8L1.2 6.8M1.2 2.6V6.8H5.4"></path></svg></button>
 </div>
 </header>
 </sc-if>
@@ -110,24 +115,35 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <button type="button" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" aria-label="{{v.aria}}" style="position: relative; width: 26px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="{{v.icon}}" fill="none" stroke="{{v.fg}}" stroke-width="1.3" style="transition: stroke 240ms ease"></path></svg></button>
 </sc-for>
 </div>
-<button type="button" data-pop="1" onClick="{{toggleCat}}" aria-haspopup="listbox" aria-expanded="{{catExpanded}}" aria-label="{{catAria}}" style="pointer-events: auto; height: 44px; margin-right: -2px; transform: translateY(-5.25px); padding: 0; border: 0; background: none; display: flex; align-items: center; cursor: pointer">
-<span style="height: 32px; min-width: 58px; padding: 0 10px 0 13px; box-sizing: border-box; border-radius: 16px; border: 1px solid {{catLine}}; background: {{catBg}}; color: {{catFg}}; display: flex; align-items: center; justify-content: center; gap: 7px; font: 500 10px 'Geist', sans-serif; letter-spacing: 0.12em; white-space: nowrap; transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease"><span>{{catBtnLabel}}</span><svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{catChev}}; transition: transform 360ms cubic-bezier(0.3, 1.4, 0.45, 1)"><path d="M5 9 L12 16 L19 9" fill="none" stroke="{{catFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-</button>
+<div style="pointer-events: auto; margin-right: -2px; transform: translateY(-5.25px); height: 44px; display: flex; align-items: center; position: relative">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 6px; height: 32px; box-sizing: border-box; border-radius: 16px; border: 1px solid {{catLine}}; background: {{catBg}}; transition: background-color 240ms ease, border-color 240ms ease"></span>
+<button type="button" data-pop="1" onClick="{{toggleCat}}" aria-haspopup="listbox" aria-expanded="{{catExpanded}}" aria-label="{{catAria}}" style="position: relative; height: 44px; padding: 0 {{catPadR}} 0 12px; border: 0; background: none; color: {{catFg}}; display: flex; align-items: center; gap: 6px; font: 500 10px 'Geist', sans-serif; letter-spacing: {{catLs}}; white-space: nowrap; cursor: pointer; transition: color 240ms ease"><span data-catl="{{catSet}}">{{catBtnLabel}}</span><svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" style="display: {{catChevShow}}; transform: {{catChev}}; transition: transform 360ms cubic-bezier(0.3, 1.4, 0.45, 1)"><path d="M5 9 L12 16 L19 9" fill="none" stroke="{{catFg}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<sc-if value="{{catSet}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearCat}}" aria-label="Show everything" style="position: relative; width: 32px; height: 44px; padding: 0 3px 0 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="8" height="8" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5 L12.5 12.5 M12.5 1.5 L1.5 12.5" stroke="{{catFg}}" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></button></sc-if>
+</div>
 </div>
 <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{closeCat}}" aria-label="Close category menu" tabindex="-1" style="position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; border: 0; background: transparent; cursor: default"></button>
 </sc-if>
 <div style="position: relative; z-index: 13; display: grid; grid-template-rows: {{catRows}}; transition: grid-template-rows 460ms cubic-bezier(0.22, 1, 0.36, 1)">
 <div style="min-height: 0; overflow: hidden">
-<div style="padding: 2px 12px 26px; display: flex; justify-content: flex-end">
+<div style="padding: 2px 14px 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
 <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
-<div ref="{{catPopRef}}" role="listbox" aria-label="Category" onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerCancel="{{gUp}}" style="touch-action: none; position: relative; display: inline-flex; flex-direction: row; gap: 0; padding: 4px; box-sizing: border-box; border-radius: 18px; background: #F4F4F6; border: 0; box-shadow: none; transform-origin: 94% 0%">
+<div ref="{{catPopRef}}" role="listbox" aria-label="Category" onPointerDown="{{gDown}}" onPointerMove="{{gMove}}" onPointerUp="{{gUp}}" onPointerCancel="{{gUp}}" style="touch-action: none; position: relative; display: inline-flex; flex-flow: row wrap; justify-content: flex-end; max-width: 100%; gap: 0; padding: 4px; box-sizing: border-box; border-radius: 18px; background: #F4F4F6; border: 0; box-shadow: none; transform-origin: 94% 0%">
 <span data-lens="1" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 10px rgba(14, 14, 14, 0.14), inset 0 0 0 1px #FFFFFF, inset 0 -2px 4px rgba(14, 14, 14, 0.05); pointer-events: none; will-change: transform, width, height"></span>
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
 <sc-if value="{{c.sep}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 1px; height: 12px; align-self: center; margin: 0 4px 0 6px; background: #D6D6D2"></span></sc-if>
 <button type="button" role="option" aria-selected="{{c.pressed}}" onClick="{{c.pick}}" style="position: relative; height: 32px; padding: 0 9px; margin-left: {{c.ml}}; border: 0; border-radius: 999px; background: {{c.bg}}; box-shadow: {{c.ring}}; color: {{c.fg}}; display: flex; align-items: center; gap: 5px; font: 500 10px 'Geist', sans-serif; letter-spacing: {{c.ls}}; font-style: {{c.fs}}; text-align: left; white-space: nowrap; cursor: pointer">{{c.label}}<svg width="8" height="8" viewBox="0 0 16 16" aria-hidden="true" style="display: {{c.arrShow}}"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="{{c.fg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </sc-for>
 </div>
+<sc-if value="{{archDoor}}" hint-placeholder-val="{{ false }}">
+<button type="button" data-door="1" onClick="{{openArch}}" aria-label="Open the archive" style="position: relative; width: 100%; height: 84px; padding: 0; border: 0; border-radius: 0; background: #0E0E0E; color: #FFFFFF; overflow: hidden; text-align: left; cursor: pointer; opacity: {{doorOp}}; transition: opacity 200ms ease-in; animation: doorIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both">
+<span aria-hidden="true" style="position: absolute; left: 118px; right: 0; top: 0; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 70px), transparent calc(100% - 34px)); mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 70px), transparent calc(100% - 34px))"><span data-reel="1" style="position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; animation: reel {{reelDur}} linear infinite">
+<sc-for list="{{reel}}" as="r" hint-placeholder-count="4"><img src="{{r.src}}" alt="" decoding="async" draggable="false" style="flex: none; width: 66px; height: 66px; margin-right: 12px; object-fit: contain; filter: grayscale(1) contrast(1.05); pointer-events: none"></sc-for>
+</span></span>
+<span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font: 300 27px/1 'Geist', sans-serif; letter-spacing: -0.035em">Archive</span>
+<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; right: 15px; top: 50%; margin-top: -6.5px"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="#FFFFFF" stroke-width="1.5"></path></svg>
+</button>
+</sc-if>
 </sc-if>
 </div>
 </div>
@@ -461,7 +477,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 
 <sc-if value="{{bagSheet}}" hint-placeholder-val="{{ false }}">
 <div ref="{{bagRef}}" role="dialog" aria-label="Bag" style="position: absolute; left: 14px; right: 14px; {{bagPos}}; z-index: 41; overflow: hidden; background: #FFFFFF; border: 1px solid #0E0E0E; box-shadow: 0 24px 60px rgba(14, 14, 14, 0.16); display: flex; flex-direction: column; animation: bagUp 380ms cubic-bezier(0.22, 1.2, 0.36, 1) both">
-<div style="flex: none; height: 50px; padding: 0 6px 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0E0E0E"><span style="font: 500 14px 'Geist', sans-serif"><span style="font-variant-numeric: tabular-nums">{{bagCount}}</span></span><button type="button" onClick="{{closeSheet}}" aria-label="Close bag" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="#0E0E0E" stroke-width="1.4" fill="none"></path></svg></button></div>
+<div style="flex: none; height: 50px; padding: 0 6px 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0E0E0E"><span style="display: flex; align-items: center; gap: 5px; font: 500 14px/24px 'Geist', sans-serif; font-variant-numeric: tabular-nums"><svg width="5" height="24" viewBox="0 0 5 24" aria-hidden="true"><path d="M4.2 1 C0.2 7 0.2 17 4.2 23" fill="none" stroke="#0E0E0E" stroke-width="1.2" stroke-linecap="round"></path></svg><span>{{bagCount}}</span><svg width="5" height="24" viewBox="0 0 5 24" aria-hidden="true"><path d="M0.8 1 C4.8 7 4.8 17 0.8 23" fill="none" stroke="#0E0E0E" stroke-width="1.2" stroke-linecap="round"></path></svg></span><button type="button" onClick="{{closeSheet}}" aria-label="Close bag" style="width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1 L13 13 M13 1 L1 13" stroke="#0E0E0E" stroke-width="1.4" fill="none"></path></svg></button></div>
 <sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ true }}">
 <div style="height: 150px; display: flex; align-items: center; justify-content: center; padding: 0 24px"><p style="margin: 0; font: 500 12px 'Geist', sans-serif; letter-spacing: 0.14em; color: #0E0E0E">EMPTY</p></div>
 </sc-if>
@@ -1067,12 +1083,32 @@ class Component extends DCLogic {
       self._mark = el;
       if (fresh) markSet(function (b) { b.style.filter = self.state.screen === 'mta' ? 'brightness(0)' : 'none'; });
     };
+    // the small arrow never shares the stage with the bands: it shoots into the logo first (that is what sets the bands off),
+    // and slides back to its corner once they have locked shut
+    var arrow = function (how) {
+      var a = self._mark && self._mark.parentElement && self._mark.parentElement.querySelector('[data-mtaarrow]');
+      if (!a) return;
+      if (how === 'press') { a.style.transition = 'transform 120ms ease-out'; a.style.transform = 'translate(4px, -4px)'; }
+      if (how === 'home') { a.style.transition = 'transform 260ms cubic-bezier(0.3, 1.6, 0.45, 1)'; a.style.transform = 'none'; }
+      if (how === 'shoot') {
+        a.style.transition = 'transform 110ms cubic-bezier(0.6, 0, 1, 0.6), opacity 40ms linear 80ms';
+        a.style.transform = 'translate(-13px, 13px)'; a.style.opacity = '0';
+        clearTimeout(self._arrT);
+        self._arrT = setTimeout(function () {
+          a.style.transition = 'none'; a.style.transform = 'translate(9px, -9px)';
+          a.getBoundingClientRect();
+          a.style.transition = 'transform 420ms cubic-bezier(0.3, 1.5, 0.45, 1), opacity 160ms ease-out';
+          a.style.transform = 'none'; a.style.opacity = '1';
+        }, 960);
+      }
+    };
     // into MTA: bands pull apart left and right, turn black while open, then lock shut hard
     var markIn = function () {
       self._markBusy = true;
+      arrow('shoot');
       markSet(function (b, i) {
         var dir = i % 2 ? 1 : -1;
-        b.style.transition = 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (i * 35) + 'ms, filter 140ms linear 220ms, opacity 200ms ease';
+        b.style.transition = 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (90 + i * 35) + 'ms, filter 140ms linear 310ms, opacity 200ms ease';
         b.style.opacity = '1';
         b.style.transform = 'translateX(' + (dir * (12 + i * 5)) + 'px)';
         b.style.filter = 'brightness(0)';
@@ -1084,14 +1120,15 @@ class Component extends DCLogic {
           b.style.transform = 'none';
         });
         self._markBusy = false;
-      }, 400);
+      }, 490);
     };
     // back to the shop: same motion as going in (bands pull apart, change colour, lock shut), grey again
     var markOut = function () {
       self._markBusy = true;
+      arrow('shoot');
       markSet(function (b, i) {
         var dir = i % 2 ? 1 : -1;
-        b.style.transition = 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (i * 35) + 'ms, filter 140ms linear 220ms, opacity 200ms ease';
+        b.style.transition = 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (90 + i * 35) + 'ms, filter 140ms linear 310ms, opacity 200ms ease';
         b.style.opacity = '1';
         b.style.transform = 'translateX(' + (dir * (12 + i * 5)) + 'px)';
         b.style.filter = 'none';
@@ -1103,11 +1140,12 @@ class Component extends DCLogic {
           b.style.transform = 'none';
         });
         self._markBusy = false;
-      }, 400);
+      }, 490);
     };
     // press: the bands crack open a little under the finger
     var squares = function (e, merge, fast) {
       if (self._markBusy) return;
+      arrow(fast ? 'press' : 'home');
       markSet(function (b, i) {
         b.style.transition = fast ? 'transform 90ms ease-out' : 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1)';
         b.style.transform = fast ? 'translateX(' + ((i % 2 ? 1 : -1) * 3) + 'px)' : 'none';
@@ -1445,15 +1483,14 @@ class Component extends DCLogic {
     // A: ARCHIVE is the last item of the category panel. B: a separate AW26 / ARCHIVE switch; categories filter inside either
     var arch = VARIANT === 'A' ? s.cat === 'ARCHIVE' : !!s.arch;
     var pool = P.filter(function (p) { return p.archive === arch; });
-    var catNames = ['ALL'].concat((D ? (D.cats || []) : ['TOPS', 'BOTTOMS', 'OUTER', 'ACC']).filter(function (c) { return (VARIANT === 'A' ? P.filter(function (p) { return !p.archive; }) : pool).some(function (p) { return p.cat === c; }); }));
-    if (VARIANT === 'A') catNames.push('ARCHIVE');
+    var catNames = ((D ? (D.cats || []) : ['TOPS', 'BOTTOMS', 'OUTER', 'ACC']).filter(function (c) { return (VARIANT === 'A' ? P.filter(function (p) { return !p.archive; }) : pool).some(function (p) { return p.cat === c; }); }));
     var match = function (p, c) { return c === 'ALL' || c === 'ARCHIVE' || (c === 'SAVED' ? isSaved(p.id) : p.cat === c); };
     var cats = catNames.map(function (c) {
       var on = s.cat === c;
       return {
         label: c === 'ARCHIVE' ? 'ARCHIVE' : c, pressed: on ? 'true' : 'false', sep: false, ring: c === 'ARCHIVE' ? 'inset 0 0 0 1px #0E0E0E' : 'none', ml: c === 'ARCHIVE' ? '6px' : '0', arrShow: c === 'ARCHIVE' ? 'block' : 'none', ls: '0.08em', fs: 'normal', sup: '', supShow: 'none',
         bg: c === 'ARCHIVE' && on ? '#0E0E0E' : 'transparent', fg: c === 'ARCHIVE' && on ? '#FFFFFF' : '#0E0E0E',
-        pick: function () { self.setState({ cat: c, cur: 0 }); if (self._row) self._row.scrollLeft = 0; clearTimeout(self._pickT); self._pickT = setTimeout(self._closeCat, 380); }
+        pick: function () { self.setState({ cat: on ? 'ALL' : c, cur: 0 }); if (self._row) self._row.scrollLeft = 0; clearTimeout(self._pickT); self._pickT = setTimeout(self._closeCat, 380); }
       };
     });
     var curCat = (s.cat === 'SAVED' && !s.saved.length) || (VARIANT === 'B' && s.cat !== 'ALL' && !pool.some(function (p) { return p.cat === s.cat; })) ? 'ALL' : s.cat;
@@ -1471,6 +1508,11 @@ class Component extends DCLogic {
       var on = s.view === v.id;
       return { aria: v.aria, icon: v.icon, pick: set({ view: v.id, cur: 0 }), pressed: on ? 'true' : 'false', fg: on ? '#FFFFFF' : '#8A8A86', line: 'transparent' };
     });
+    // archive door: the earlier pieces drift past inside it (two identical halves = endless loop)
+    var archPieces = P.filter(function (p) { return p.archive && p.imgs.length; });
+    var half = archPieces.slice(0, 10).map(function (p) { return { src: shots(p)[0].thumb }; });
+    while (half.length && half.length < 5) half = half.concat(half);
+    var reel = half.concat(half);
     self._n = list.length;
     var onRow = function (e) {
       var el = e.currentTarget;
@@ -1710,9 +1752,9 @@ class Component extends DCLogic {
       }),
       catRef: this._catRef, catThumbRef: this._catThumbRef, onCat: this._onCat, onTile: this._onTile,
       catOpen: !!s.catOpen, toggleCat: s.catOpen ? this._closeCat : set({ catOpen: true, ccyOpen: false }), closeCat: this._closeCat, catPopRef: this._catPopRef,
-      catExpanded: s.catOpen ? 'true' : 'false', catBtnLabel: curCat === 'ARCHIVE' ? 'ARCHIVE' : curCat, catOn: !!(s.catOpen && !s.catClosing), catBg: s.catOpen && !s.catClosing ? '#0E0E0E' : 'rgba(255, 255, 255, 0.9)', catFg: s.catOpen && !s.catClosing ? '#FFFFFF' : '#0E0E0E', catLine: s.catOpen && !s.catClosing ? '#0E0E0E' : '#CFCFCB', catChev: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catRows: s.catOpen && !s.catClosing ? '1fr' : '0fr', catDash: s.catOpen && !s.catClosing ? '0' : '48.7', catRot: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catBd: s.catOpen ? '#0E0E0E' : '#CFCFCB',
+      catExpanded: s.catOpen ? 'true' : 'false', catBtnLabel: (curCat === 'ALL' || arch) ? 'CATEGORY' : curCat, catSet: curCat !== 'ALL' && !arch, catChevShow: (curCat === 'ALL' || arch) ? 'block' : 'none', catPadR: (curCat === 'ALL' || arch) ? '10px' : '0', catLs: (curCat === 'ALL' || arch) ? '0.06em' : '0.12em', clearCat: function () { self.setState({ cat: 'ALL', cur: 0 }); if (self._row) self._row.scrollLeft = 0; if (s.catOpen) self._closeCat(); }, catOn: !!(s.catOpen && !s.catClosing), catBg: s.catOpen && !s.catClosing ? '#0E0E0E' : 'rgba(255, 255, 255, 0.9)', catFg: s.catOpen && !s.catClosing ? '#FFFFFF' : '#0E0E0E', catLine: (s.catOpen && !s.catClosing) || (curCat !== 'ALL' && !arch) ? '#0E0E0E' : '#CFCFCB', catChev: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catRows: s.catOpen && !s.catClosing ? '1fr' : '0fr', catDash: s.catOpen && !s.catClosing ? '0' : '48.7', catRot: s.catOpen && !s.catClosing ? 'rotate(180deg)' : 'none', catBd: s.catOpen ? '#0E0E0E' : '#CFCFCB',
       catChev: s.catOpen ? 'M6 15 L12 9 L18 15' : 'M6 9 L12 15 L18 9',
-      catNow: curCat, catNowCount: pad(list.length), catAria: 'Category: ' + curCat + '. Change category',
+      catNow: curCat, catNowCount: pad(list.length), catAria: curCat === 'ALL' ? 'Choose a category' : 'Category: ' + curCat + '. Change category',
       logoRef: this._logoRef, blurRef: this._blurRef, maskRef: this._maskRef, openMainRef: this._openMainRef,
       introVidRef: this._introVidRef, skipIntro: this._skipIntro,
       introPhotos: [],
@@ -1746,6 +1788,7 @@ class Component extends DCLogic {
       vsDown: function (e) { self._vsx = e.clientX; self._vsDone = false; },
       vsMove: function (e) { if (self._vsx == null || self._vsDone) return; var dx = e.clientX - self._vsx; if (Math.abs(dx) < 12) return; self._vsDone = true; var v = dx > 0 ? 'scroll' : 'grid'; if (self.state.view !== v) self.setState({ view: v, cur: 0 }); },
       vsUp: function () { self._vsx = null; },
+      archDoor: archPieces.length > 0 && !arch, openArch: function () { self.setState({ cat: 'ARCHIVE', cur: 0 }); if (self._row) self._row.scrollLeft = 0; if (self._sc) self._sc.scrollTop = 0; self._closeCat(); }, doorOp: s.catClosing ? '0' : '1', reel: reel, reelDur: (reel.length / 2 * 4.2) + 's',
       viewBtns: viewBtns, knobX: s.view === 'grid' ? '0px' : '26px', showArch: arch && s.screen === 'index', archCount: pad(list.length), leaveArch: function () { self.setState({ cat: 'ALL', cur: 0 }); if (self._row) self._row.scrollLeft = 0; }, tileH: arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)', fadeH: s.screen === 'index' && s.view === 'grid' ? 'max(72px, calc(100dvh - ' + (arch ? 319.5 : 291.5) + 'px - 3 * ' + (arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)') + '))' : '76px', gridItems: gridItems, seasonTabs: seasonTabs, showTabs: VARIANT === 'B' && s.screen === 'index', fadeFull: screen === 'index' && s.view === 'grid' ? (arch ? '2' : '1') : '0', isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
       rowPrev: rowStep(-1), rowNext: rowStep(1),
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
