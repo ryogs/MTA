@@ -8,20 +8,26 @@
  * - "Go to checkout" sends the bag to /?mta_cart=ID,ID — this fills the WooCommerce cart and opens the
  *   WooCommerce checkout page, where KOMOJU and PayPal take the payment.
  * - Computers see app/gate.html ("Open on your phone").
+ * - Coming-soon mode (on by default): visitors only see app/soon.html.
  *
- * What the shop owner edits in WordPress (no code):
+ * - The shop owner works in /studio/ (inc/studio.php + app/studio.html).
+ *
+ * The same data can also be edited in the normal WordPress admin:
  * - Products (WooCommerce): title, price, images, description. Stock 1 = one-of-one.
  *   Tag "archive" = shown in Archive. Out of stock = shown as SOLD.
  * - Posts: the MTA page. A post with a video = the film at the top; posts with a featured image = photo posts.
  * - Pages: contact, shipping, returns, privacy-policy, legal.
- * - Appearance > Customize > MTA: shipping note shown in every product's info.
+ * - Appearance > Customize > MTA: shipping note shown in every product's info,
+ *   coming-soon mode on/off, and the passphrase for the preview link.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.0.0' );
+define( 'MTA_VERSION', '1.1.0' );
+
+require get_template_directory() . '/inc/studio.php';
 
 /* ---------- theme setup ---------- */
 
@@ -47,13 +53,27 @@ add_action( 'customize_register', function ( $c ) {
 		'description' => '例：国内送料 ¥000 / ご注文から3営業日以内に発送',
 		'type'        => 'textarea',
 	) );
+	$c->add_setting( 'mta_soon', array( 'default' => true, 'sanitize_callback' => 'wp_validate_boolean' ) );
+	$c->add_control( 'mta_soon', array(
+		'section'     => 'mta',
+		'label'       => '公開前モード（Under construction だけを表示）',
+		'description' => 'ONの間、ログインしていない人には Under construction のページだけが出ます。公開するときはチェックを外して「公開」を押します。',
+		'type'        => 'checkbox',
+	) );
+	$c->add_setting( 'mta_preview', array( 'default' => '', 'sanitize_callback' => 'sanitize_key' ) );
+	$c->add_control( 'mta_preview', array(
+		'section'     => 'mta',
+		'label'       => '確認用の合言葉（半角英数字）',
+		'description' => 'クライアントや決済審査の担当者に見せるときのリンク：https://あなたのドメイン/?mta_preview=合言葉　空欄ならリンクは無効です。',
+		'type'        => 'text',
+	) );
 } );
 
 /* ---------- helpers ---------- */
 
 /** HTML to plain text with line breaks kept. */
 function mta_text( $html ) {
-	$html = preg_replace( '/<br\s*\/?>/i', "\n", (string) $html );
+	$html = preg_replace( '/<br\s*\/?>\n?/i', "\n", (string) $html );
 	$html = preg_replace( '/<\/(p|div|h[1-6]|li)>/i', "\n\n", $html );
 	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
 	$text = preg_replace( "/[ \t]+\n/", "\n", $text );
@@ -73,33 +93,6 @@ function mta_img( $attachment_id ) {
 		'thumb' => $thumb ? $thumb : $src,
 		'cut'   => 'image/png' === get_post_mime_type( $attachment_id ),
 	);
-}
-
-/**
- * Product description → info rows.
- * A paragraph that starts with "LABEL:" (capital letters) becomes its own row, e.g.
- *   MATERIAL: Cotton 100%
- *   SIZE: Shoulder 50 / Chest 60 / Length 70
- * Everything else goes into DESCRIPTION.
- */
-function mta_info_rows( $html ) {
-	$rows  = array();
-	$plain = array();
-	foreach ( preg_split( "/\n\s*\n/", mta_text( $html ) ) as $block ) {
-		$block = trim( $block );
-		if ( '' === $block ) {
-			continue;
-		}
-		if ( preg_match( '/^([A-Z][A-Z0-9 &\/\-]{1,24}):\s*(.+)$/s', $block, $m ) ) {
-			$rows[] = array( 'label' => trim( $m[1] ), 'body' => trim( $m[2] ) );
-		} else {
-			$plain[] = $block;
-		}
-	}
-	if ( $plain ) {
-		array_unshift( $rows, array( 'label' => 'DESCRIPTION', 'body' => implode( "\n\n", $plain ) ) );
-	}
-	return $rows;
 }
 
 function mta_is_archive( $product_id ) {
@@ -150,7 +143,7 @@ function mta_products() {
 			'cat'     => mta_cat( $id ),
 			'size'    => '',
 			'imgs'    => $imgs,
-			'info'    => mta_info_rows( $p->get_description() ),
+			'info'    => mta_text( $p->get_description() ), // free text, shown as it was typed
 			'sold'    => ! $p->is_in_stock(),
 			'archive' => mta_is_archive( $id ),
 		);
@@ -171,21 +164,30 @@ function mta_products() {
 	return array_merge( $now, $arch );
 }
 
+/** URL of the video in a post, or ''. */
+function mta_post_video( $post ) {
+	if ( preg_match( '/<video[^>]+src="([^"]+)"/i', $post->post_content, $m ) ) {
+		return $m[1];
+	}
+	$videos = get_attached_media( 'video', $post->ID );
+	return $videos ? (string) wp_get_attachment_url( reset( $videos )->ID ) : '';
+}
+
+/** Text of a post without the video. */
+function mta_post_text( $post ) {
+	return mta_text( strip_shortcodes( preg_replace( '/<!-- wp:video[\s\S]*?<!-- \/wp:video -->|<video[\s\S]*?<\/video>/i', '', $post->post_content ) ) );
+}
+
 /** MTA page: newest post with a video = the film; posts with a featured image = photo posts. */
 function mta_posts() {
 	$film  = null;
 	$posts = array();
 	$q     = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 40 ) );
 	foreach ( $q as $post ) {
-		$text = mta_text( strip_shortcodes( preg_replace( '/<video[\s\S]*?<\/video>|<!-- wp:video[\s\S]*?<!-- \/wp:video -->/i', '', $post->post_content ) ) );
 		if ( ! $film ) {
-			$videos = get_attached_media( 'video', $post->ID );
-			$src    = $videos ? wp_get_attachment_url( reset( $videos )->ID ) : '';
-			if ( ! $src && preg_match( '/<video[^>]+src="([^"]+)"/i', $post->post_content, $m ) ) {
-				$src = $m[1];
-			}
+			$src = mta_post_video( $post );
 			if ( $src ) {
-				$film = array( 'src' => $src, 'text' => $text );
+				$film = array( 'src' => $src, 'text' => mta_post_text( $post ) );
 				continue;
 			}
 		}
@@ -252,14 +254,69 @@ function mta_data() {
 		'pages'    => mta_pages(),
 		'shipping' => (string) get_theme_mod( 'mta_shipping', '' ),
 		'country'  => mta_country(),
-		'cartUrl'  => add_query_arg( 'mta_cart', '', home_url( '/' ) ),
+		'cartUrl'  => home_url( '/?mta_cart=' ),
 	);
 }
+
+/* ---------- coming-soon mode ---------- */
+
+function mta_soon_on() {
+	return (bool) get_theme_mod( 'mta_soon', true );
+}
+
+/** Logged-in shop staff, or someone who opened the preview link. */
+function mta_can_preview() {
+	if ( current_user_can( 'edit_posts' ) ) {
+		return true;
+	}
+	$key = (string) get_theme_mod( 'mta_preview', '' );
+	if ( '' === $key ) {
+		return false;
+	}
+	$token = hash_hmac( 'sha256', $key, wp_salt() );
+	if ( isset( $_GET['mta_preview'] ) && hash_equals( $key, sanitize_key( wp_unslash( $_GET['mta_preview'] ) ) ) ) {
+		setcookie( 'mta_preview', $token, time() + 14 * 86400, '/', '', is_ssl(), true );
+		$_COOKIE['mta_preview'] = $token;
+		return true;
+	}
+	return isset( $_COOKIE['mta_preview'] ) && hash_equals( $token, (string) $_COOKIE['mta_preview'] );
+}
+
+/* Runs before everything else, so no shop, product or checkout page leaks while the mode is on. */
+add_action( 'template_redirect', function () {
+	if ( ! mta_soon_on() || is_robots() || is_favicon() ) {
+		return;
+	}
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true ); // keep cache plugins from mixing up the two versions of the site
+	}
+	nocache_headers();
+	if ( ! mta_can_preview() ) {
+		mta_render( 'soon' );
+	}
+}, 0 );
+
+/* The public data addresses of WordPress / WooCommerce stay closed too. Payment notifications use other addresses. */
+add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {
+	if ( null === $result && mta_soon_on() && preg_match( '#^/(wc/store|wp/v2/(posts|pages|media|product|search|users))#', $request->get_route() ) ) {
+		$user = wp_validate_auth_cookie( '', 'logged_in' ); // staff placing a test order
+		if ( ! mta_can_preview() && ! ( $user && user_can( $user, 'edit_posts' ) ) ) {
+			return new WP_Error( 'mta_soon', 'Coming soon', array( 'status' => 403 ) );
+		}
+	}
+	return $result;
+}, 10, 3 );
+
+add_action( 'admin_notices', function () {
+	if ( mta_soon_on() ) {
+		echo '<div class="notice notice-warning"><p>MTA：公開前モードがONです。お客さんには Under construction のページだけが表示されています（外観 → カスタマイズ → MTA で切り替え）。</p></div>';
+	}
+} );
 
 /* ---------- output the app pages ---------- */
 
 function mta_render( $which ) {
-	$files = array( 'opening' => 'opening.html', 'shop' => 'shop.html', 'gate' => 'gate.html' );
+	$files = array( 'opening' => 'opening.html', 'shop' => 'shop.html', 'gate' => 'gate.html', 'soon' => 'soon.html' );
 	$html  = file_get_contents( get_template_directory() . '/app/' . $files[ $which ] );
 	$json  = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 
@@ -269,7 +326,7 @@ function mta_render( $which ) {
 			. ';window.MTA_GATE_URL=' . wp_json_encode( add_query_arg( 'mta', 'gate', home_url( '/' ) ), $json ) . ';</script>';
 	} elseif ( 'shop' === $which ) {
 		$inject .= '<script>window.MTA_DATA=' . wp_json_encode( mta_data(), $json ) . ';</script>';
-	} else {
+	} elseif ( 'gate' === $which ) {
 		$inject .= '<script>window.MTA_HOME=' . wp_json_encode( home_url( '/' ), $json ) . ';</script>';
 	}
 	$html = preg_replace( '/<meta charset="utf-8">/i', '<meta charset="utf-8">' . $inject, $html, 1 );
