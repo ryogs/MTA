@@ -168,7 +168,7 @@ function mta_st_stats( WP_REST_Request $r ) {
 	foreach ( $orders as $o ) {
 		$paid = $o->get_date_paid() ? $o->get_date_paid() : $o->get_date_created();
 		$when = ( new DateTimeImmutable( '@' . $paid->getTimestamp() ) )->setTimezone( $tz );
-		$net  = (float) $o->get_total() - (float) $o->get_total_refunded();
+		$net  = mta_order_yen( $o, (float) $o->get_total() - (float) $o->get_total_refunded() );
 		if ( $when < $prev ) {
 			continue;
 		}
@@ -176,7 +176,7 @@ function mta_st_stats( WP_REST_Request $r ) {
 			$before += $net;
 			continue;
 		}
-		$sum['refund'] += (float) $o->get_total_refunded();
+		$sum['refund'] += mta_order_yen( $o, $o->get_total_refunded() );
 		if ( $when >= $today ) {
 			$todaySum += $net;
 		}
@@ -427,6 +427,8 @@ function mta_st_order_row( $o ) {
 		'items'  => $names,
 		'thumb'  => $thumb,
 		'total'  => (float) $o->get_total(),
+		'cur'    => $o->get_currency(),
+		'yen'    => mta_order_yen( $o, $o->get_total() ),
 	);
 }
 
@@ -487,6 +489,10 @@ function mta_st_order_get( WP_REST_Request $r ) {
 	$row['email']      = $o->get_billing_email();
 	$row['phone']      = $o->get_billing_phone();
 	$row['shipping']   = (float) $o->get_shipping_total() + (float) $o->get_shipping_tax();
+	$row['fees']       = array();
+	foreach ( $o->get_fees() as $f ) {
+		$row['fees'][] = array( 'name' => $f->get_name(), 'total' => (float) $f->get_total() );
+	}
 	$row['shipName']   = $o->get_shipping_method();
 	$row['method']     = $o->get_payment_method_title();
 	$row['txn']        = $o->get_transaction_id();
@@ -541,7 +547,7 @@ function mta_st_order_do( WP_REST_Request $r ) {
 				return mta_st_err( 'この注文は返金できません。' );
 			}
 			if ( $amount <= 0 || $amount > $left ) {
-				return mta_st_err( '返金額は1円から' . number_format( $left ) . '円までで入れてください。' );
+				return mta_st_err( '返金額は1から' . number_format( $left ) . '（' . $o->get_currency() . '）までで入れてください。' );
 			}
 			$items = array();
 			if ( $r['restock'] && $amount === $left ) {
@@ -588,10 +594,10 @@ add_action( 'woocommerce_email_before_order_table', function ( $o, $to_admin, $p
 }, 10, 4 );
 
 function mta_st_orders_csv() {
-	$rows = array( array( '注文番号', '日時', '状態', '名前', 'メール', '電話', '商品', '送料', '合計', '返金', '支払い方法', '追跡番号' ) );
+	$rows = array( array( '注文番号', '日時', '状態', '名前', 'メール', '電話', '商品', '通貨', '送料', '合計', '返金', '合計（円）', '支払い方法', '追跡番号' ) );
 	foreach ( wc_get_orders( array( 'limit' => -1, 'type' => 'shop_order', 'status' => mta_st_shown_statuses(), 'orderby' => 'date', 'order' => 'DESC' ) ) as $o ) {
 		$b      = mta_st_order_row( $o );
-		$rows[] = array( $b['no'], $b['date'], wc_get_order_status_name( $b['status'] ), $b['name'], $o->get_billing_email(), $o->get_billing_phone(), implode( ' / ', $b['items'] ), $o->get_shipping_total(), $b['total'], $o->get_total_refunded(), $o->get_payment_method_title(), $o->get_meta( '_mta_tracking' ) );
+		$rows[] = array( $b['no'], $b['date'], wc_get_order_status_name( $b['status'] ), $b['name'], $o->get_billing_email(), $o->get_billing_phone(), implode( ' / ', $b['items'] ), $b['cur'], $o->get_shipping_total(), $b['total'], $o->get_total_refunded(), $b['yen'], $o->get_payment_method_title(), $o->get_meta( '_mta_tracking' ) );
 	}
 	$csv = '';
 	foreach ( $rows as $row ) {
@@ -617,7 +623,7 @@ function mta_st_customers() {
 			$out[ $k ] = array( 'email' => $k, 'name' => mta_st_person( $o ), 'country' => $o->get_billing_country(), 'last' => $o->get_date_created()->date_i18n( 'Y/n/j' ), 'count' => 0, 'total' => 0 );
 		}
 		$out[ $k ]['count']++;
-		$out[ $k ]['total'] += (float) $o->get_total() - (float) $o->get_total_refunded();
+		$out[ $k ]['total'] += mta_order_yen( $o, (float) $o->get_total() - (float) $o->get_total_refunded() );
 	}
 	return array( 'items' => array_values( $out ) );
 }
@@ -692,6 +698,10 @@ function mta_st_pages() {
 		$p     = get_page_by_path( $slug );
 		$live  = $p && 'publish' === $p->post_status;
 		$out[] = array( 'slug' => $slug, 'title' => $p ? html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) : $title, 'text' => $p ? mta_text( $p->post_content ) : '', 'live' => $live );
+		if ( 'shipping' === $slug && ! ( $live && end( $out )['text'] ) ) {
+			$out[ count( $out ) - 1 ]['text'] = MTA_SHIP_POLICY; // what the shop shows until this page is saved
+			$out[ count( $out ) - 1 ]['live'] = true;
+		}
 	}
 	return array( 'items' => $out );
 }
@@ -714,62 +724,6 @@ function mta_st_page_save( WP_REST_Request $r ) {
 
 /* ---------- settings ---------- */
 
-/** The flat-rate method for Japan (zone with only JP) or for everywhere else (zone 0). */
-function mta_st_flat( $japan ) {
-	if ( ! $japan ) {
-		$zone = new WC_Shipping_Zone( 0 );
-	} else {
-		$zone = null;
-		foreach ( WC_Shipping_Zones::get_zones() as $z ) {
-			$loc = $z['zone_locations'];
-			if ( 1 === count( $loc ) && 'country' === $loc[0]->type && 'JP' === $loc[0]->code ) {
-				$zone = new WC_Shipping_Zone( $z['id'] );
-				break;
-			}
-		}
-	}
-	$method = null;
-	if ( $zone ) {
-		foreach ( $zone->get_shipping_methods() as $m ) {
-			if ( 'flat_rate' === $m->id ) {
-				$method = $m;
-				break;
-			}
-		}
-	}
-	return array( $zone, $method );
-}
-
-function mta_st_flat_get( $japan ) {
-	list( , $m ) = mta_st_flat( $japan );
-	return $m && $m->is_enabled() ? preg_replace( '/[^\d]/', '', (string) $m->get_option( 'cost' ) ) : '';
-}
-
-function mta_st_flat_set( $japan, $cost ) {
-	$cost               = preg_replace( '/[^\d]/', '', (string) $cost );
-	list( $zone, $m )   = mta_st_flat( $japan );
-	if ( '' === $cost ) {
-		if ( $m ) {
-			$zone->delete_shipping_method( $m->instance_id );
-		}
-		return;
-	}
-	if ( ! $zone ) {
-		$zone = new WC_Shipping_Zone();
-		$zone->set_zone_name( '日本' );
-		$zone->add_location( 'JP', 'country' );
-		$zone->save();
-	}
-	$iid               = $m ? $m->instance_id : $zone->add_shipping_method( 'flat_rate' );
-	$key               = 'woocommerce_flat_rate_' . $iid . '_settings';
-	$opt               = (array) get_option( $key, array() );
-	$opt['title']      = $japan ? '送料 / Shipping' : 'International shipping';
-	$opt['tax_status'] = 'none';
-	$opt['cost']       = $cost;
-	update_option( $key, $opt );
-	WC_Cache_Helper::get_transient_version( 'shipping', true );
-}
-
 function mta_st_gateways() {
 	$out = array();
 	foreach ( WC()->payment_gateways()->payment_gateways() as $g ) {
@@ -784,9 +738,16 @@ function mta_st_settings() {
 	return array(
 		'soon'       => mta_soon_on(),
 		'preview'    => (string) get_theme_mod( 'mta_preview', '' ),
-		'shipNote'   => (string) get_theme_mod( 'mta_shipping', '' ),
-		'shipJp'     => mta_st_flat_get( true ),
-		'shipWorld'  => mta_st_flat_get( false ),
+		'shipNote'   => (string) get_theme_mod( 'mta_shipping', '' ) ? (string) get_theme_mod( 'mta_shipping', '' ) : MTA_SHIP_NOTE,
+		'regions'    => array_map( function ( $k ) {
+			$r = mta_ship_rates()[ $k ];
+			return array( 'id' => $k, 'name' => mta_regions()[ $k ][1], 'first' => (string) $r[0], 'more' => (string) $r[1] );
+		}, array_keys( mta_regions() ) ),
+		'multi'      => (bool) get_option( 'mta_multi', 1 ),
+		'margin'     => mta_fx_margin(),
+		'usDuty'     => mta_us_duty(),
+		'fxAge'      => mta_fx_raw()['t'] ? human_time_diff( mta_fx_raw()['t'] ) : '',
+		'fxOk'       => time() - mta_fx_raw()['t'] <= 4 * DAY_IN_SECONDS,
 		'mail'       => ! empty( $new['recipient'] ) ? $new['recipient'] : get_option( 'admin_email' ),
 		'gateways'   => mta_st_gateways(),
 		'komoju'     => '' === $key ? 'none' : ( 0 === strpos( $key, 'sk_test' ) ? 'test' : 'live' ),
@@ -814,11 +775,26 @@ function mta_st_settings_save( WP_REST_Request $r ) {
 	if ( isset( $b['shipNote'] ) ) {
 		set_theme_mod( 'mta_shipping', sanitize_textarea_field( (string) $b['shipNote'] ) );
 	}
-	if ( isset( $b['shipJp'] ) ) {
-		mta_st_flat_set( true, $b['shipJp'] );
+	if ( isset( $b['regions'] ) && is_array( $b['regions'] ) ) {
+		$rates = mta_ship_rates();
+		foreach ( $rates as $k => $old ) {
+			if ( isset( $b['regions'][ $k ] ) ) {
+				$two         = array_map( function ( $v ) {
+					return preg_replace( '/[^\d]/', '', function_exists( 'mb_convert_kana' ) ? mb_convert_kana( (string) $v, 'n' ) : (string) $v );
+				}, array_pad( array_values( (array) $b['regions'][ $k ] ), 2, '' ) );
+				$rates[ $k ] = array( '' === $two[0] ? '' : (int) $two[0], (int) $two[1] );
+			}
+		}
+		mta_ship_sync( $rates );
 	}
-	if ( isset( $b['shipWorld'] ) ) {
-		mta_st_flat_set( false, $b['shipWorld'] );
+	if ( isset( $b['multi'] ) ) {
+		update_option( 'mta_multi', $b['multi'] ? 1 : 0 );
+	}
+	if ( isset( $b['margin'] ) ) {
+		update_option( 'mta_fx_margin', min( 15, max( 0, (float) $b['margin'] ) ) );
+	}
+	if ( isset( $b['usDuty'] ) ) {
+		update_option( 'mta_us_duty', min( 60, max( 0, (float) $b['usDuty'] ) ) );
 	}
 	if ( isset( $b['gateway'] ) ) {
 		foreach ( WC()->payment_gateways()->payment_gateways() as $g ) {

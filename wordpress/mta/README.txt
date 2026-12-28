@@ -12,6 +12,11 @@ Studio (the shop owner's own admin)
 - Give the owner a WordPress user with the role "Shop manager".
 - Code: inc/studio.php (data) and app/studio.html (screen).
 
+Selling abroad (inc/world.php)
+- Prices are stored in yen. The visitor is charged in the currency they chose, when KOMOJU / PayPal support it (else US dollars).
+- Shipping by region from Tokyo, prepaid US import duty, exchange margin: /studio/ > settings.
+- The checkout is English unless the browser is Japanese.
+
 Where things come from
 - Shop pieces  = WooCommerce products (title, price, images, description). Stock 1 per piece.
   · Tag "archive"  → shown in Archive

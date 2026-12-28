@@ -31,8 +31,21 @@ while ( have_posts() ) :
 		?>
 		<h1 class="mta-title"><?php the_title(); ?></h1>
 		<?php
+	elseif ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) :
+		?>
+		<h1 class="mta-title">Thank you</h1>
+		<?php
+	elseif ( is_checkout() ) :
+		?>
+		<h1 class="mta-title">Checkout</h1>
+		<?php
 	endif;
 	the_content();
+	if ( function_exists( 'is_checkout' ) && is_checkout() && ! is_order_received_page() ) :
+		?>
+		<p class="mta-note">Shipped from Tokyo by tracked express mail. Orders to the United States include prepaid import duties. In all other countries outside Japan, import duties and taxes are paid by the recipient on delivery.</p>
+		<?php
+	endif;
 endwhile;
 ?>
 </main>

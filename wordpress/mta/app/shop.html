@@ -136,13 +136,13 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-for>
 </div>
 <sc-if value="{{archDoor}}" hint-placeholder-val="{{ false }}">
-<div style="position: relative; width: 100%; height: 88px; background: #0E0E0E; color: #FFFFFF; overflow: hidden; opacity: {{doorOp}}; transition: opacity 200ms ease-in; animation: doorIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both">
-<button type="button" data-door="1" onClick="{{openArch}}" aria-label="Open the archive" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: #FFFFFF; cursor: pointer"><span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font: 400 62px/62px 'Six Caps', 'Geist', sans-serif; letter-spacing: 0.025em; text-transform: uppercase">Archive</span>
-<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; right: 15px; top: 50%; margin-top: -6.5px"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="#FFFFFF" stroke-width="1.5"></path></svg></button>
-<div ref="{{reelRef}}" data-reel="1" onScroll="{{reelScroll}}" onPointerDown="{{reelHold}}" onTouchStart="{{reelHold}}" onClick="{{openArch}}" aria-hidden="true" style="position: absolute; left: 122px; right: 38px; top: 0; bottom: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; display: flex; align-items: center; padding: 0 22px; box-sizing: border-box; cursor: pointer; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%)">
-<sc-for list="{{reel}}" as="r" hint-placeholder-count="4"><img src="{{r.src}}" alt="" decoding="async" draggable="false" style="flex: none; width: 64px; height: 64px; margin: 0 7px 6px; object-fit: contain; filter: grayscale(1) contrast(1.05); pointer-events: none"></sc-for>
+<div style="position: relative; width: 100%; height: 70px; background: #0E0E0E; color: #FFFFFF; overflow: hidden; opacity: {{doorOp}}; transition: opacity 200ms ease-in; animation: doorIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both">
+<button type="button" data-door="1" onClick="{{openArch}}" aria-label="Open the archives" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: #FFFFFF; cursor: pointer"><span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%)"><svg width="136" height="21.6" viewBox="0 0 629.6 100" aria-hidden="true" style="display: block; overflow: visible"><defs><pattern id="awD" width="20" height="9.1" patternUnits="userSpaceOnUse"><rect width="20" height="9.1" fill="#FFFFFF"></rect><rect y="6.3" width="20" height="2.8" fill="#8E8E8E"></rect></pattern></defs><path d="M0.0 100.0L68.6 0.0L114.6 0.0L84.0 100.0L56.0 100.0L62.1 80.0L41.1 80.0L27.0 100.0ZM78.3 27.0L68.8 58.0L55.8 58.0ZM120.6 0.0L186.6 0.0L193.5 10.0L180.7 52.0L165.6 62.0L169.0 100.0L139.0 100.0L137.4 66.0L128.4 66.0L118.0 100.0L90.0 100.0ZM142.2 21.0L134.8 45.0L155.8 45.0L163.2 21.0ZM215.6 0.0L275.6 0.0L268.2 24.0L226.2 24.0L210.3 76.0L252.3 76.0L245.0 100.0L185.0 100.0L178.1 90.0L202.5 10.0ZM283.6 0.0L311.6 0.0L300.0 38.0L322.0 38.0L333.6 0.0L361.6 0.0L331.0 100.0L303.0 100.0L314.9 61.0L292.9 61.0L281.0 100.0L253.0 100.0ZM369.6 0.0L397.6 0.0L367.0 100.0L339.0 100.0ZM401.6 0.0L429.6 0.0L426.2 60.0L457.6 0.0L485.6 0.0L431.0 100.0L395.0 100.0ZM488.6 0.0L552.6 0.0L545.8 22.0L509.8 22.0L504.6 39.0L535.6 39.0L528.9 61.0L497.9 61.0L492.7 78.0L528.7 78.0L522.0 100.0L458.0 100.0ZM569.6 0.0L629.6 0.0L622.8 22.0L580.8 22.0L575.6 39.0L607.6 39.0L614.6 49.0L602.1 90.0L589.0 100.0L529.0 100.0L535.7 78.0L577.7 78.0L582.9 61.0L550.9 61.0L544.0 51.0L556.5 10.0Z" fill="url(#awD)" fill-rule="evenodd"></path></svg></span>
+<svg width="7" height="7" viewBox="0 0 8 8" aria-hidden="true" style="position: absolute; right: 9px; top: 9px; opacity: 0.75"><path d="M1 7 L7 1 M2.4 1 H7 V5.6" fill="none" stroke="#FFFFFF" stroke-width="1.1"></path></svg></button>
+<div ref="{{reelRef}}" data-reel="1" onScroll="{{reelScroll}}" onPointerDown="{{reelHold}}" onTouchStart="{{reelHold}}" onClick="{{openArch}}" aria-hidden="true" style="position: absolute; left: 156px; right: 20px; top: 0; bottom: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; display: flex; align-items: center; padding: 0 16px; box-sizing: border-box; cursor: pointer; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%)">
+<sc-for list="{{reel}}" as="r" hint-placeholder-count="4"><img src="{{r.src}}" alt="" decoding="async" draggable="false" style="flex: none; width: 52px; height: 52px; margin: 0 5px; object-fit: contain; filter: grayscale(1) contrast(1.05); pointer-events: none"></sc-for>
 </div>
-<span aria-hidden="true" style="position: absolute; left: calc(50% + 42px); bottom: 8px; width: 34px; height: 2px; margin-left: -17px; border-radius: 1px; background: rgba(255, 255, 255, 0.22); overflow: hidden; pointer-events: none"><span ref="{{reelBar}}" style="position: absolute; left: 0; top: 0; height: 2px; width: 34px; border-radius: 1px; background: #FFFFFF"></span></span>
+<span aria-hidden="true" style="position: absolute; right: 9px; bottom: 8px; width: 18px; height: 1px; background: rgba(255, 255, 255, 0.25); overflow: hidden; pointer-events: none"><span ref="{{reelBar}}" style="position: absolute; left: 0; top: 0; height: 1px; width: 18px; background: rgba(255, 255, 255, 0.85)"></span></span>
 </div>
 </sc-if>
 </sc-if>
@@ -150,12 +150,12 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </div>
 </div>
 <sc-if value="{{showArch}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 0 0 18px; animation: mFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 16px 0 12px; padding: 0 0 20px; animation: mFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards">
+<button type="button" data-pop="1" onClick="{{leaveArch}}" aria-label="Back to the shop" style="flex: none; width: 40px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 1px solid #CFCFCB; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3.5 M7.5 3.5 L3 8 L7.5 12.5" fill="none" stroke="#0E0E0E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
 <div style="display: flex; flex-direction: column; gap: 7px">
-<h2 style="margin: 0; font: 400 46px/38px 'Six Caps', 'Geist', sans-serif; letter-spacing: 0.025em; text-transform: uppercase">Archive</h2>
-<span style="font: 400 11px 'Geist', sans-serif; color: #8A8A86">Earlier pieces, kept on record.</span>
+<h2 aria-label="Archives" style="margin: 0"><svg width="150" height="23.8" viewBox="0 0 629.6 100" aria-hidden="true" style="display: block; overflow: visible"><defs><pattern id="awP" width="20" height="9.1" patternUnits="userSpaceOnUse"><rect width="20" height="9.1" fill="#6E6E6E"></rect><rect y="6.3" width="20" height="2.8" fill="#2E2E2E"></rect></pattern></defs><path d="M0.0 100.0L68.6 0.0L114.6 0.0L84.0 100.0L56.0 100.0L62.1 80.0L41.1 80.0L27.0 100.0ZM78.3 27.0L68.8 58.0L55.8 58.0ZM120.6 0.0L186.6 0.0L193.5 10.0L180.7 52.0L165.6 62.0L169.0 100.0L139.0 100.0L137.4 66.0L128.4 66.0L118.0 100.0L90.0 100.0ZM142.2 21.0L134.8 45.0L155.8 45.0L163.2 21.0ZM215.6 0.0L275.6 0.0L268.2 24.0L226.2 24.0L210.3 76.0L252.3 76.0L245.0 100.0L185.0 100.0L178.1 90.0L202.5 10.0ZM283.6 0.0L311.6 0.0L300.0 38.0L322.0 38.0L333.6 0.0L361.6 0.0L331.0 100.0L303.0 100.0L314.9 61.0L292.9 61.0L281.0 100.0L253.0 100.0ZM369.6 0.0L397.6 0.0L367.0 100.0L339.0 100.0ZM401.6 0.0L429.6 0.0L426.2 60.0L457.6 0.0L485.6 0.0L431.0 100.0L395.0 100.0ZM488.6 0.0L552.6 0.0L545.8 22.0L509.8 22.0L504.6 39.0L535.6 39.0L528.9 61.0L497.9 61.0L492.7 78.0L528.7 78.0L522.0 100.0L458.0 100.0ZM569.6 0.0L629.6 0.0L622.8 22.0L580.8 22.0L575.6 39.0L607.6 39.0L614.6 49.0L602.1 90.0L589.0 100.0L529.0 100.0L535.7 78.0L577.7 78.0L582.9 61.0L550.9 61.0L544.0 51.0L556.5 10.0Z" fill="url(#awP)" fill-rule="evenodd"></path></svg></h2>
+<span style="font: 400 11px 'Geist', sans-serif; color: #767672">Previous products</span>
 </div>
-<button type="button" data-pop="1" onClick="{{leaveArch}}" aria-label="Back to the current collection" style="flex: none; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #0E0E0E; background: #FFFFFF; color: #0E0E0E; display: flex; align-items: center; gap: 6px; font: 500 10px 'Geist', sans-serif; letter-spacing: 0.12em; cursor: pointer"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3.5 M7.5 3.5 L3 8 L7.5 12.5" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>NOW</button>
 </div>
 </sc-if>
 <sc-if value="{{showTabs}}" hint-placeholder-val="{{ false }}">
@@ -240,7 +240,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-for>
 </div>
 <sc-if value="{{pinfo}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="About this piece" style="position: absolute; top: 6px; bottom: 6px; left: -2px; right: -2px; z-index: 3; box-sizing: border-box; background: #FFFFFF; border: 1px solid #0E0E0E; box-shadow: 0 24px 60px rgba(14, 14, 14, 0.16); display: flex; flex-direction: column; overflow: hidden; transform-origin: 85% 0%; animation: bagIn 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both">
+<div role="region" aria-label="About this piece" style="position: absolute; top: 8px; bottom: 6px; left: -2px; right: -2px; z-index: 3; box-sizing: border-box; background: #FFFFFF; border: 1px solid #0E0E0E; box-shadow: 0 24px 60px rgba(14, 14, 14, 0.16); display: flex; flex-direction: column; overflow: hidden; transform-origin: 85% 0%; animation: bagIn 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both">
 <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 20px 18px; font: 400 14px/1.65 'Geist', sans-serif; letter-spacing: -0.005em; color: #0E0E0E; white-space: pre-line; overflow-wrap: anywhere">{{infoText}}</div>
 <div style="display: {{shipShow}}; flex: none; max-height: 40%; overflow-y: auto; box-sizing: border-box; grid-template-columns: 74px 1fr; gap: 10px; padding: 12px 18px 13px; border-top: 1px solid #0E0E0E"><span style="font: 500 9px/18px 'Geist', sans-serif; letter-spacing: 0.12em; color: #8A8A86">SHIPPING</span><span style="font: 400 12px/18px 'Geist', sans-serif; color: #0E0E0E; white-space: pre-line">{{shipNote}}</span></div>
 </div>
@@ -309,86 +309,53 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 </sc-if>
 
 <sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
-<main style="padding: 14px 16px 150px; display: flex; flex-direction: column; gap: 26px">
+<main style="padding: 10px 16px 150px; display: flex; flex-direction: column; gap: 30px">
 <div style="display: flex; justify-content: space-between; align-items: center">
-<h2 style="margin: 0; font: 500 15px/1.15 'Geist', sans-serif; letter-spacing: -0.015em">Checkout</h2>
-<button type="button" onClick="{{goIndex}}" aria-label="Close checkout" style="width: 38px; height: 38px; margin-right: -2px; padding: 0; border: 0; border-radius: 19px; background: rgba(243, 243, 245, 0.9); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3 L19 19 M19 3 L3 19" stroke="#0E0E0E" stroke-width="2"></path></svg></button>
+<h2 style="margin: 0; font: 300 30px/1 'Geist', sans-serif; letter-spacing: -0.035em">Checkout</h2>
+<button type="button" onClick="{{goIndex}}" aria-label="Close checkout" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5 L12.5 12.5 M12.5 1.5 L1.5 12.5" stroke="#0E0E0E" stroke-width="1.2" stroke-linecap="round" fill="none"></path></svg></button>
 </div>
 
-<section style="border-radius: 22px; background: #F4F4F6; overflow: hidden">
-<button type="button" onClick="{{toggleSum}}" aria-expanded="{{sumExpanded}}" style="width: 100%; min-height: 64px; padding: 10px 16px; border: 0; background: none; display: flex; align-items: center; gap: 12px; color: #0E0E0E; text-align: left; cursor: pointer">
-<span style="display: flex; flex: none">
-<sc-for list="{{sumShots}}" as="t" hint-placeholder-count="2">
-<span style="width: 34px; height: 42px; margin-right: -10px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 0 0 2px #F4F4F6; display: flex; align-items: center; justify-content: center"><img src="{{t.thumb}}" alt="" loading="lazy" decoding="async" draggable="false" style="width: 100%; height: 100%; border-radius: 9px; object-fit: contain; filter: {{t.shs}}; mix-blend-mode: {{t.mb}}; pointer-events: none"></span>
-</sc-for>
-</span>
-<span style="flex: 1; padding-left: 10px; font: 400 13px 'Geist', sans-serif; color: #6A6A66">{{sumLabel}}</span>
-<span style="font: 500 14px 'Geist', sans-serif; font-variant-numeric: tabular-nums">{{total}}</span>
-<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{sumRot}}; transition: transform 380ms cubic-bezier(0.3, 1.45, 0.45, 1)"><path d="M6 9 L12 15 L18 9" fill="none" stroke="#0E0E0E" stroke-width="2"></path></svg>
-</button>
-<div style="display: grid; grid-template-rows: {{sumRows}}; transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1)">
-<div style="min-height: 0; overflow: hidden">
-<div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; font: 400 13px 'Geist', sans-serif">
+<section style="border: 1px solid #0E0E0E; font: 400 14px 'Geist', sans-serif">
 <sc-for list="{{bagItems}}" as="b" hint-placeholder-count="2">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 0.5px solid rgba(14, 14, 14, 0.12)"><span>{{b.name}}<span style="margin-left: 6px; color: #6A6A66">{{b.sizeTxt}}</span></span><span style="font-variant-numeric: tabular-nums">{{b.price}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E2E2DE"><img src="{{b.shot.thumb}}" alt="" decoding="async" draggable="false" style="flex: none; width: 46px; height: 52px; object-fit: contain; filter: {{b.shot.shs}}; pointer-events: none"><span style="flex: 1; min-width: 0">{{b.name}}</span><span style="font-variant-numeric: tabular-nums">{{b.price}}</span></div>
 </sc-for>
-<div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 0.5px solid rgba(14, 14, 14, 0.12); color: #6A6A66"><span>Subtotal</span><span style="font-variant-numeric: tabular-nums">{{subtotal}}</span></div>
-<div style="display: flex; justify-content: space-between; color: #6A6A66"><span>Shipping</span><span style="font-variant-numeric: tabular-nums">{{shipping}}</span></div>
-</div>
-</div>
+<div style="padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 7px; font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; color: #6A6A66"><span>Shipping to {{landName}}</span><span>{{shipping}}</span></div>
+<div style="display: {{dutyShow}}; justify-content: space-between; color: #6A6A66"><span>US import duties (prepaid)</span><span>{{duty}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px; font-weight: 500"><span>Total</span><span style="font-size: 20px; letter-spacing: -0.02em">{{total}}</span></div>
 </div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 10px">
-<span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">Express checkout</span>
-<div style="display: grid; grid-template-columns: repeat({{expCols}}, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{express}}" as="x" hint-placeholder-count="3">
-<button type="button" onClick="{{placeOrder}}" style="height: 48px; border-radius: 24px; border: 0; background: {{x.bg}}; color: {{x.fg}}; font: 500 13px 'Geist', sans-serif; cursor: pointer">{{x.label}}</button>
-</sc-for>
+<span style="font: 500 11px 'Geist', sans-serif; letter-spacing: 0.1em">DELIVERY</span>
+<div style="position: relative">
+<select onChange="{{pickLand}}" aria-label="Country / region" autocomplete="country" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CFCFCB; border-radius: 0; background: #FFFFFF; font: 400 16px 'Geist', sans-serif; color: #0E0E0E; -webkit-appearance: none; appearance: none; padding: 14px 34px 0 14px; height: 58px; border-color: #0E0E0E; text-overflow: ellipsis">
+<sc-for list="{{lands}}" as="l" hint-placeholder-count="2"><option value="{{l.code}}" selected="{{l.sel}}">{{l.name}}</option></sc-for>
+</select>
+<span aria-hidden="true" style="position: absolute; left: 15px; top: 9px; font: 400 11px 'Geist', sans-serif; color: #6A6A66; pointer-events: none">Country / region</span>
+<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 14px; top: 24px; pointer-events: none"><path d="M5 9 L12 16 L19 9" fill="none" stroke="#0E0E0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 10px">
-<span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">Contact</span>
-<div style="border-radius: 18px; background: #F4F4F6; overflow: hidden">
-<input id="co-email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" style="width: 100%; height: 52px; padding: 0 16px; border: 0; background: transparent; font: 400 16px 'Geist', sans-serif; color: #0E0E0E; outline-offset: -2px">
-</div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 10px">
-<span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">Shipping</span>
-<div role="radiogroup" aria-label="Ship to" style="display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 22px; background: #F4F4F6">
-<sc-for list="{{regions}}" as="g" hint-placeholder-count="2">
-<button type="button" role="radio" aria-checked="{{g.pressed}}" onClick="{{g.pick}}" style="height: 40px; border-radius: 18px; border: 0; background: {{g.bg}}; box-shadow: {{g.sh}}; color: #0E0E0E; font: 500 13px 'Geist', sans-serif; cursor: pointer; transition: background 200ms ease, box-shadow 200ms ease">{{g.label}}</button>
-</sc-for>
-</div>
-<div style="border-radius: 18px; background: #F4F4F6; overflow: hidden">
 <sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
-<input id="{{f.id}}" type="{{f.type}}" autocomplete="{{f.ac}}" placeholder="{{f.label}}" aria-label="{{f.label}}" style="width: 100%; height: 52px; padding: 0 16px; border: 0; border-top: {{f.bt}}; background: transparent; font: 400 16px 'Geist', sans-serif; color: #0E0E0E; outline-offset: -2px">
+<input id="{{f.id}}" type="{{f.type}}" autocomplete="{{f.ac}}" placeholder="{{f.label}}" aria-label="{{f.label}}" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CFCFCB; border-radius: 0; background: #FFFFFF; font: 400 16px 'Geist', sans-serif; color: #0E0E0E; -webkit-appearance: none; appearance: none">
 </sc-for>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0 4px; font: 400 12px 'Geist', sans-serif; color: #6A6A66"><span>{{shipName}}</span><span style="font-variant-numeric: tabular-nums">{{shipping}}</span></div>
+<p style="margin: 2px 0 0; font: 400 12px/1.55 'Geist', sans-serif; color: #6A6A66">{{shipHint}}</p>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 10px">
-<span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">Payment</span>
-<div role="radiogroup" aria-label="Payment method" style="border-radius: 18px; background: #F4F4F6; overflow: hidden">
+<span style="font: 500 11px 'Geist', sans-serif; letter-spacing: 0.1em">PAYMENT</span>
+<div role="radiogroup" aria-label="Payment method" style="border: 1px solid #0E0E0E">
 <sc-for list="{{pays}}" as="m" hint-placeholder-count="5">
-<button type="button" role="radio" aria-checked="{{m.pressed}}" onClick="{{m.pick}}" style="width: 100%; height: 54px; padding: 0 16px; border: 0; border-top: {{m.bt}}; background: transparent; display: flex; align-items: center; gap: 12px; color: #0E0E0E; text-align: left; cursor: pointer">
-<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: {{m.ring}}; flex: none; transition: border 200ms ease"></span>
-<span style="flex: 1; font: 400 15px 'Geist', sans-serif">{{m.label}}</span>
-<span style="font: 400 11px 'Geist', sans-serif; color: #8A8A86">{{m.note}}</span>
+<button type="button" role="radio" aria-checked="{{m.pressed}}" onClick="{{m.pick}}" style="width: 100%; height: 52px; padding: 0 14px; border: 0; border-top: {{m.bt}}; background: transparent; display: flex; align-items: center; gap: 12px; color: #0E0E0E; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: {{m.ring}}; flex: none; transition: border 200ms ease"></span>
+<span style="flex: 1; font: 400 14px 'Geist', sans-serif">{{m.label}}</span>
+<span style="font: 400 11px 'Geist', sans-serif; color: #767672">{{m.note}}</span>
 </button>
 <sc-if value="{{m.showCard}}" hint-placeholder-val="{{ false }}">
-<div style="margin: 0 12px 12px; height: 50px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; font: 400 14px 'Geist', sans-serif; color: #8A8A86">Card number · MM/YY · CVC</div>
+<div style="margin: 0 14px 14px; height: 46px; padding: 0 13px; border: 1px solid #CFCFCB; display: flex; align-items: center; font: 400 14px 'Geist', sans-serif; color: #767672">Card number · MM/YY · CVC</div>
 </sc-if>
 </sc-for>
 </div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
-<span style="font: 400 12px 'Geist', sans-serif; color: #6A6A66">Before you order</span>
-<p style="margin: 0; font: 400 12px/1.7 'Geist', sans-serif; color: #6A6A66; white-space: pre-line">{{coNote}}</p>
+<p style="margin: 2px 0 0; font: 400 12px/1.55 'Geist', sans-serif; color: #6A6A66; white-space: pre-line">{{coNote}}</p>
 </section>
 </main>
 </sc-if>
@@ -422,7 +389,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 
 <sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 19; pointer-events: none; background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0))"></div>
-<button type="button" onClick="{{placeOrder}}" style="position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 20; height: 54px; border-radius: 27px; border: 0; background: #0E0E0E; color: #FFFFFF; font: 500 14px 'Geist', sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 10px 30px rgba(14, 14, 14, 0.18); cursor: pointer">{{payLabel}}</button>
+<button type="button" onClick="{{placeOrder}}" style="position: absolute; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 20; height: 54px; border-radius: 0; border: 0; background: #E5322D; color: #FFFFFF; font: 600 15px 'Geist', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">{{payLabel}}</button>
 </sc-if>
 
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
@@ -451,7 +418,6 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <button type="button" onClick="{{closeCur}}" style="height: 44px; padding: 0 16px 0 0; border: 0; background: none; text-align: right; font: 500 15px 'Geist', sans-serif; color: #0E0E0E; cursor: pointer">Done</button>
 </div>
 <label style="flex: none; margin: 0 14px; height: 38px; border-radius: 11px; background: #EFEFF1; display: flex; align-items: center; gap: 8px; padding: 0 12px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#8A8A86" stroke-width="1.6"></circle><path d="M11 11 L14.5 14.5" stroke="#8A8A86" stroke-width="1.6" stroke-linecap="round"></path></svg><input type="search" onInput="{{ccySearch}}" placeholder="Search" aria-label="Search currencies" autocomplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: 400 16px 'Geist', sans-serif; color: #0E0E0E"></label>
-<p style="flex: none; margin: 10px 18px 4px; font: 400 11px/1.45 'Geist', sans-serif; color: #8A8A86">Prices are shown as an estimate. You are charged in Japanese yen (JPY).</p>
 <div style="flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px">
 <sc-if value="{{ccyHasSug}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 16px 18px 6px; font: 500 11px 'Geist', sans-serif; letter-spacing: 0.08em; color: #8A8A86">SUGGESTED</div>
@@ -463,6 +429,7 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <sc-for list="{{ccyAll}}" as="cr" hint-placeholder-count="12">
 <button type="button" onClick="{{cr.pick}}" style="width: 100%; height: 50px; padding: 0 18px; border: 0; background: none; display: flex; align-items: center; gap: 10px; text-align: left; color: #0E0E0E; cursor: pointer; box-shadow: inset 18px -0.5px 0 #FFFFFF, inset 0 -0.5px 0 #E6E6E3"><span style="flex: 1; min-width: 0; font: {{cr.weight}} 15px 'Geist', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.name}}</span><span style="font: 400 13px 'Geist', sans-serif; color: #8A8A86">{{cr.tail}}</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="visibility: {{cr.check}}"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </sc-for>
+<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="display: block; padding: 16px 18px 10px; font: 400 10px 'Geist', sans-serif; color: #767672; text-decoration: none">Rates By Exchange Rate API</a>
 </div>
 </div>
 </sc-if>
@@ -561,8 +528,9 @@ button[data-glass]:active{transform:translateX(-50%) scale(1.08,0.94)!important;
 <script type="text/plain" id="logic">
 if (/[?&]cut4/.test(location.search)) document.documentElement.classList.add('cut4');
 // ---- 通貨：場所から自動で選ぶ＋全通貨（レートはネットから、取れないときは手持ちの12通貨） ----
-var MTA_FX = { base: { JPY: 1, USD: 0.0066, EUR: 0.0061, GBP: 0.0052, CNY: 0.047, HKD: 0.051, TWD: 0.21, KRW: 9.2, SGD: 0.0087, AUD: 0.010, CAD: 0.0092, CHF: 0.0058 }, live: null, subs: [] };
+var MTA_FX = { server: (window.MTA_DATA || {}).fx, base: { JPY: 1, USD: 0.0066, EUR: 0.0061, GBP: 0.0052, CNY: 0.047, HKD: 0.051, TWD: 0.21, KRW: 9.2, SGD: 0.0087, AUD: 0.010, CAD: 0.0092, CHF: 0.0058 }, live: null, subs: [] };
 (function () {
+  if (MTA_FX.server && MTA_FX.server.USD) { MTA_FX.live = MTA_FX.server; return; }   // 本番：購入画面と同じレートをサーバーからもらう
   try { var c = JSON.parse(localStorage.getItem('mta_fx') || 'null'); if (c && Date.now() - c.t < 12 * 3600e3) MTA_FX.live = c.rates; } catch (e) {}
   if (!MTA_FX.live && window.fetch) {
     fetch('https://open.er-api.com/v6/latest/JPY').then(function (r) { return r.json(); }).then(function (j) {
@@ -596,6 +564,30 @@ function mtaDetectCcy() {
   if (!c) { try { (navigator.languages || [navigator.language]).some(function (l) { var x = mtaRegionCcy(new Intl.Locale(l).maximize().region); if (x) c = x; return !!x; }); } catch (e) {} }   // ③ 端末の言語
   return c || 'JPY';
 }
+function mtaCountry() {
+  var d = window.MTA_DATA || {}, c = String(d.country || '').toUpperCase();
+  if (!c) { try { c = MTA_TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch (e) {} }
+  if (!c) { try { (navigator.languages || [navigator.language]).some(function (l) { c = new Intl.Locale(l).maximize().region || ''; return !!c; }); } catch (e) {} }
+  return c || 'JP';
+}
+// ---- 送料：東京からの地域別（円）。本番はスタジオの設定が入る ----
+var MTA_SHIP = (window.MTA_DATA || {}).ship || [
+  { name: 'Japan', cost: 2000, more: 500 }, { name: 'Americas', cost: 11500, more: 6000 }, { name: 'Middle East & Africa', cost: 10000, more: 7000 },
+  { name: 'Asia', cost: 6000, more: 3500 }, { name: 'Europe', cost: 8500, more: 5500 }, { name: 'Oceania', cost: 8500, more: 5500 }];
+var MTA_AREA = {
+  'Japan': 'JP',
+  'Middle East & Africa': 'AE SA QA KW BH OM YE IL PS JO LB SY IQ IR TR GE AM AZ KZ UZ TM TJ KG AF DZ AO BJ BW BF BI CM CV CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW',
+  'Americas': 'US PR VI GU MP AS CA MX GT BZ SV HN NI CR PA CU JM HT DO BS BB TT AG DM GD KN LC VC AW CW BM KY TC AI VG MS GP MQ GL BR AR CL CO PE UY PY BO EC VE GY SR GF',
+  'Asia': 'CN HK MO TW KR SG TH MY ID PH VN KH LA MM BN TL IN PK BD LK NP BT MV MN',
+  'Europe': 'GB IE FR DE ES PT IT NL BE LU AT CH LI DK SE NO FI IS EE LV LT PL CZ SK HU SI HR BA RS ME MK AL XK GR BG RO MD UA BY RU MT CY MC SM VA AD GI FO GG JE IM AX',
+  'Oceania': 'AU NZ FJ PG SB VU NC PF WS TO KI TV NR FM MH PW CK NU WF'
+};
+function mtaArea(cc) { for (var k in MTA_AREA) { if ((' ' + MTA_AREA[k] + ' ').indexOf(' ' + cc + ' ') !== -1) return k; } return 'Asia'; }
+function mtaShip(cc, n) { var a = mtaArea(cc), r = MTA_SHIP.filter(function (x) { return x.name === a; })[0]; return r && n ? r.cost + r.more * (n - 1) : 0; }
+var MTA_LANDS = (function () {
+  var N; try { N = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  return Object.keys(MTA_AREA).map(function (k) { return MTA_AREA[k]; }).join(' ').split(' ').map(function (c) { return { code: c, name: N ? N.of(c) : c }; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+})();
 var MTA_CCY_NAMES = (function () { try { return new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { return null; } })();
 function mtaFmt(code, v) {
   try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: code, currencyDisplay: 'symbol', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(v); }
@@ -1023,9 +1015,9 @@ class Component extends DCLogic {
     // archive strip: tiny scroll bar, and a slow drift that lets go as soon as a finger touches it
     this._reelScroll = function () {
       var r = self._reel, b = self._reelB; if (!r || !b) return;
-      var max = r.scrollWidth - r.clientWidth, w = max > 1 ? Math.max(8, 34 * r.clientWidth / r.scrollWidth) : 34;
+      var max = r.scrollWidth - r.clientWidth, w = max > 1 ? Math.max(5, 18 * r.clientWidth / r.scrollWidth) : 18;
       b.parentElement.style.opacity = max > 1 ? '1' : '0';
-      b.style.width = w + 'px'; b.style.transform = 'translateX(' + (max > 1 ? (34 - w) * Math.max(0, Math.min(1, r.scrollLeft / max)) : 0) + 'px)';
+      b.style.width = w + 'px'; b.style.transform = 'translateX(' + (max > 1 ? (18 - w) * Math.max(0, Math.min(1, r.scrollLeft / max)) : 0) + 'px)';
     };
     this._reelBar = function (el) { self._reelB = el; self._reelScroll(); };
     this._reelHold = function () { self._reelRest = performance.now() + 3200; };
@@ -1615,7 +1607,7 @@ class Component extends DCLogic {
     // 本番：バッグの中身をWooCommerceのカートに入れて、WooCommerceの決済ページへ（KOMOJU / PayPal）
     var toWoo = function (ids) {
       var w = ids.map(function (id) { var q = find(id); return q.wid; }).filter(Boolean);
-      var url = D.cartUrl + encodeURIComponent(w.join(','));
+      var url = D.cartUrl + encodeURIComponent(w.join(',')) + '&ccy=' + ccy.code + '&cc=' + mtaCountry();
       try { (window.top || window).location.href = url; } catch (e) { window.location.href = url; }
     };
     var inBag = function (id) { return s.bag.some(function (b) { return b.id === id; }); };
@@ -1656,15 +1648,20 @@ class Component extends DCLogic {
       { id: 'contact', num: '03', title: 'Contact', body: '[Email address]\n[Instagram]' }
     ];
     var POLICIES = [
-      { num: '01', title: 'Shipping', body: '国内配送\n[配送業者]でお届けします。送料は全国一律[¥0,000]（税込）です。\nご注文確定後、[0]営業日以内に発送します。発送時に追跡番号をメールでお知らせします。\n予約商品・受注生産品は、各商品ページに記載の時期に発送します。\n\nInternational\nWe ship worldwide with [carrier]. Shipping is calculated at checkout.\nImport duties, taxes and customs fees are not included in the price and are paid by the recipient.\nDelivery times vary with destination and customs processing.' },
+      { num: '01', slug: 'shipping', title: 'Shipping', body: 'We ship worldwide from Tokyo, Japan, by tracked express mail.\n\nThe shipping cost depends on the region you live in. Enter your delivery address at checkout to see the exact amount before you pay.\n\nYou will receive a tracking number by email when your order ships. Delivery times vary with the destination and customs processing.\n\nImport duties and taxes\nOrders to the United States: import duties are collected at checkout and paid in advance by us.\nAll other countries: import duties, taxes and customs fees are not included, and are paid by the recipient on delivery.' },
       { num: '02', title: 'Returns', body: 'お客様都合の返品・交換\n商品到着後[0]日以内にContactからご連絡ください。未使用・タグ付きの商品に限り承ります。返送料はお客様のご負担です。\nセール品・受注生産品は返品・交換できません。\n\n不良品・誤配送\n商品到着後[0]日以内にContactからご連絡ください。送料当店負担で交換または返金します。\n\nInternational orders\nUnworn items with tags attached can be returned within [0] days of delivery. Return shipping, duties and taxes are not refunded.\n\nRefunds go to the original payment method after the return has been received and checked.' },
       { num: '03', title: 'Privacy Policy', body: '[事業者名]（以下「当店」）は、お客様の個人情報を以下のとおり取り扱います。\n\n取得する情報\n氏名、住所、電話番号、メールアドレス、注文内容、閲覧情報（Cookie等）。カード情報は決済代行会社が処理し、当店は保持しません。\n\n利用目的\n商品の発送、ご注文に関する連絡、お問い合わせへの対応、サービスの改善。ご希望の方へのお知らせの配信。\n\n第三者提供\n配送業者・決済代行会社など業務に必要な委託先を除き、法令に基づく場合のほか、同意なく第三者に提供しません。\n\n開示・訂正・削除\nご本人からの請求には、Contactの窓口で速やかに対応します。\n\nEnglish summary\nWe collect the details needed to process and ship your order and to answer enquiries. Card details are handled by our payment processor and never stored by us. We share data only with the carriers and processors needed to fulfil an order, or where the law requires. To access, correct or delete your data, write to us via Contact.' },
       { num: '04', title: 'Legal Notice', body: '特定商取引法に基づく表記\nNotice under the Act on Specified Commercial Transactions\n\n販売業者 / Seller：[名称]\n運営統括責任者 / Representative：[氏名]\n所在地 / Address：[住所]\n電話番号 / Phone：[電話番号]\nメール / Email：[メールアドレス]\n販売価格 / Prices：各商品ページに税込で表示\n商品代金以外の料金 / Other charges：送料（Shipping参照）。海外発送は関税・輸入税が別途かかります。\n支払方法 / Payment：クレジットカード、Apple Pay、Google Pay\n支払時期 / Payment timing：ご注文確定時\n引渡時期 / Delivery：ご注文確定後[0]営業日以内に発送\n返品・交換 / Returns：Returns参照' }
     ];
     if (D && D.pages) {
       if (D.pages.contact != null) PAGES[2].body = D.pages.contact;
-      if (D.pages.policies && D.pages.policies.length) POLICIES = D.pages.policies.map(function (r, i) { return { num: pad(i + 1), title: r.title, body: r.body }; });
+      if (D.pages.policies && D.pages.policies.length) POLICIES = D.pages.policies.map(function (r, i) { return { num: pad(i + 1), slug: r.slug, title: r.title, body: r.body }; });
     }
+    // 送料の表は設定からそのまま作るので、ポリシーの文章とずれない
+    POLICIES.forEach(function (r) {
+      if (r.slug !== 'shipping' || !MTA_SHIP.length) return;
+      r.body += '\n\nShipping cost per order (each further piece)\n' + MTA_SHIP.map(function (a) { return a.name + ' — ' + (a.cost ? money(a.cost) : 'Free') + (a.more ? ' (+' + money(a.more) + ')' : ''); }).join('\n');
+    });
     var pageData = PAGES.filter(function (p) { return p.id === s.info; })[0] || PAGES[1];
     var page = { title: pageData.title, body: pageData.body || '', hasBody: !!pageData.body, isPolicies: pageData.id === 'policies' };
     var policies = POLICIES.map(function (r) {
@@ -1676,45 +1673,36 @@ class Component extends DCLogic {
       var q = find(b.id);
       return { id: q.id, name: q.name, size: b.size, sizeTxt: '', meta: q.archive ? 'Archive · One of one' : 'One of one', price: money(q.price), d: PATHS[q.kind], shot: shots(q)[0], aria: 'Remove ' + q.name, remove: function () { self.setState({ bag: self.state.bag.filter(function (x) { return x.key !== b.key; }) }); } };
     });
-    var intl = s.region === 'intl';
-    var fieldDefs = (intl ? [
+    var land = s.land || mtaCountry();
+    if (!MTA_LANDS.some(function (l) { return l.code === land; })) land = 'JP';
+    var landName = MTA_LANDS.filter(function (l) { return l.code === land; })[0].name;
+    var intl = land !== 'JP';
+    var fields = [
+      { id: 'co-email', label: 'Email', type: 'email', ac: 'email' },
       { id: 'co-name', label: 'Full name', type: 'text', ac: 'name' },
-      { id: 'co-country', label: 'Country / region', type: 'text', ac: 'country-name' },
       { id: 'co-addr', label: 'Address', type: 'text', ac: 'street-address' },
-      { id: 'co-city', label: 'City, state', type: 'text', ac: 'address-level2' },
-      { id: 'co-zip', label: 'Postal code', type: 'text', ac: 'postal-code' },
+      { id: 'co-city', label: /^(US|CA|AU|MX|BR|IN)$/.test(land) ? 'City, state' : land === 'JP' ? 'City, prefecture' : 'City', type: 'text', ac: 'address-level2' },
+      { id: 'co-zip', label: land === 'US' ? 'ZIP code' : 'Postal code', type: 'text', ac: 'postal-code' },
       { id: 'co-tel', label: 'Phone', type: 'tel', ac: 'tel' }
-    ] : [
-      { id: 'co-name', label: '氏名', type: 'text', ac: 'name' },
-      { id: 'co-zip', label: '郵便番号', type: 'text', ac: 'postal-code' },
-      { id: 'co-addr', label: '住所', type: 'text', ac: 'street-address' },
-      { id: 'co-addr2', label: '建物名・部屋番号', type: 'text', ac: 'address-line2' },
-      { id: 'co-tel', label: '電話番号', type: 'tel', ac: 'tel' }
-    ]);
-    var fields = fieldDefs.map(function (f, i) { return Object.assign({ bt: i ? '0.5px solid rgba(14, 14, 14, 0.12)' : '0' }, f); });
-    var shipJPY = s.bag.length ? (intl ? 3800 : 1200) : 0;
-    var PAYS = intl ? [
-      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard · Amex' },
-      { k: 'apple', label: 'Apple Pay', note: '' },
+    ];
+    var goodsJPY = s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0);
+    var shipJPY = mtaShip(land, s.bag.length);
+    var isUS = /^(US|PR|VI|GU|MP|AS)$/.test(land);
+    var dutyJPY = isUS && goodsJPY * FX.USD <= 2500 ? Math.round(goodsJPY * 0.2) : 0;
+    var PAYS = ccy.code !== 'JPY' ? [
+      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard' },
       { k: 'paypal', label: 'PayPal', note: '' }
     ] : [
-      { k: 'card', label: 'クレジットカード', note: 'Visa · Mastercard · JCB · Amex' },
-      { k: 'apple', label: 'Apple Pay', note: '' },
+      { k: 'card', label: 'Credit card', note: 'Visa · Mastercard · JCB · Amex' },
       { k: 'paypay', label: 'PayPay', note: '' },
-      { k: 'konbini', label: 'コンビニ払い', note: '' },
+      { k: 'konbini', label: 'Convenience store (Japan)', note: '' },
       { k: 'paypal', label: 'PayPal', note: '' }
     ];
     var payK = PAYS.some(function (m) { return m.k === s.pay; }) ? s.pay : 'card';
     var pays = PAYS.map(function (m, i) {
       var on = m.k === payK;
-      return { label: m.label, note: m.note, pressed: on ? 'true' : 'false', ring: on ? '6px solid #0E0E0E' : '1px solid #B4B4B0', bt: i ? '0.5px solid rgba(14, 14, 14, 0.12)' : '0', showCard: on && m.k === 'card', pick: function () { self.setState({ pay: m.k }); } };
+      return { label: m.label, note: m.note, pressed: on ? 'true' : 'false', ring: on ? '6px solid #0E0E0E' : '1px solid #B4B4B0', bt: i ? '1px solid #E2E2DE' : '0', showCard: on && m.k === 'card', pick: function () { self.setState({ pay: m.k }); } };
     });
-    var express = (intl ? ['Apple Pay', 'PayPal'] : ['Apple Pay', 'PayPay', 'PayPal']).map(function (l, i) { return { label: l, bg: i === 0 ? '#0E0E0E' : '#F4F4F6', fg: i === 0 ? '#FFFFFF' : '#0E0E0E' }; });
-    var regions = [{ k: 'jp', label: 'Japan' }, { k: 'intl', label: 'International' }].map(function (g) {
-      var on = (s.region || 'jp') === g.k;
-      return { label: g.label, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 6px rgba(14, 14, 14, 0.10)' : 'none', pick: function () { self.setState({ region: g.k }); } };
-    });
-
     var screen = s.screen;
     var openBag = function () { self.setState({ sheet: 'bag', toast: '' }); };
     var DOCK = [{ label: 'TOP', to: 'open' }, { label: 'PRODUCTS', to: 'index' }, { label: 'INFO', to: 'info' }];
@@ -1821,7 +1809,7 @@ class Component extends DCLogic {
       viewBtns: viewBtns, knobX: s.view === 'grid' ? '0px' : '26px', showArch: arch && s.screen === 'index', archCount: pad(list.length), leaveArch: function () { self.setState({ cat: 'ALL', cur: 0 }); if (self._row) self._row.scrollLeft = 0; }, tileH: arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)', fadeH: s.screen === 'index' && s.view === 'grid' ? 'max(72px, calc(100dvh - ' + (arch ? 319.5 : 291.5) + 'px - 3 * ' + (arch ? 'clamp(90px, calc((100dvh - 410px) / 3), 150px)' : 'clamp(90px, calc((100dvh - 382px) / 3), 150px)') + '))' : '76px', gridItems: gridItems, seasonTabs: seasonTabs, showTabs: VARIANT === 'B' && s.screen === 'index', fadeFull: screen === 'index' && s.view === 'grid' ? (arch ? '2' : '1') : '0', isGrid: s.view === 'grid', isScroll: s.view === 'scroll', onRow: onRow,
       rowPrev: rowStep(-1), rowNext: rowStep(1),
       arrLVis: cur > 0 ? 'visible' : 'hidden', arrRVis: cur < list.length - 1 ? 'visible' : 'hidden',
-      coNote: 'お支払い：ご注文確定時に決済されます（クレジットカード / Apple Pay / Google Pay）。\n発送：ご注文確定後[0]営業日以内に発送します。\n返品・キャンセル：ご注文確定後のキャンセルは承れません。返品条件はPoliciesのReturnsをご確認ください。\n\nPayment is taken when you place the order. Orders ship within [0] business days. Orders cannot be cancelled once placed; see Returns under Policies. International orders: duties and taxes are paid by the recipient.',
+      coNote: 'You are charged ' + ccy.code + ' when you place the order.\nReturns and cancellations: see Policies.',
       curLabel: pad(cur + 1) + ' / ' + pad(list.length),
       rowRef: this._rowRef, barRef: this._barRef, hitDown: hitDown, hitOff: hitOff, hitUp: hitUp, noMenu: noMenu,
       prod: prod, prodD: PATHS[prod.kind], gallery: gallery, segs: segs, gdotX: (s.img * 12) + 'px', hasSegs: gallery.length > 1, onGal: onGal,
@@ -1834,7 +1822,7 @@ class Component extends DCLogic {
       infoText: '[Description — fabric, silhouette and intent, in two or three quiet sentences.]\n\n' + accData.map(function (a) { return a.key.charAt(0) + a.key.slice(1).toLowerCase() + '\n' + a.body; }).join('\n\n'),
       subtotal: money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0)),
       shipping: money(shipJPY),
-      total: money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
+      total: money(goodsJPY + shipJPY + dutyJPY),
       sizes: sizes, sizeCols: sizeList.length, sizeNote: 'Measurements are listed under Size & Fit.',
       tShot: (function () { var t = s.tItem ? find(s.tItem.id) : prod; return shots(t)[0]; })(),
       tMeta: (function () { if (!s.tItem) return ''; var t = find(s.tItem.id); return t.name; })(),
@@ -1842,11 +1830,11 @@ class Component extends DCLogic {
       sumExpanded: s.sumOpen ? 'true' : 'false', sumRows: s.sumOpen ? '1fr' : '0fr', sumRot: s.sumOpen ? 'rotate(180deg)' : 'none',
       sumShots: s.bag.slice(0, 3).map(function (b) { return shots(find(b.id))[0]; }),
       sumLabel: s.bag.length + (s.bag.length === 1 ? ' item' : ' items'),
-      express: express, expCols: express.length, regions: regions, pays: pays,
-      shipName: intl ? 'International shipping' : '国内配送',
-      payLabel: 'Place order · ' + money(s.bag.reduce(function (t, b) { return t + find(b.id).price; }, 0) + shipJPY),
+      pays: pays, landName: landName, lands: MTA_LANDS.map(function (l) { return { code: l.code, name: l.name, sel: l.code === land }; }), pickLand: function (e) { self.setState({ land: e.target.value }); }, dutyShow: dutyJPY ? 'flex' : 'none', duty: money(dutyJPY),
+      shipHint: 'Shipped from Tokyo by tracked express mail. ' + (isUS ? 'Import duties are paid in advance, so there is nothing to pay on delivery.' : intl ? 'Import duties and taxes are paid by you on delivery.' : ''),
+      payLabel: 'Place order · ' + money(goodsJPY + shipJPY + dutyJPY),
       sizeLabel: s.size ? 'SIZE — ' + s.size : 'SELECT SIZE', add: add, buyNow: buyNow, addPlus: prod.sold ? 'none' : 'flex', showBuy: !prod.sold || s.bag.length > 0, buyLabel: prod.sold ? 'Checkout · ' + s.bag.length : 'Go to checkout', buyBg: prod.sold ? '#FFFFFF' : '#E5322D', buyInk: prod.sold ? '#0E0E0E' : '#FFFFFF', buyRing: prod.sold ? 'inset 0 0 0 1px #0E0E0E' : 'none', pinfo: !!s.pinfo, pinfoAria: s.pinfo ? 'true' : 'false', pinfoBg: s.pinfo ? '#0E0E0E' : '#EFEFF1', pinfoSh: s.pinfo ? '0 6px 16px rgba(14, 14, 14, 0.18)' : 'inset 0 0 0 0.5px rgba(14, 14, 14, 0.06)', pinfoIcon: s.pinfo ? 'M4 4 L12 12 M12 4 L4 12' : 'M8 6.8 V12.6', pinfoDot: s.pinfo ? '0' : '1', pinfoFg: s.pinfo ? '#FFFFFF' : '#0E0E0E', pinfoRot: s.pinfo ? 'rotate(90deg)' : 'none', toggleInfo: function () { self.setState({ pinfo: !self.state.pinfo, ccyOpen: false }); },
-      infoText: D ? (prod.info || '') : '[Free text — write anything here: the story of the piece, fabric, measurements, condition, care.]\n\n[Line breaks and blank lines are kept as typed. Long texts scroll inside this card.]', shipNote: D ? (D.shipping || '') : accData[3].body, shipShow: !D || D.shipping ? 'grid' : 'none',
+      infoText: D ? (prod.info || '') : '[Free text — write anything here: the story of the piece, fabric, measurements, condition, care.]\n\n[Line breaks and blank lines are kept as typed. Long texts scroll inside this card.]', shipNote: (D && D.shipping) || 'Ships worldwide from Tokyo, Japan.\nEnter your delivery address at checkout to see the shipping cost.', shipShow: 'grid',
       acc: acc, fields: fields,
       bagItems: bagItems, bagEmpty: bagEmpty, bagCount: s.bag.length, bagCountPad: pad(s.bag.length), bagAria: 'Bag, ' + s.bag.length + ' items',
       coBg: bagEmpty ? '#8A8A86' : '#0E0E0E',

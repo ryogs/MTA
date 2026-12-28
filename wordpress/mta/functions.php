@@ -25,8 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.1.3' );
+define( 'MTA_VERSION', '1.2.0' );
 
+require get_template_directory() . '/inc/world.php';
 require get_template_directory() . '/inc/studio.php';
 
 /* ---------- theme setup ---------- */
@@ -212,12 +213,17 @@ function mta_pages() {
 	$policies = array();
 	foreach ( array( 'shipping', 'returns', 'privacy-policy', 'legal' ) as $slug ) {
 		$page = get_page_by_path( $slug );
-		if ( $page && 'publish' === $page->post_status ) {
-			$policies[] = array(
-				'title' => html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' ),
-				'body'  => mta_text( apply_filters( 'the_content', $page->post_content ) ),
-			);
+		$body = $page && 'publish' === $page->post_status ? mta_text( apply_filters( 'the_content', $page->post_content ) ) : '';
+		if ( 'shipping' === $slug && '' === $body ) {
+			$body = MTA_SHIP_POLICY; // until the owner writes their own
+		} elseif ( ! $page || 'publish' !== $page->post_status ) {
+			continue;
 		}
+		$policies[] = array(
+			'slug'  => $slug, // the shop adds the list of shipping prices under "shipping"
+			'title' => $page ? html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' ) : 'Shipping',
+			'body'  => $body,
+		);
 	}
 	return array( 'contact' => mta_page_text( 'contact' ), 'policies' => $policies );
 }
@@ -252,7 +258,9 @@ function mta_data() {
 		'film'     => $mta['film'],
 		'posts'    => $mta['posts'],
 		'pages'    => mta_pages(),
-		'shipping' => (string) get_theme_mod( 'mta_shipping', '' ),
+		'shipping' => trim( (string) get_theme_mod( 'mta_shipping', '' ) ) ? trim( (string) get_theme_mod( 'mta_shipping', '' ) ) : MTA_SHIP_NOTE,
+		'ship'     => mta_ship_public(),
+		'fx'       => mta_fx_rates(),
 		'country'  => mta_country(),
 		'cartUrl'  => home_url( '/?mta_cart=' ),
 	);
@@ -350,6 +358,7 @@ add_action( 'template_redirect', function () {
 	if ( isset( $_GET['mta_cart'] ) && function_exists( 'WC' ) && WC()->cart ) {
 		$ids = array_unique( array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_GET['mta_cart'] ) ) ) ) ) );
 		WC()->cart->empty_cart();
+		mta_checkout_prepare();
 		foreach ( array_slice( $ids, 0, 50 ) as $id ) {
 			$product = wc_get_product( $id );
 			if ( $product && $product->is_purchasable() && $product->is_in_stock() ) {

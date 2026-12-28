@@ -60,6 +60,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ink);box-sh
 .sw i{flex:none;width:48px;height:28px;border-radius:14px;border:1px solid var(--mute);position:relative;transition:background .2s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:transform .25s cubic-bezier(.3,1.4,.45,1),background .2s}
 .sw[aria-checked=true] i{background:var(--ink);border-color:var(--ink)}.sw[aria-checked=true] i::after{transform:translateX(20px);background:#fff}
+.sr{display:grid;grid-template-columns:1fr 92px 92px;gap:8px;align-items:center;font-size:13px;line-height:1.35;margin-bottom:8px}.sr input{padding:0 9px!important;text-align:right}.sh{font-size:11px;color:var(--sub);text-align:right;margin-bottom:6px}.sh span:first-child{text-align:left}
 /* photos */
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ph>*{position:relative;aspect-ratio:1;background:var(--soft)}
@@ -138,6 +139,7 @@ dialog .row{margin-top:20px}
 var B = window.STUDIO || {}, app = document.getElementById('app'), todo = 0, form = null, dirty = false, seq = 0;
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var yen = function(n){ return '¥' + Math.round(n || 0).toLocaleString('ja-JP'); };
+var money = function(n, c){ if (!c || c === 'JPY') return yen(n); try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(n || 0); } catch (e) { return c + ' ' + Math.round(n); } };
 var $ = function(q, r){ return (r || document).querySelector(q); };
 var $$ = function(q, r){ return [].slice.call((r || document).querySelectorAll(q)); };
 var ST = { pending:['支払い前',''], 'on-hold':['入金待ち',''], processing:['未発送','todo'], completed:['発送済み','done'], cancelled:['キャンセル',''], refunded:['返金済み',''], failed:['支払い失敗',''] };
@@ -231,7 +233,7 @@ var oops = function(put){ return function(e){ put('<div class="none">' + esc(e.m
 
 /* ---- home / sales ---- */
 var range = '30';
-var orderLi = function(o){ return '<a class="li" href="#order/' + o.id + '"><span class="im">' + (o.thumb ? '<img src="' + esc(o.thumb) + '" alt="">' : '') + '</span><span class="g">' + esc(o.items.join(' / ') || '（商品なし）') + '<small>' + esc(o.name) + ' · ' + esc(o.date) + '</small></span><span class="e num">' + yen(o.total) + '<br>' + tag(o.status) + '</span></a>'; };
+var orderLi = function(o){ return '<a class="li" href="#order/' + o.id + '"><span class="im">' + (o.thumb ? '<img src="' + esc(o.thumb) + '" alt="">' : '') + '</span><span class="g">' + esc(o.items.join(' / ') || '（商品なし）') + '<small>' + esc(o.name) + ' · ' + esc(o.date) + '</small></span><span class="e num">' + money(o.total, o.cur) + '<br>' + tag(o.status) + '</span></a>'; };
 V.home = function(_, put){
   api('stats?range=' + range).then(function(d){
     badge(d.todo);
@@ -380,8 +382,8 @@ V.order = function(id, put){
     var kv = function(k, v){ return v ? '<div class="kv num"><span>' + k + '</span><span class="pre">' + v + '</span></div>' : ''; };
     var left = o.total - o.refunded, paid = o.status === 'processing' || o.status === 'completed';
     if (!put(head('注文 #' + o.no, tag(o.status), 'orders') +
-      o.lines.map(function(l){ return '<a class="li" ' + (l.pid ? 'href="#product/' + l.pid + '"' : '') + '><span class="im">' + (l.thumb ? '<img src="' + esc(l.thumb) + '" alt="">' : '') + '</span><span class="g">' + esc(l.name) + '</span><span class="e num">' + yen(l.total) + '</span></a>'; }).join('') +
-      '<div style="margin:14px 0 22px">' + kv('送料', yen(o.shipping)) + kv('合計', '<b style="font-weight:600">' + yen(o.total) + '</b>') + (o.refunded ? kv('返金', '−' + yen(o.refunded)) : '') + '</div>' +
+      o.lines.map(function(l){ return '<a class="li" ' + (l.pid ? 'href="#product/' + l.pid + '"' : '') + '><span class="im">' + (l.thumb ? '<img src="' + esc(l.thumb) + '" alt="">' : '') + '</span><span class="g">' + esc(l.name) + '</span><span class="e num">' + money(l.total, o.cur) + '</span></a>'; }).join('') +
+      '<div style="margin:14px 0 22px">' + kv('送料', money(o.shipping, o.cur)) + o.fees.map(function(f){ return kv(esc(f.name), money(f.total, o.cur)); }).join('') + kv('合計', '<b style="font-weight:600">' + money(o.total, o.cur) + '</b>') + (o.cur !== 'JPY' ? kv('円に直すと（約）', yen(o.yen)) : '') + (o.refunded ? kv('返金', '−' + money(o.refunded, o.cur)) : '') + '</div>' +
       (o.status === 'processing' ? '<button class="btn r w" id="ship" style="margin-bottom:14px">発送済みにする</button>' : '') +
       (o.status === 'pending' || o.status === 'on-hold' ? '<div class="card"><p>お客さんの支払いを待っています。KOMOJUやPayPalで支払われると、自動で「未発送」に変わります。</p><div class="row" style="margin-top:14px"><button class="btn s" id="paid">入金済みにする</button><button class="btn s t" id="cancel">キャンセル</button></div></div>' : '') +
       '<div class="card"><div class="kv" style="padding-top:0"><span>お届け先</span><button class="btn s" id="cp">コピー</button></div><p class="pre">' + esc(o.shipTo) + '</p>' + (o.phone ? '<p style="margin-top:8px"><a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></p>' : '') + '<p style="margin-top:4px"><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a></p></div>' +
@@ -398,7 +400,7 @@ V.order = function(id, put){
     on('#cancel', function(){ ask({ title: 'この注文をキャンセルしますか？', text: '商品はもう一度、出品中に戻ります。', ok: 'キャンセルする', red: true }).then(function(v){ if (v) act('cancel', {}, 'キャンセルしました'); }); });
     on('#nt', function(){ ask({ title: 'メモを追加', text: 'お客さんには見えません。', html: '<textarea name="text" style="margin-top:14px" aria-label="メモ"></textarea>', ok: '追加' }).then(function(v){ if (v) act('note', v, 'メモを追加しました'); }); });
     on('#cp', function(){ navigator.clipboard && navigator.clipboard.writeText(o.shipTo + (o.phone ? '\n' + o.phone : '')).then(function(){ toast('お届け先をコピーしました'); }, function(){ toast('コピーできませんでした', true); }); });
-    on('#rf', function(){ ask({ title: '返金する', text: o.autoRefund ? 'KOMOJUやPayPalを通して、お客さんに実際にお金が戻ります。取り消せません。' : 'この支払い方法は、ここから自動で返金できません。記録だけを付けるので、実際の返金は別に行ってください。', html: '<label for="ra">返金額（円）</label><div class="yen"><input id="ra" name="amount" type="text" inputmode="numeric" value="' + left + '"></div><label for="rr">理由（任意）</label><input id="rr" name="reason" type="text">' + sw('restock', '商品を出品中に戻す', false, '全額を返金するときだけ有効です'), ok: '返金する', red: true }).then(function(v){ if (v) act('refund', { amount: +String(v.amount).replace(/[^\d]/g, ''), reason: v.reason, restock: v.restock, auto: o.autoRefund }, o.autoRefund ? '返金しました' : '返金を記録しました'); }); });
+    on('#rf', function(){ ask({ title: '返金する', text: o.autoRefund ? 'KOMOJUやPayPalを通して、お客さんに実際にお金が戻ります。取り消せません。' : 'この支払い方法は、ここから自動で返金できません。記録だけを付けるので、実際の返金は別に行ってください。', html: '<label for="ra">返金額（' + o.cur + '）</label><div' + (o.cur === 'JPY' ? ' class="yen"' : '') + '><input id="ra" name="amount" type="text" inputmode="numeric" value="' + left + '"></div><label for="rr">理由（任意）</label><input id="rr" name="reason" type="text">' + sw('restock', '商品を出品中に戻す', false, '全額を返金するときだけ有効です'), ok: '返金する', red: true }).then(function(v){ if (v) act('refund', { amount: +String(v.amount).replace(/[^\d]/g, ''), reason: v.reason, restock: v.restock, auto: o.autoRefund }, o.autoRefund ? '返金しました' : '返金を記録しました'); }); });
   }
   api('orders/' + (+id)).then(draw).catch(oops(put));
 };
@@ -435,7 +437,7 @@ V.post = function(id, put){
 V.page = function(slug, put){
   api('pages').then(function(d){
     var p = d.items.filter(function(x){ return x.slug === slug; })[0]; if (!p) throw new Error('ページが見つかりません。');
-    if (!put(head(p.title, '', 'settings') + '<form id="f"><label for="n" style="margin-top:0">見出し</label><input id="n" type="text" value="' + esc(p.title) + '"><label for="i">本文</label><textarea id="i" rows="18">' + esc(p.text) + '</textarea>' + (slug === 'legal' ? '<p class="hint">販売業者、代表者、住所、電話、メール、価格、送料、支払い方法と時期、引き渡し時期、返品の条件を書きます。</p>' : '') + '<div class="save"><button class="btn k w" id="sv">保存して公開</button></div></form>')) return;
+    if (!put(head(p.title, '', 'settings') + '<form id="f"><label for="n" style="margin-top:0">見出し</label><input id="n" type="text" value="' + esc(p.title) + '"><label for="i">本文</label><textarea id="i" rows="18">' + esc(p.text) + '</textarea>' + (slug === 'shipping' ? '<p class="hint">この下に、設定の送料の表が自動で付きます。</p>' : '') + (slug === 'legal' ? '<p class="hint">販売業者、代表者、住所、電話、メール、価格、送料、支払い方法と時期、引き渡し時期、返品の条件を書きます。</p>' : '') + '<div class="save"><button class="btn k w" id="sv">保存して公開</button></div></form>')) return;
     $('#f').addEventListener('input', function(){ dirty = true; });
     $('#f').onsubmit = function(e){ e.preventDefault(); $('#sv').disabled = true; api('pages/' + slug, { title: $('#n').value, text: $('#i').value }).then(function(){ dirty = false; toast('保存しました'); location.hash = 'settings'; }, function(x){ $('#sv').disabled = false; fail(x); }); };
   }).catch(oops(put));
@@ -448,19 +450,24 @@ V.settings = function(_, put){
     if (!put(head('設定') +
       '<div style="border-bottom:1px solid var(--line)">' + sw('soon', '公開前モード', s.soon, 'ONの間、お客さんには Under construction だけが見えます') + '</div>' +
       '<form id="pvf"><label for="pv">確認用リンクの合言葉（半角英数字）</label><div class="row" style="flex-wrap:nowrap"><input id="pv" type="text" value="' + esc(s.preview) + '" autocapitalize="none" autocomplete="off"><button class="btn s" style="flex:none">保存</button></div>' + (s.preview ? '<p class="hint">公開前でも中身を見られるリンク：<br><a href="' + esc(B.home + '?mta_preview=' + s.preview) + '" target="_blank" rel="noopener">' + esc(B.home + '?mta_preview=' + s.preview) + '</a></p>' : '<p class="hint">空なら、確認用リンクは使えません。</p>') + '</form>' +
-      '<form id="shf"><h2>送料</h2><label for="sj" style="margin-top:0">国内（円）</label><div class="yen"><input id="sj" type="text" inputmode="numeric" value="' + esc(s.shipJp) + '"></div><label for="sw">海外（円）</label><div class="yen"><input id="sw" type="text" inputmode="numeric" value="' + esc(s.shipWorld) + '"></div><p class="hint">1回の注文にかかる送料です。0なら送料無料、空なら配送しません。</p><label for="sn">全商品の詳細に出す配送の一言</label><textarea id="sn" rows="3" style="min-height:90px">' + esc(s.shipNote) + '</textarea><label for="ma">注文の通知を受け取るメール</label><input id="ma" type="text" inputmode="email" autocapitalize="none" value="' + esc(s.mail) + '"><button class="btn k w" style="margin-top:16px">保存</button></form>' +
+      '<form id="shf"><h2>送料（東京から・円）</h2><div class="sr sh"><span>お届け先</span><span>1点目</span><span>追加1点ごと</span></div>' + s.regions.map(function(r){ return '<div class="sr"><span>' + esc(r.name) + '</span><input type="text" inputmode="numeric" data-r1="' + r.id + '" aria-label="' + esc(r.name) + ' 1点目" value="' + esc(r.first) + '"><input type="text" inputmode="numeric" data-r2="' + r.id + '" aria-label="' + esc(r.name) + ' 追加1点ごと" value="' + esc(r.more) + '"></div>'; }).join('') + '<p class="hint">お客さんが住所を入れると、この送料が自動で出ます。0なら送料無料、1点目が空なら、その地域には配送しません。</p>' +
+      '<label for="ud">アメリカ向け関税の前払い分（商品代の %）</label><input id="ud" type="text" inputmode="decimal" value="' + esc(s.usDuty) + '"><p class="hint">アメリカ宛ては、送る側が関税を先に払う決まりです。その分を購入画面で「US import duties (prepaid)」として受け取ります。0なら受け取りません。2,500ドルを超える注文には付きません。</p>' +
+      '<label for="sn">全商品の詳細に出す配送の一言</label><textarea id="sn" rows="3" style="min-height:90px">' + esc(s.shipNote) + '</textarea><label for="ma">注文の通知を受け取るメール</label><input id="ma" type="text" inputmode="email" autocapitalize="none" value="' + esc(s.mail) + '"><button class="btn k w" style="margin-top:16px">保存</button></form>' +
+      '<h2>通貨</h2><div style="border-bottom:1px solid var(--line)">' + sw('multi', 'お客さんの通貨で請求する', s.multi, 'OFFにすると、購入画面はすべて円になります') + '</div><form id="fxf"><label for="fm">為替の上乗せ（%）</label><div class="row" style="flex-wrap:nowrap"><input id="fm" type="text" inputmode="decimal" value="' + esc(s.margin) + '"><button class="btn s" style="flex:none">保存</button></div><p class="hint">KOMOJUとPayPalの両替手数料の分です。円以外の値段に足されます。' + (s.fxOk ? 'レートは' + esc(s.fxAge) + '前に更新しました。' : 'いまレートを取得できていないので、請求は円になります。') + '</p></form>' +
       '<h2>ページ</h2>' + pages.map(function(p){ return '<a class="li" href="#page/' + p.slug + '"><span class="g">' + esc(p.title) + '</span>' + (p.live && p.text ? '' : '<span class="tag todo">未記入</span>') + '<span aria-hidden="true">→</span></a>'; }).join('') +
       '<h2>支払い方法</h2><p class="hint" style="margin:0 0 10px">' + km + '</p><div style="border-bottom:1px solid var(--line)">' + s.gateways.map(function(g){ return sw('g:' + esc(g.id), esc(g.name), g.on); }).join('') + '</div>' +
       '<div class="row" style="margin-top:36px">' + (B.admin ? '<a class="btn s" href="' + esc(B.admin) + '">WordPressを開く</a>' : '') + '<button class="btn s" id="lo">ログアウト</button></div>')) return;
     $$('.sw').forEach(function(b){ b.onclick = function(){
       var k = b.dataset.k, on = b.getAttribute('aria-checked') !== 'true';
       var go = function(body, msg){ b.disabled = true; api('settings', body).then(function(){ b.setAttribute('aria-checked', on); toast(msg); }, fail).then(function(){ b.disabled = false; }); };
-      if (k === 'soon') ask(on ? { title: '公開前に戻しますか？', text: 'お客さんはショップを見られなくなり、購入もできなくなります。', ok: '公開前に戻す', red: true } : { title: 'ショップを公開しますか？', text: '誰でもショップを見て、購入できるようになります。' + (s.komoju === 'test' ? 'いまはKOMOJUがテストモードなので、代金は受け取れません。' : ''), ok: '公開する', red: true }).then(function(v){ if (v) go({ soon: on }, on ? '公開前に戻しました' : '公開しました'); });
+      if (k === 'multi') go({ multi: on }, on ? 'お客さんの通貨で請求します' : '円で請求します');
+      else if (k === 'soon') ask(on ? { title: '公開前に戻しますか？', text: 'お客さんはショップを見られなくなり、購入もできなくなります。', ok: '公開前に戻す', red: true } : { title: 'ショップを公開しますか？', text: '誰でもショップを見て、購入できるようになります。' + (s.komoju === 'test' ? 'いまはKOMOJUがテストモードなので、代金は受け取れません。' : ''), ok: '公開する', red: true }).then(function(v){ if (v) go({ soon: on }, on ? '公開前に戻しました' : '公開しました'); });
       else go({ gateway: k.slice(2), on: on }, on ? 'ONにしました' : 'OFFにしました');
     }; });
     $('#pvf').onsubmit = function(e){ e.preventDefault(); api('settings', { preview: $('#pv').value }).then(function(){ toast('保存しました'); dirty = false; route(); }, fail); };
+    $('#fxf').onsubmit = function(e){ e.preventDefault(); api('settings', { margin: parseFloat($('#fm').value) || 0 }).then(function(){ toast('保存しました'); }, fail); };
     $('#shf').addEventListener('input', function(){ dirty = true; });
-    $('#shf').onsubmit = function(e){ e.preventDefault(); api('settings', { shipJp: $('#sj').value, shipWorld: $('#sw').value, shipNote: $('#sn').value, mail: $('#ma').value }).then(function(){ dirty = false; toast('保存しました'); }, fail); };
+    $('#shf').onsubmit = function(e){ e.preventDefault(); var rg = {}; $$('[data-r1]').forEach(function(i){ rg[i.dataset.r1] = [i.value, $('[data-r2=' + i.dataset.r1 + ']').value]; }); api('settings', { regions: rg, usDuty: parseFloat($('#ud').value) || 0, shipNote: $('#sn').value, mail: $('#ma').value }).then(function(){ dirty = false; toast('保存しました'); }, fail); };
     $('#lo').onclick = function(){ api('logout', {}).then(function(){ dirty = false; location.reload(); }, fail); };
   }).catch(oops(put));
 };
