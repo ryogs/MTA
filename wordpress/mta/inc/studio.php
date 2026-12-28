@@ -399,6 +399,7 @@ function mta_st_media() {
 	if ( is_wp_error( $id ) ) {
 		return mta_st_err( 'アップロードできませんでした：' . $id->get_error_message() );
 	}
+	mta_trim( $id );
 	$src = wp_attachment_is_image( $id ) ? wp_get_attachment_image_url( $id, 'medium' ) : wp_get_attachment_url( $id );
 	return array( 'id' => $id, 'src' => $src );
 }

@@ -25,8 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.3.0' );
+define( 'MTA_VERSION', '1.3.1' );
 
+require get_template_directory() . '/inc/trim.php';
 require get_template_directory() . '/inc/world.php';
 require get_template_directory() . '/inc/studio.php';
 
@@ -84,6 +85,7 @@ function mta_text( $html ) {
 
 /** One image: large + thumbnail URL. PNG counts as a cut-out (floats with a shadow). */
 function mta_img( $attachment_id ) {
+	mta_trim_later( $attachment_id );
 	$src = wp_get_attachment_image_url( $attachment_id, 'large' );
 	if ( ! $src ) {
 		return null;
