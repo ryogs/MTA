@@ -1473,7 +1473,7 @@ class Component extends DCLogic {
     ];
     var LABELS = ['front', 'back', 'detail'];
     var shots = function (p) {
-      return p.imgs.map(function (src, i) { var o = typeof src === 'object' ? src : null; var cut = o ? !!o.cut : /\.png$/.test(src); var base = o ? '' : src.replace(/\.(png|jpg)$/, ''); return { src: o ? o.src : base + '.webp', thumb: o ? (o.thumb || o.src) : base + '-s.webp', alt: p.name + ', ' + (LABELS[i] || 'detail'), sh: cut ? 'drop-shadow(0 12px 14px rgba(14, 14, 14, 0.16)) drop-shadow(0 2px 3px rgba(14, 14, 14, 0.10))' : 'none', shs: cut ? 'drop-shadow(0 5px 5px rgba(14, 14, 14, 0.14))' : 'none', mb: cut ? 'normal' : 'multiply' }; });
+      return p.imgs.map(function (src, i) { var o = typeof src === 'object' ? src : null; var cut = o ? !!o.cut : /\.png$/.test(src); var base = o ? '' : src.replace(/\.(png|jpg)$/, ''); return { src: o ? o.src : base + '.webp', thumb: o ? (o.thumb || o.src) : base + '-s.webp', alt: p.name + ', ' + (LABELS[i] || 'detail'), sh: 'none', shs: 'none', mb: cut ? 'normal' : 'multiply' }; });
     };
     // sample rates (per 1 JPY) — placeholders until a live multi-currency plugin is connected
     var CUR = [
