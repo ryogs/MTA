@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.1.1' );
+define( 'MTA_VERSION', '1.1.2' );
 
 require get_template_directory() . '/inc/studio.php';
 
