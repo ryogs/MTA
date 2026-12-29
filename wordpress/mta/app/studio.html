@@ -43,12 +43,20 @@ nav b{position:absolute;top:7px;left:calc(50% + 7px);min-width:16px;height:16px;
 .btn.s{min-height:44px;font-size:13px;padding:0 14px}.btn.w{width:100%}
 .btn.t{border-color:transparent;color:var(--red);background:none}
 .hint{font-size:12px;color:var(--sub);margin:0 0 14px}
-#ls .pc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-#ls .pc img{pointer-events:none}
-.sorting .pc{transition:transform 220ms cubic-bezier(.22,1,.36,1);cursor:grabbing}
-.sorting .held{position:relative;z-index:5;transition:none;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--ink)}
-.sorting .held.land{transition:transform 160ms cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){.sorting .pc{transition:none!important}}
+/* drag to reorder */
+.srt{position:relative}
+.srt>.it{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform 240ms cubic-bezier(.2,.9,.3,1)}
+.srt>.it img{pointer-events:none;-webkit-user-drag:none}
+.srt .in{display:block;transition:transform 200ms cubic-bezier(.2,.9,.3,1)}
+.srt>.press .in{transform:scale(.95)}
+.srt>.held{z-index:5;position:relative;transition:none;cursor:grabbing}
+.srt>.held .in{transform:scale(1.08);transition:transform 260ms cubic-bezier(.3,1.7,.45,1)}
+.srt>.held .im{box-shadow:0 10px 26px rgba(14,14,14,.24);background:#fff}
+.srt>.held .t{opacity:0}
+.srt>.held.land{transition:transform 200ms cubic-bezier(.2,.9,.3,1)}.srt>.held.land .in{transform:none;transition:transform 200ms cubic-bezier(.2,.9,.3,1)}
+.srt.still>.it,.srt.still .in{transition:none!important}
+.srt>.hole{position:absolute;left:0;top:0;border:1.5px dashed var(--mute);pointer-events:none;transition:transform 200ms cubic-bezier(.2,.9,.3,1)}
+body.drag{cursor:grabbing;overscroll-behavior:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1}
 /* tabs */
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
@@ -73,25 +81,26 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ink);box-sh
 .info textarea{display:block;border:0;min-height:300px;padding:18px 16px;line-height:1.65}.info textarea:focus{box-shadow:none}
 .fix{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:12px 16px 13px;border-top:1px solid var(--ink);font-size:12px;line-height:18px;background:var(--soft)}.fix span:first-child{font-size:9px;font-weight:500;letter-spacing:.12em;color:var(--sub)}
 /* photos */
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ph>*{position:relative;aspect-ratio:1;background:var(--soft)}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph>*{position:relative;aspect-ratio:1}.ph>.up{background:var(--soft)}
+.ph img{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain}
 .ph em{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font:500 10px/20px inherit;font-style:normal;font-size:10px;line-height:20px;padding:0 7px}
-.ph .x{position:absolute;right:0;top:0;width:40px;height:40px;display:flex;align-items:flex-start;justify-content:flex-end}
+.ph em[hidden]{display:none}.ph .held .x{opacity:0}.ph .x{position:absolute;z-index:1;right:0;top:0;width:40px;height:40px;display:flex;align-items:flex-start;justify-content:flex-end}
 .ph .x span{width:26px;height:26px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
-.ph .mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between}
-.ph .mv button{width:40px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.86);font-size:14px}
 .ph .add{border:1px dashed var(--mute);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;cursor:pointer;margin:0;font-weight:400}
 .ph .add b{font-weight:300;font-size:26px;line-height:1}
 .ph .up{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub)}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 input[type=file]:focus-visible+*{outline:2px solid var(--ink)}
 /* product grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px}
-.pc{text-decoration:none;display:block;text-align:center;font-size:12px;line-height:1.35;width:100%}
-.pc .im{aspect-ratio:1;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:var(--soft)}
-.pc .im img{max-width:88%;max-height:88%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(14,14,14,.16))}
-.pc .p{color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+.pc{display:block;min-width:0;width:100%;text-align:center;font-size:12px;line-height:17px}
+.pc .t>span:first-child{font-size:11px;letter-spacing:-.015em}
+.im.sq,.srt .im{position:relative;display:block;width:100%;aspect-ratio:1;background:var(--soft);transition:box-shadow 200ms ease,background-color 200ms ease}
+.pc .im img{position:absolute;left:9%;top:9%;width:82%;height:82%;object-fit:contain}
+.pc .t{display:block;padding-top:8px;transition:opacity 120ms ease}
+.pc .t>span{display:block;height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .p{color:var(--sub)}.pc .p.so{color:var(--ink);letter-spacing:.06em}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:.12em}
 /* lists */
 .li{display:flex;align-items:center;gap:14px;width:100%;text-align:left;text-decoration:none;padding:13px 0;border-top:1px solid var(--line)}
@@ -120,7 +129,8 @@ input[type=file]:focus-visible+*{outline:2px solid var(--ink)}
 .pre{white-space:pre-line}
 .none{padding:56px 0;text-align:center;color:var(--sub);font-size:14px}
 .save{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));z-index:10;background:#fff;padding:12px 0;margin-top:26px}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;padding:14px 16px;font-size:14px;max-width:560px;margin:0 auto;animation:up .3s cubic-bezier(.22,1.2,.36,1) both}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:max-content;max-width:calc(100vw - 32px);min-height:44px;background:var(--ink);color:#fff;padding:11px 18px;font-size:14px;line-height:22px;border-radius:22px;display:flex;align-items:center;gap:16px;animation:up .3s cubic-bezier(.22,1.2,.36,1) both}
+.toast button{color:#fff;font-weight:600;font-size:14px;min-height:44px;margin:-11px -8px -11px 0;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
 .toast.bad{background:var(--red)}
 dialog{border:1px solid var(--ink);padding:0;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 60px);box-shadow:0 24px 60px rgba(14,14,14,.2);color:var(--ink)}
 dialog::backdrop{background:rgba(255,255,255,.7)}
@@ -130,14 +140,14 @@ dialog .row{margin-top:20px}
 .login img{width:170px;margin:0 auto 34px;filter:drop-shadow(0 6px 10px rgba(14,14,14,.12))}
 .load{height:2px;position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ink);transform-origin:0 0;animation:load 1.4s ease-in-out infinite}
 @keyframes load{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes up{from{opacity:0;transform:translate(-50%,12px)}}
 @media (min-width:900px){
   nav{top:60px;right:auto;width:200px;bottom:0;display:block;border-top:0;padding:20px 0}
   nav a{flex-direction:row;justify-content:flex-start;height:46px;padding:0 24px;font-size:14px;gap:12px}
   nav a[aria-current=page]::before{left:0;right:auto;top:10px;bottom:10px;width:3px;height:auto}
   nav b{position:static;margin-left:auto}
   main{padding-bottom:60px}.save{bottom:0}.toast{bottom:20px}
-  .grid{grid-template-columns:repeat(4,1fr)}.ph{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ph{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
@@ -154,7 +164,7 @@ var money = function(n, c){ if (!c || c === 'JPY') return yen(n); try { return n
 var $ = function(q, r){ return (r || document).querySelector(q); };
 var $$ = function(q, r){ return [].slice.call((r || document).querySelectorAll(q)); };
 var ST = { pending:['支払い前',''], 'on-hold':['入金待ち',''], processing:['未発送','todo'], completed:['発送済み','done'], cancelled:['キャンセル',''], refunded:['返金済み',''], failed:['支払い失敗',''] };
-var PS = { on:'出品中', sold:'SOLD', archive:'Archive', draft:'下書き', trash:'ゴミ箱' };
+var PS = { on:'ショップ', sold:'SOLD', archive:'Archive', draft:'下書き', trash:'ゴミ箱' };
 var tag = function(s){ var t = ST[s] || [s,'']; return '<span class="tag ' + t[1] + '">' + t[0] + '</span>'; };
 
 /* ---- talking to WordPress ---- */
@@ -167,6 +177,7 @@ function api(path, body){
   else if (body) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
   var q = path.split('?'), u = B.api + q[0];
   if (q[1]) u += (u.indexOf('?') < 0 ? '?' : '&') + q[1];
+  if (o.method && /^products/.test(path) && path !== 'products/sort') stock = null;
   load(true);
   return fetch(u, o).then(function(r){
     return r.text().then(function(t){
@@ -178,7 +189,7 @@ function api(path, body){
   }, function(){ throw new Error('通信できませんでした。電波を確認して、もう一度お試しください。'); })
   .finally(function(){ load(false); });
 }
-var tt; function toast(m, bad){ var o = $('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.setAttribute('role', bad ? 'alert' : 'status'); d.textContent = m; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(function(){ d.remove(); }, bad ? 6000 : 2600); }
+var tt; function toast(m, bad, act){ var o = $('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.setAttribute('role', bad ? 'alert' : 'status'); var x = document.createElement('span'); x.textContent = m; d.appendChild(x); if (act) { var ab = document.createElement('button'); ab.type = 'button'; ab.textContent = act[0]; ab.onclick = function(){ d.remove(); act[1](); }; d.appendChild(ab); } document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(function(){ d.remove(); }, bad || act ? 6000 : 2600); }
 var fail = function(e){ toast(e.message, true); };
 
 /* ---- small pop-up; resolves with the form values, or null ---- */
@@ -237,6 +248,7 @@ function route(){
   dirty = false; form = null; last = location.hash;
   var h = (location.hash.slice(1) || 'home').split('/'), v = V[h[0]] ? h[0] : 'home', me = ++seq;
   $$('nav a').forEach(function(a){ if (a.dataset.n === (OWNER[v] || v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  var ut = $('.toast button'); if (ut) ut.parentNode.remove();
   window.scrollTo(0, 0); M('');
   V[v](h[1], function(html){ if (me !== seq) return false; M(html); return true; });
 }
@@ -272,23 +284,33 @@ V.home = function(_, put){
   }).catch(oops(put));
 };
 
-/* ---- drag to reorder: long press on a phone, plain drag with a mouse, Alt + arrow keys on a keyboard ---- */
+/* ---- drag to reorder: short hold on a phone, plain drag with a mouse, Alt + arrow keys on a keyboard.
+   The tiles are moved, never drawn again, so nothing flickers. done(from, to) is told after the drop ---- */
 function sortable(box, done){
-  var els = [].slice.call(box.children), d = null, skip = false;
+  var all = function(){ return [].slice.call(box.children).filter(function(e){ return e.classList.contains('it'); }); };
+  var d = null, els = all(), quiet = 0, landing = null;
+  box.classList.add('srt');
   function lift(){
-    var y = scrollY;
-    d.on = true; d.slots = els.map(function(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top + y, w: r.width, h: r.height }; });
-    d.to = d.from; d.px = d.x; d.py = d.y + y;
-    box.classList.add('sorting'); els[d.from].classList.add('held');
-    if (navigator.vibrate) navigator.vibrate(12);
+    clearTimeout(d.t);
+    var b = box.getBoundingClientRect();
+    d.on = true; d.to = d.from; d.lx = d.x; d.ly = d.y; d.by = b.top + scrollY; d.top = scrollY;
+    d.slots = els.map(function(e){ var r = e.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; });
+    var h = els[d.from], im = $('.im', h);
+    h.classList.remove('press'); h.classList.add('held'); document.body.classList.add('drag');
+    d.hole = document.createElement('div'); d.hole.className = 'hole'; d.hole.style.width = im.offsetWidth + 'px'; d.hole.style.height = im.offsetHeight + 'px';
+    d.hole.style.transform = at(d.slots[d.from]); box.appendChild(d.hole);
+    if (navigator.vibrate) navigator.vibrate(10);
     place(); d.raf = requestAnimationFrame(edge);
   }
+  function at(s){ return 'translate(' + s.x + 'px,' + s.y + 'px)'; }
   function place(){
-    var f = d.slots[d.from], dx = d.x - d.px, dy = d.y + scrollY - d.py, cx = f.x + f.w / 2 + dx, cy = f.y + f.h / 2 + dy, best = 1e9, to = d.to;
-    els[d.from].style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.06)';
-    d.slots.forEach(function(s, k){ var q = Math.pow(cx - s.x - s.w / 2, 2) + Math.pow(cy - s.y - s.h / 2, 2); if (q < best) { best = q; to = k; } });
+    var f = d.slots[d.from], dx = d.x - d.lx, dy = d.y - d.ly + scrollY - d.top;
+    var cx = f.x + f.w / 2 + dx, cy = f.y + f.w / 2 + dy, far = function(s){ return Math.hypot(cx - s.x - s.w / 2, cy - s.y - s.w / 2); };
+    els[d.from].style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    var to = d.to, best = far(d.slots[to]) - f.w * .14;   // a little stickiness: no jumping back and forth on a border
+    d.slots.forEach(function(s, k){ var q = far(s); if (q < best) { best = q; to = k; } });
     if (to === d.to) return;
-    d.to = to;
+    d.to = to; d.hole.style.transform = at(d.slots[to]);
     els.forEach(function(e, k){
       if (k === d.from) return;
       var n = k > d.from && k <= to ? k - 1 : k < d.from && k >= to ? k + 1 : k;
@@ -297,77 +319,108 @@ function sortable(box, done){
   }
   function edge(){
     if (!d || !d.on) return;
-    var z = 110, v = d.y < z ? d.y - z : d.y > innerHeight - z ? d.y - innerHeight + z : 0;
-    if (v) { scrollBy(0, Math.max(-14, Math.min(14, v / 6))); place(); }
+    var hi = 130, lo = innerHeight - (innerWidth < 900 ? 128 : 70), v = 0;
+    if (d.y < hi && d.y < d.ly - 12) v = (d.y - hi) / 7; else if (d.y > lo && d.y > d.ly + 12) v = (d.y - lo) / 7;
+    if (v) { scrollBy(0, Math.max(-16, Math.min(16, v))); place(); }
     d.raf = requestAnimationFrame(edge);
+  }
+  function commit(){
+    if (!landing) return;
+    var o = landing; landing = null; clearTimeout(o.t);
+    box.classList.add('still');
+    o.hole.remove(); o.h.classList.remove('held', 'land'); els.forEach(function(e){ e.style.transform = ''; });
+    if (o.to !== o.from) box.insertBefore(o.h, o.to > o.from ? els[o.to].nextSibling : els[o.to]);
+    els = all(); void box.offsetWidth; box.classList.remove('still');
+    if (o.to !== o.from && box.isConnected) done(o.from, o.to);
+  }
+  function end(drop){
+    if (!d) return;
+    var o = d; d = null; clearTimeout(o.t); clearTimeout(o.p); cancelAnimationFrame(o.raf);
+    document.body.classList.remove('drag');
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); removeEventListener('hashchange', stop);
+    var h = els[o.from]; h.classList.remove('press');
+    if (!o.on) return;
+    quiet = Date.now() + 400;
+    var to = drop ? o.to : o.from, a = o.slots[o.from], b = o.slots[to];
+    if (!drop) { els.forEach(function(e, k){ if (k !== o.from) e.style.transform = ''; }); o.hole.style.transform = at(a); }
+    h.classList.add('land'); void h.offsetWidth; h.style.transform = 'translate(' + (b.x - a.x) + 'px,' + (b.y - a.y) + 'px)';
+    landing = { h: h, hole: o.hole, from: o.from, to: to, t: setTimeout(commit, 210) };
   }
   function move(e){
     if (!d || e.pointerId !== d.id) return;
     d.x = e.clientX; d.y = e.clientY;
     if (d.on) { place(); return; }
     var far = Math.hypot(d.x - d.sx, d.y - d.sy);
-    if (d.mouse) { if (far > 6) lift(); } else if (far > 9) end();
-  }
-  function end(drop){
-    if (!d) return;
-    var o = d; d = null; clearTimeout(o.t); cancelAnimationFrame(o.raf);
-    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); removeEventListener('hashchange', stop);
-    if (!o.on) return;
-    skip = true; setTimeout(function(){ skip = false; }, 350);
-    var to = drop ? o.to : o.from, h = els[o.from], a = o.slots[o.from], b = o.slots[to];
-    h.classList.add('land'); h.style.transform = 'translate(' + (b.x - a.x) + 'px,' + (b.y - a.y) + 'px)';
-    if (!drop) els.forEach(function(e, k){ if (k !== o.from) e.style.transform = ''; });
-    setTimeout(function(){ box.classList.remove('sorting'); h.classList.remove('held', 'land'); els.forEach(function(e){ e.style.transform = ''; }); if (to !== o.from && box.isConnected) done(o.from, to); }, 170);
+    if (d.mouse) { if (far > 4) lift(); } else if (far > 12) end();
   }
   function up(e){ if (d && e.pointerId === d.id) end(true); }
   function stop(e){ if (d && (!e.pointerId || e.pointerId === d.id)) end(false); }
   box.addEventListener('pointerdown', function(e){
-    if (d || skip || e.button || !e.isPrimary) return;
-    var k = els.findIndex(function(x){ return x.contains(e.target); }); if (k < 0) return;
-    d = { id: e.pointerId, from: k, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, mouse: e.pointerType === 'mouse' };
-    if (!d.mouse) d.t = setTimeout(lift, 280);
+    if (d || e.button || !e.isPrimary || e.target.closest('[data-x]')) return;
+    commit(); els = all();
+    var k = els.findIndex(function(x){ return x.contains(e.target); }); if (k < 0 || els.length < 2) return;
+    var me = d = { id: e.pointerId, from: k, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, mouse: e.pointerType === 'mouse' };
+    if (!d.mouse) { d.p = setTimeout(function(){ if (d === me) els[k].classList.add('press'); }, 70); d.t = setTimeout(function(){ if (d === me) lift(); }, 230); }
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', stop); addEventListener('hashchange', stop);
   });
   box.addEventListener('touchmove', function(e){ if (d && d.on && e.cancelable) e.preventDefault(); }, { passive: false });
-  box.addEventListener('contextmenu', function(e){ if (d) e.preventDefault(); });
+  box.addEventListener('contextmenu', function(e){ if (d || Date.now() < quiet) e.preventDefault(); });
   box.addEventListener('dragstart', function(e){ e.preventDefault(); });
-  box.addEventListener('click', function(e){ if (skip || (d && d.on)) { e.preventDefault(); e.stopPropagation(); } }, true);
-  els.forEach(function(e, k){ e.addEventListener('keydown', function(v){
-    var to = k + ({ ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[v.key] || 0);
-    if (!v.altKey || to === k || to < 0 || to >= els.length) return;
-    v.preventDefault(); var h = e.getAttribute('href'); done(k, to); var n = $('#ls [href="' + h + '"]'); if (n) n.focus();
-  }); });
+  box.addEventListener('click', function(e){ if (Date.now() < quiet && !e.target.closest('[data-x]')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  box.addEventListener('keydown', function(v){
+    els = all(); var k = els.indexOf(v.target.closest('.it')), to = k + ({ ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[v.key] || 0);
+    if (!v.altKey || k < 0 || to === k || to < 0 || to >= els.length) return;
+    v.preventDefault(); var h = els[k]; box.insertBefore(h, to > k ? els[to].nextSibling : els[to]); els = all(); h.focus(); done(k, to);
+  });
 }
 
 /* ---- products ---- */
-var cats = [], shipNote = '';
+var cats = [], shipNote = '', stock = null, spot = {};   // stock = the list as last seen, spot = where each tab was scrolled to
+var inTab = function(i, t){ return t === 'on' ? i.state === 'on' || i.state === 'sold' : i.state === t; };
+var home = function(s){ return s === 'sold' ? 'products' : 'products/' + s; };
 V.products = function(tab, put){
   tab = PS[tab] ? tab : 'on';
+  var key = tab, q = '', saving = Promise.resolve(), turn = 0, shown = '', moving = 0;
+  function items(){ return stock.items; }
+  function saveOrder(before){
+    var my = ++turn, ids = items().filter(function(i){ return inTab(i, 'on'); }).map(function(i){ return i.id; });
+    moving++;
+    saving = saving.then(function(){
+      return my === turn ? api('products/sort', { ids: ids }).then(function(){ if (my === turn) toast('順番を保存しました', false, before ? ['元に戻す', function(){ stock.items = before; if ($('#ls')) draw(); saveOrder(null); }] : null); }) : 0;
+    }).catch(function(e){ if (my === turn && before && stock) { stock.items = before; if ($('#ls')) draw(); } fail(e); }).then(function(){ moving--; });
+  }
+  function page(){
+    var n = function(t){ return items().filter(function(i){ return inTab(i, t); }).length; };
+    if (!put(head('商品', '<a class="btn k s" href="#product/new">＋ 商品を追加</a>') + '<div class="tabs">' + Object.keys(PS).map(function(k){ return '<button data-t="' + k + '" aria-pressed="' + (k === tab) + '">' + PS[k] + ' <span class="num">' + n(k) + '</span></button>'; }).join('') + '</div>' + (n(tab) > 9 || q ? '<input type="search" id="q" placeholder="商品名でさがす" aria-label="商品名でさがす" style="margin-bottom:12px" value="' + esc(q) + '">' : '') + '<div id="so"></div><div id="ls"></div>')) return false;
+    $$('[data-t]').forEach(function(b){ b.onclick = function(){ spot[b.dataset.t] = 0; location.hash = 'products/' + b.dataset.t; }; });
+    var on = $('.tabs [aria-pressed=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 60;
+    if ($('#q')) $('#q').oninput = function(){ q = this.value.trim().toLowerCase(); draw(); };
+    draw(); return true;
+  }
+  function draw(){
+    var l = items().filter(function(i){ return inTab(i, tab) && (!q || i.name.toLowerCase().indexOf(q) >= 0); });
+    var can = tab === 'on' && l.length > 1 && !q;
+    shown = JSON.stringify(items());
+    $('#so').innerHTML = can ? '<p class="hint">' + (matchMedia('(pointer:coarse)').matches ? '長押しでつかんで' : 'ドラッグして') + '並べ替え。ショップにもこの並びで出ます。</p>' : '';
+    $('#ls').innerHTML = l.length ? '<div class="grid">' + l.map(function(i){ return '<button type="button" class="pc it" data-id="' + i.id + '"><span class="in"><span class="im sq">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" decoding="async" draggable="false">' : '') + '</span><span class="t"><span>' + esc(i.name) + '</span>' + (i.sold && tab !== 'archive' ? '<span class="p so"><i class="dot"></i>SOLD</span>' : '<span class="p num">' + (i.price ? yen(i.price) : '値段なし') + '</span>') + '</span></span></button>'; }).join('') + '</div>' : '<div class="none">' + (q ? '見つかりませんでした' : { on:'ショップに出ている商品はありません', sold:'SOLDの商品はありません', archive:'Archiveの商品はありません', draft:'下書きはありません', trash:'ゴミ箱は空です' }[tab]) + '</div>';
+    var g = $('#ls .grid'); if (!g) return;
+    if (can) sortable(g, function(a, b){
+      var before = items().slice(), at = l.map(function(i){ return stock.items.indexOf(i); });
+      l.splice(b, 0, l.splice(a, 1)[0]);
+      at.forEach(function(k, n){ stock.items[k] = l[n]; });
+      shown = JSON.stringify(items()); saveOrder(before);
+    });
+    g.addEventListener('click', function(e){ var b = e.target.closest('[data-id]'); if (b) { spot[key] = scrollY; location.hash = 'product/' + b.dataset.id; } });
+  }
+  var had = !!stock;
+  if (had && page()) scrollTo(0, spot[key] || 0);
   api('products').then(function(d){
-    cats = d.cats; shipNote = d.ship; var items = d.items, q = '', saving = Promise.resolve(), turn = 0;
-    function saveOrder(before){
-      var my = ++turn, ids = items.filter(function(i){ return i.state === 'on' || i.state === 'sold'; }).map(function(i){ return i.id; });
-      saving = saving.then(function(){ return my === turn ? api('products/sort', { ids: ids }).then(function(){ if (my === turn) toast('順番を保存しました'); }) : 0; }).catch(function(e){ if (my === turn) { items = before; if ($('#ls')) draw(); } fail(e); });
-    }
-    var n = function(s){ return items.filter(function(i){ return i.state === s; }).length; };
-    if (!put(head('商品', '<a class="btn k s" href="#product/new">＋ 商品を追加</a>') + '<div class="tabs">' + Object.keys(PS).map(function(k){ return '<button data-t="' + k + '" aria-pressed="' + (k === tab) + '">' + PS[k] + ' <span class="num">' + n(k) + '</span></button>'; }).join('') + '</div><input type="search" id="q" placeholder="商品名でさがす" aria-label="商品名でさがす" style="margin-bottom:12px"><div id="so"></div><div id="ls"></div>')) return;
-    function draw(){
-      var l = items.filter(function(i){ return i.state === tab && (!q || i.name.toLowerCase().indexOf(q) >= 0); });
-      var can = (tab === 'on' || tab === 'sold') && l.length > 1 && !q;
-      $('#so').innerHTML = can ? '<p class="hint">' + (matchMedia('(pointer:coarse)').matches ? '長押ししたままドラッグ' : 'ドラッグ') + 'で並べ替え（ショップと同じ順番）</p>' : '';
-      $('#ls').innerHTML = l.length ? '<div class="grid">' + l.map(function(i){ return '<a class="pc" href="#product/' + i.id + '"><span class="im">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" loading="lazy">' : '') + '</span>' + (i.sold ? '<span class="dot"></span>' : '') + esc(i.name) + '<br><span class="p num">' + (i.price ? yen(i.price) : '値段なし') + '</span></a>'; }).join('') + '</div>' : '<div class="none">' + (q ? '見つかりませんでした' : { on:'出品中の商品はありません', sold:'SOLDの商品はありません', archive:'Archiveの商品はありません', draft:'下書きはありません', trash:'ゴミ箱は空です' }[tab]) + '</div>';
-      if (can) sortable($('#ls .grid'), function(a, b){
-        // only the pieces in this tab change places; the others keep their spot in the shop
-        var before = items.slice(), at = l.map(function(i){ return items.indexOf(i); });
-        l.splice(b, 0, l.splice(a, 1)[0]);
-        at.forEach(function(k, n){ items[k] = l[n]; });
-        draw(); saveOrder(before);
-      });
-    }
-    $$('[data-t]').forEach(function(b){ b.onclick = function(){ location.hash = 'products/' + b.dataset.t; }; });
-    $('#q').oninput = function(){ q = this.value.trim().toLowerCase(); draw(); };
-    draw();
-  }).catch(oops(put));
+    cats = d.cats; shipNote = d.ship;
+    if (had && (moving || turn || document.body.classList.contains('drag') || JSON.stringify(d.items) === shown)) return;
+    stock = d;
+    var y = had ? scrollY : spot[key] || 0;
+    if (page()) scrollTo(0, y);
+  }).catch(had ? fail : oops(put));
 };
 
 /* photos: shrink big ones on the phone first, keep PNG transparency */
@@ -399,9 +452,9 @@ V.product = function(id, put){
   Promise.all([isNew ? Promise.resolve({ id: 0, name: '', price: '', info: '', imgs: [], cat: '', sold: false, archive: false, draft: false, state: 'on' }) : api('products/' + (+id)), cats.length ? null : api('products').then(function(d){ cats = d.cats; shipNote = d.ship; })]).then(function(a){
     var p = a[0], up = 0;
     form = p;
-    if (!put(head(isNew ? '商品を追加' : '商品を編集', '', 'products' + (isNew ? '' : '/' + p.state)) + (p.state === 'trash' ?
+    if (!put(head(isNew ? '商品を追加' : '商品を編集', '', isNew ? 'products' : home(p.state)) + (p.state === 'trash' ?
       '<div class="card"><p>この商品はゴミ箱に入っています。</p><div class="row" style="margin-top:14px"><button class="btn k" id="rs">元に戻す</button><button class="btn t" id="dl">完全に削除</button></div></div><h2 style="font-size:17px;letter-spacing:0">' + esc(p.name) + '</h2>' :
-      '<form id="f"><div class="lab" style="margin-top:0">写真</div><div class="ph" id="ph"></div><p class="hint">1枚目が一覧に出ます。背景が透明なPNGは、ページに浮いて見えます。</p>' +
+      '<form id="f"><div class="lab" style="margin-top:0">写真</div><div class="ph" id="ph"></div><p class="hint">1枚目が一覧に出ます。順番は、写真を長押しでつかんで動かせます。背景が透明なPNGは、ページに浮いて見えます。</p>' +
       '<label for="n">タイトル</label><input id="n" type="text" value="' + esc(p.name) + '" autocomplete="off">' +
       '<label for="pr">値段（円）</label><div class="yen"><input id="pr" type="text" inputmode="numeric" value="' + (p.price ? Math.round(p.price).toLocaleString('ja-JP') : '') + '" autocomplete="off"></div>' +
       '<label for="i">詳細</label><div class="info"><textarea id="i" rows="12" placeholder="自由に書いてください。&#10;&#10;作品の説明、素材、サイズ、状態など。改行や空白の行も、このまま表示されます。">' + esc(p.info) + '</textarea><div class="fix"><span>SHIPPING</span><span class="pre">' + esc(shipNote) + '</span></div></div><p class="hint">商品ページのポップアップと同じ形です。上は自由入力、SHIPPINGだけ全商品共通で固定です。<a href="#settings">SHIPPINGの文章を変える</a></p>' +
@@ -414,12 +467,9 @@ V.product = function(id, put){
       return;
     }
     function photos(){
-      $('#ph').innerHTML = p.imgs.map(function(g, k){ return '<div><img src="' + esc(g.src) + '" alt="写真' + (k + 1) + '">' + (k ? '' : '<em>1枚目</em>') + '<button type="button" class="x" data-x="' + k + '" aria-label="写真' + (k + 1) + 'を外す"><span>×</span></button>' + (p.imgs.length > 1 ? '<div class="mv"><button type="button" data-l="' + k + '" aria-label="前へ"' + (k ? '' : ' disabled') + '>←</button><button type="button" data-g="' + k + '" aria-label="後ろへ"' + (k < p.imgs.length - 1 ? '' : ' disabled') + '>→</button></div>' : '') + '</div>'; }).join('') + (up ? '<div class="up">送信中 ' + up + '</div>' : '') + '<label class="add"><input type="file" id="fi" accept="image/png,image/jpeg,image/webp" multiple><span style="display:contents"><b>+</b>写真を追加</span></label>';
+      $('#ph').innerHTML = p.imgs.map(function(g, k){ return '<div class="it" tabindex="0" aria-label="写真' + (k + 1) + '"><div class="in"><div class="im"><img src="' + esc(g.src) + '" alt="" draggable="false"><em' + (k ? ' hidden' : '') + '>1枚目</em></div></div><button type="button" class="x" data-x="' + g.id + '" aria-label="この写真を外す"><span>×</span></button></div>'; }).join('') + (up ? '<div class="up">送信中 ' + up + '</div>' : '') + '<label class="add"><input type="file" id="fi" accept="image/png,image/jpeg,image/webp" multiple><span style="display:contents"><b>+</b>写真を追加</span></label>';
       $('#sv').disabled = up > 0;
-      var mv = function(a, b){ var t = p.imgs[a]; p.imgs[a] = p.imgs[b]; p.imgs[b] = t; dirty = true; photos(); };
-      $$('[data-x]').forEach(function(b){ b.onclick = function(){ p.imgs.splice(+b.dataset.x, 1); dirty = true; photos(); }; });
-      $$('[data-l]').forEach(function(b){ b.onclick = function(){ mv(+b.dataset.l, +b.dataset.l - 1); }; });
-      $$('[data-g]').forEach(function(b){ b.onclick = function(){ mv(+b.dataset.g, +b.dataset.g + 1); }; });
+      $('#ph').querySelectorAll('[data-x]').forEach(function(b){ b.onclick = function(){ p.imgs = p.imgs.filter(function(g){ return String(g.id) !== b.dataset.x; }); dirty = true; photos(); }; });
       $('#fi').onchange = function(){
         var fs = [].slice.call(this.files), chain = Promise.resolve(); up += fs.length; dirty = true; photos();
         fs.forEach(function(f){ chain = chain.then(function(){ return send(f); }).then(function(g){ p.imgs.push(g); }, fail).then(function(){ up--; if (form === p) photos(); }); });
@@ -432,11 +482,12 @@ V.product = function(id, put){
       $('#cn').onclick = function(){ ask({ title: '新しいカテゴリ', html: '<label for="cx">名前（例：OUTER）</label><input id="cx" name="c" type="text" maxlength="24" autocapitalize="characters">', ok: '追加' }).then(function(v){ if (v && v.c.trim()) { p.cat = v.c.trim().toUpperCase(); dirty = true; catsDraw(); } }); };
     }
     photos(); catsDraw();
+    sortable($('#ph'), function(a, b){ p.imgs.splice(b, 0, p.imgs.splice(a, 1)[0]); dirty = true; $$('#ph em').forEach(function(e, k){ e.hidden = k > 0; }); });
     $('#f').addEventListener('input', function(){ dirty = true; });
     $$('#f .sw').forEach(function(b){ b.onclick = function(){ p[b.dataset.k] = flip(b); dirty = true; }; });
     $('#f').onsubmit = function(e){
       e.preventDefault(); var b = $('#sv'); b.disabled = true;
-      api('products' + (p.id ? '/' + p.id : ''), { name: $('#n').value, price: $('#pr').value, info: $('#i').value, cat: p.cat, sold: p.sold, archive: p.archive, draft: p.draft, imgs: p.imgs.map(function(g){ return g.id; }) }).then(function(r){ dirty = false; cats = []; toast(r.draft ? '下書きに保存しました' : isNew ? '出品しました' : '保存しました'); location.hash = 'products/' + r.state; }, function(x){ b.disabled = false; fail(x); });
+      api('products' + (p.id ? '/' + p.id : ''), { name: $('#n').value, price: $('#pr').value, info: $('#i').value, cat: p.cat, sold: p.sold, archive: p.archive, draft: p.draft, imgs: p.imgs.map(function(g){ return g.id; }) }).then(function(r){ dirty = false; cats = []; toast(r.draft ? '下書きに保存しました' : isNew ? '出品しました' : '保存しました'); if (isNew) spot = {}; location.hash = home(r.state); }, function(x){ b.disabled = false; fail(x); });
     };
     if ($('#tr')) $('#tr').onclick = function(){ ask({ title: '「' + p.name + '」をゴミ箱に入れますか？', text: 'サイトから消えます。30日以内なら、ゴミ箱から元に戻せます。', ok: 'ゴミ箱に入れる', red: true }).then(function(v){ if (v) api('products/' + p.id + '/trash', {}).then(function(){ dirty = false; toast('ゴミ箱に入れました'); location.hash = 'products'; }, fail); }); };
   }).catch(oops(put));
