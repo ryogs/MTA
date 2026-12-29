@@ -373,14 +373,25 @@ function mta_st_product_do( WP_REST_Request $r ) {
 	return $ok ? array( 'ok' => true ) : mta_st_err( '処理できませんでした。', 500 );
 }
 
+// The order in the shop. Only menu_order is touched, so the "last changed" date
+// (used to sort the archive) stays as it is and long lists save quickly.
 function mta_st_product_sort( WP_REST_Request $r ) {
-	foreach ( array_values( array_map( 'absint', (array) $r['ids'] ) ) as $i => $id ) {
-		$p = wc_get_product( $id );
-		if ( $p && $p->get_menu_order() !== $i + 1 ) {
-			$p->set_menu_order( $i + 1 );
-			$p->save();
-		}
+	global $wpdb;
+	$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $r['ids'] ) ) ) );
+	if ( ! $ids ) {
+		return mta_st_err( '順番を保存できませんでした。もう一度お試しください。' );
 	}
+	foreach ( $ids as $i => $id ) {
+		$post = get_post( $id );
+		if ( ! $post || 'product' !== $post->post_type || (int) $post->menu_order === $i + 1 ) {
+			continue;
+		}
+		if ( false === $wpdb->update( $wpdb->posts, array( 'menu_order' => $i + 1 ), array( 'ID' => $id ), array( '%d' ), array( '%d' ) ) ) {
+			return mta_st_err( '順番を保存できませんでした。もう一度お試しください。', 500 );
+		}
+		clean_post_cache( $id );
+	}
+	do_action( 'woocommerce_after_product_ordering', $ids[0], array() );
 	return array( 'ok' => true );
 }
 

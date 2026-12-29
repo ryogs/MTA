@@ -42,6 +42,13 @@ nav b{position:absolute;top:7px;left:calc(50% + 7px);min-width:16px;height:16px;
 .btn.k{background:var(--ink);color:#fff}.btn.r{background:var(--red);border-color:var(--red);color:#fff}
 .btn.s{min-height:44px;font-size:13px;padding:0 14px}.btn.w{width:100%}
 .btn.t{border-color:transparent;color:var(--red);background:none}
+.hint{font-size:12px;color:var(--sub);margin:0 0 14px}
+#ls .pc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#ls .pc img{pointer-events:none}
+.sorting .pc{transition:transform 220ms cubic-bezier(.22,1,.36,1);cursor:grabbing}
+.sorting .held{position:relative;z-index:5;transition:none;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--ink)}
+.sorting .held.land{transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.sorting .pc{transition:none!important}}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1}
 /* tabs */
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
@@ -265,25 +272,97 @@ V.home = function(_, put){
   }).catch(oops(put));
 };
 
+/* ---- drag to reorder: long press on a phone, plain drag with a mouse, Alt + arrow keys on a keyboard ---- */
+function sortable(box, done){
+  var els = [].slice.call(box.children), d = null, skip = false;
+  function lift(){
+    var y = scrollY;
+    d.on = true; d.slots = els.map(function(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top + y, w: r.width, h: r.height }; });
+    d.to = d.from; d.px = d.x; d.py = d.y + y;
+    box.classList.add('sorting'); els[d.from].classList.add('held');
+    if (navigator.vibrate) navigator.vibrate(12);
+    place(); d.raf = requestAnimationFrame(edge);
+  }
+  function place(){
+    var f = d.slots[d.from], dx = d.x - d.px, dy = d.y + scrollY - d.py, cx = f.x + f.w / 2 + dx, cy = f.y + f.h / 2 + dy, best = 1e9, to = d.to;
+    els[d.from].style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.06)';
+    d.slots.forEach(function(s, k){ var q = Math.pow(cx - s.x - s.w / 2, 2) + Math.pow(cy - s.y - s.h / 2, 2); if (q < best) { best = q; to = k; } });
+    if (to === d.to) return;
+    d.to = to;
+    els.forEach(function(e, k){
+      if (k === d.from) return;
+      var n = k > d.from && k <= to ? k - 1 : k < d.from && k >= to ? k + 1 : k;
+      e.style.transform = n === k ? '' : 'translate(' + (d.slots[n].x - d.slots[k].x) + 'px,' + (d.slots[n].y - d.slots[k].y) + 'px)';
+    });
+  }
+  function edge(){
+    if (!d || !d.on) return;
+    var z = 110, v = d.y < z ? d.y - z : d.y > innerHeight - z ? d.y - innerHeight + z : 0;
+    if (v) { scrollBy(0, Math.max(-14, Math.min(14, v / 6))); place(); }
+    d.raf = requestAnimationFrame(edge);
+  }
+  function move(e){
+    if (!d || e.pointerId !== d.id) return;
+    d.x = e.clientX; d.y = e.clientY;
+    if (d.on) { place(); return; }
+    var far = Math.hypot(d.x - d.sx, d.y - d.sy);
+    if (d.mouse) { if (far > 6) lift(); } else if (far > 9) end();
+  }
+  function end(drop){
+    if (!d) return;
+    var o = d; d = null; clearTimeout(o.t); cancelAnimationFrame(o.raf);
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); removeEventListener('hashchange', stop);
+    if (!o.on) return;
+    skip = true; setTimeout(function(){ skip = false; }, 350);
+    var to = drop ? o.to : o.from, h = els[o.from], a = o.slots[o.from], b = o.slots[to];
+    h.classList.add('land'); h.style.transform = 'translate(' + (b.x - a.x) + 'px,' + (b.y - a.y) + 'px)';
+    if (!drop) els.forEach(function(e, k){ if (k !== o.from) e.style.transform = ''; });
+    setTimeout(function(){ box.classList.remove('sorting'); h.classList.remove('held', 'land'); els.forEach(function(e){ e.style.transform = ''; }); if (to !== o.from && box.isConnected) done(o.from, to); }, 170);
+  }
+  function up(e){ if (d && e.pointerId === d.id) end(true); }
+  function stop(e){ if (d && (!e.pointerId || e.pointerId === d.id)) end(false); }
+  box.addEventListener('pointerdown', function(e){
+    if (d || skip || e.button || !e.isPrimary) return;
+    var k = els.findIndex(function(x){ return x.contains(e.target); }); if (k < 0) return;
+    d = { id: e.pointerId, from: k, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, mouse: e.pointerType === 'mouse' };
+    if (!d.mouse) d.t = setTimeout(lift, 280);
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', stop); addEventListener('hashchange', stop);
+  });
+  box.addEventListener('touchmove', function(e){ if (d && d.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  box.addEventListener('contextmenu', function(e){ if (d) e.preventDefault(); });
+  box.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  box.addEventListener('click', function(e){ if (skip || (d && d.on)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  els.forEach(function(e, k){ e.addEventListener('keydown', function(v){
+    var to = k + ({ ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[v.key] || 0);
+    if (!v.altKey || to === k || to < 0 || to >= els.length) return;
+    v.preventDefault(); var h = e.getAttribute('href'); done(k, to); var n = $('#ls [href="' + h + '"]'); if (n) n.focus();
+  }); });
+}
+
 /* ---- products ---- */
 var cats = [], shipNote = '';
 V.products = function(tab, put){
   tab = PS[tab] ? tab : 'on';
   api('products').then(function(d){
-    cats = d.cats; shipNote = d.ship; var sorting = false, items = d.items, q = '';
+    cats = d.cats; shipNote = d.ship; var items = d.items, q = '', saving = Promise.resolve(), turn = 0;
+    function saveOrder(before){
+      var my = ++turn, ids = items.filter(function(i){ return i.state === 'on' || i.state === 'sold'; }).map(function(i){ return i.id; });
+      saving = saving.then(function(){ return my === turn ? api('products/sort', { ids: ids }).then(function(){ if (my === turn) toast('順番を保存しました'); }) : 0; }).catch(function(e){ if (my === turn) { items = before; if ($('#ls')) draw(); } fail(e); });
+    }
     var n = function(s){ return items.filter(function(i){ return i.state === s; }).length; };
     if (!put(head('商品', '<a class="btn k s" href="#product/new">＋ 商品を追加</a>') + '<div class="tabs">' + Object.keys(PS).map(function(k){ return '<button data-t="' + k + '" aria-pressed="' + (k === tab) + '">' + PS[k] + ' <span class="num">' + n(k) + '</span></button>'; }).join('') + '</div><input type="search" id="q" placeholder="商品名でさがす" aria-label="商品名でさがす" style="margin-bottom:12px"><div id="so"></div><div id="ls"></div>')) return;
     function draw(){
       var l = items.filter(function(i){ return i.state === tab && (!q || i.name.toLowerCase().indexOf(q) >= 0); });
-      $('#so').innerHTML = tab === 'on' && n('on') > 1 && !q ? '<div class="row" style="justify-content:flex-end;margin-bottom:14px">' + (sorting ? '<button class="btn s" id="sx">やめる</button><button class="btn k s" id="sv">この順番で保存</button>' : '<button class="btn s" id="ss" style="flex:none">並び替え</button>') + '</div>' : '';
-      if (sorting) $('#ls').innerHTML = l.map(function(i, k){ return '<div class="li"><span class="im"><img src="' + esc(i.thumb) + '" alt=""></span><span class="g">' + esc(i.name) + '</span><button class="btn s" data-u="' + k + '" aria-label="' + esc(i.name) + 'を上へ"' + (k ? '' : ' disabled') + '>↑</button><button class="btn s" data-d="' + k + '" aria-label="' + esc(i.name) + 'を下へ"' + (k < l.length - 1 ? '' : ' disabled') + '>↓</button></div>'; }).join('');
-      else $('#ls').innerHTML = l.length ? '<div class="grid">' + l.map(function(i){ return '<a class="pc" href="#product/' + i.id + '"><span class="im">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" loading="lazy">' : '') + '</span>' + (i.sold ? '<span class="dot"></span>' : '') + esc(i.name) + '<br><span class="p num">' + (i.price ? yen(i.price) : '値段なし') + '</span></a>'; }).join('') + '</div>' : '<div class="none">' + (q ? '見つかりませんでした' : { on:'出品中の商品はありません', sold:'SOLDの商品はありません', archive:'Archiveの商品はありません', draft:'下書きはありません', trash:'ゴミ箱は空です' }[tab]) + '</div>';
-      var move = function(a, b){ var x = l[a], y = l[b], ia = items.indexOf(x), ib = items.indexOf(y); items[ia] = y; items[ib] = x; dirty = true; draw(); };
-      $$('[data-u]').forEach(function(b){ b.onclick = function(){ move(+b.dataset.u, +b.dataset.u - 1); }; });
-      $$('[data-d]').forEach(function(b){ b.onclick = function(){ move(+b.dataset.d, +b.dataset.d + 1); }; });
-      if ($('#ss')) $('#ss').onclick = function(){ sorting = true; draw(); };
-      if ($('#sx')) $('#sx').onclick = function(){ dirty = false; route(); };
-      if ($('#sv')) $('#sv').onclick = function(){ api('products/sort', { ids: l.map(function(i){ return i.id; }) }).then(function(){ dirty = false; sorting = false; toast('順番を保存しました'); draw(); }, fail); };
+      var can = (tab === 'on' || tab === 'sold') && l.length > 1 && !q;
+      $('#so').innerHTML = can ? '<p class="hint">' + (matchMedia('(pointer:coarse)').matches ? '長押ししたままドラッグ' : 'ドラッグ') + 'で並べ替え（ショップと同じ順番）</p>' : '';
+      $('#ls').innerHTML = l.length ? '<div class="grid">' + l.map(function(i){ return '<a class="pc" href="#product/' + i.id + '"><span class="im">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" loading="lazy">' : '') + '</span>' + (i.sold ? '<span class="dot"></span>' : '') + esc(i.name) + '<br><span class="p num">' + (i.price ? yen(i.price) : '値段なし') + '</span></a>'; }).join('') + '</div>' : '<div class="none">' + (q ? '見つかりませんでした' : { on:'出品中の商品はありません', sold:'SOLDの商品はありません', archive:'Archiveの商品はありません', draft:'下書きはありません', trash:'ゴミ箱は空です' }[tab]) + '</div>';
+      if (can) sortable($('#ls .grid'), function(a, b){
+        // only the pieces in this tab change places; the others keep their spot in the shop
+        var before = items.slice(), at = l.map(function(i){ return items.indexOf(i); });
+        l.splice(b, 0, l.splice(a, 1)[0]);
+        at.forEach(function(k, n){ items[k] = l[n]; });
+        draw(); saveOrder(before);
+      });
     }
     $$('[data-t]').forEach(function(b){ b.onclick = function(){ location.hash = 'products/' + b.dataset.t; }; });
     $('#q').oninput = function(){ q = this.value.trim().toLowerCase(); draw(); };
