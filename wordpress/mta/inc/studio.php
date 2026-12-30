@@ -102,6 +102,8 @@ add_action( 'rest_api_init', function () {
 	$route( '/posts/(?P<id>\d+)', 'POST', 'mta_st_post_save' );
 	$route( '/posts/(?P<id>\d+)/delete', 'POST', 'mta_st_post_delete' );
 	$route( '/pages', 'GET', 'mta_st_pages' );
+	$route( '/info', 'GET', 'mta_st_info' );
+	$route( '/info', 'POST', 'mta_st_info_save' );
 	$route( '/pages/(?P<slug>[a-z\-]+)', 'POST', 'mta_st_page_save' );
 	$route( '/settings', 'GET', 'mta_st_settings' );
 	$route( '/settings', 'POST', 'mta_st_settings_save' );
@@ -808,6 +810,9 @@ function mta_st_settings_save( WP_REST_Request $r ) {
 	}
 	if ( isset( $b['usDuty'] ) ) {
 		update_option( 'mta_us_duty', min( 60, max( 0, (float) $b['usDuty'] ) ) );
+	}
+	if ( isset( $b['regions'] ) || isset( $b['usDuty'] ) ) {
+		mta_info_write(); // the legal page lists the shipping prices
 	}
 	if ( isset( $b['gateway'] ) ) {
 		foreach ( WC()->payment_gateways()->payment_gateways() as $g ) {

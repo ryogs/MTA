@@ -240,7 +240,7 @@ function frame(){
 }
 function badge(n){ todo = n; var a = $('nav [data-n=orders]'); var b = $('b', a); if (b) b.remove(); if (n) a.insertAdjacentHTML('beforeend', '<b aria-label="未発送">' + n + '</b>'); }
 var M = function(h){ $('#m').innerHTML = h; };
-var OWNER = { product:'products', order:'orders', customers:'orders', post:'mta', pages:'settings', page:'settings' };
+var OWNER = { info:'settings', product:'products', order:'orders', customers:'orders', post:'mta', pages:'settings', page:'settings' };
 var V = {};
 var last = location.hash;
 function route(){
@@ -577,6 +577,33 @@ V.page = function(slug, put){
   }).catch(oops(put));
 };
 
+/* ---- shop details: makes the legal, returns, privacy and contact pages ---- */
+V.info = function(_, put){
+  api('info').then(function(i){
+    var f = function(k, label, hint, more){ return '<label for="z' + k + '">' + label + '</label><input id="z' + k + '" data-k="' + k + '" type="text" value="' + esc(i[k]) + '" ' + (more || '') + '>' + (hint ? '<p class="hint">' + hint + '</p>' : ''); };
+    if (!put(head('お店の情報', '', 'settings') + '<p>ここに入れた内容から、次の4ページの文章を作って公開します。<br>特定商取引法の表示 / Returns / Privacy Policy / Contact</p><form id="f">' +
+      f('name', '販売事業者の氏名（法人は会社名）', '個人の場合は、本名をフルネームの漢字で。ショップ名やローマ字だけでは、KOMOJUの審査に通りません。', 'autocomplete="off"') +
+      f('rep', '代表者名（法人だけ）', '個人の場合は空欄でかまいません。', 'autocomplete="off"') +
+      '<label for="zad">住所</label><textarea id="zad" data-k="address" rows="3" style="min-height:90px" placeholder="〒000-0000&#10;東京都…番地、建物名、部屋番号">' + esc(i.address) + '</textarea>' +
+      f('phone', '電話番号', '', 'inputmode="tel" autocomplete="off"') + f('hours', '電話の受付時間') +
+      f('email', 'お問い合わせのメールアドレス', '', 'inputmode="email" autocapitalize="none" autocomplete="off"') + f('insta', 'Instagram（なければ空欄）', '', 'autocapitalize="none" placeholder="@なしのユーザー名"') +
+      f('pay', '支払い方法', '実際に使えるものだけを書きます。例：クレジットカード（Visa、Mastercard、JCB、American Express）、PayPal、コンビニ払い') +
+      f('days', '支払いの確認から発送までの日数', '', 'inputmode="numeric"') + f('back', '不良品の連絡を受け付ける日数（到着後）', '', 'inputmode="numeric"') +
+      f('license', '古物商許可番号（ある場合）', '古着を仕入れて売る、または作り直して売る場合は、許可が必要なことがあります。例：東京都公安委員会 第000000000000号') +
+      '<div class="save"><button class="btn k w" id="sv">保存して4ページを公開</button></div></form>')) return;
+    $('#f').addEventListener('input', function(){ dirty = true; });
+    var go = function(force){
+      var b = { force: !!force }; $$('#f [data-k]').forEach(function(e){ b[e.dataset.k] = e.value; }); $('#sv').disabled = true;
+      return api('info', b).then(function(r){
+        dirty = false; if ($('#sv')) $('#sv').disabled = false;
+        if (r.kept.length && !force) return ask({ title: '手で書いたページがあります', text: r.kept.join(' / ') + '\nこのページも、新しい文章に置き換えますか？', ok: '置き換える', red: true }).then(function(v){ if (v) return go(true); toast('保存しました。手で書いたページはそのままです'); location.hash = 'settings'; });
+        toast('4ページを公開しました'); location.hash = 'settings';
+      }, function(x){ if ($('#sv')) $('#sv').disabled = false; fail(x); });
+    };
+    $('#f').onsubmit = function(e){ e.preventDefault(); go(); };
+  }).catch(oops(put));
+};
+
 /* ---- settings ---- */
 V.settings = function(_, put){
   Promise.all([api('settings'), api('pages')]).then(function(a){
@@ -588,7 +615,7 @@ V.settings = function(_, put){
       '<label for="ud">アメリカ向け関税の前払い分（商品代の %）</label><input id="ud" type="text" inputmode="decimal" value="' + esc(s.usDuty) + '"><p class="hint">アメリカ宛ては、送る側が関税を先に払う決まりです。その分を購入画面で「US import duties (prepaid)」として受け取ります。0なら受け取りません。2,500ドルを超える注文には付きません。</p>' +
       '<label for="sn">SHIPPING（全商品の詳細に出る固定の文章）</label><textarea id="sn" rows="3" style="min-height:90px">' + esc(s.shipNote) + '</textarea><label for="ma">注文の通知を受け取るメール</label><input id="ma" type="text" inputmode="email" autocapitalize="none" value="' + esc(s.mail) + '"><button class="btn k w" style="margin-top:16px">保存</button></form>' +
       '<h2>通貨</h2><div style="border-bottom:1px solid var(--line)">' + sw('multi', 'お客さんの通貨で請求する', s.multi, 'OFFなら全員が円で払い、購入画面に自国通貨の目安が出ます（おすすめ）') + '</div><form id="fxf"><label for="fm">為替の上乗せ（%）</label><div class="row" style="flex-wrap:nowrap"><input id="fm" type="text" inputmode="decimal" value="' + esc(s.margin) + '"><button class="btn s" style="flex:none">保存</button></div><p class="hint">お客さんの通貨で請求するときだけ、円以外の値段に足されます。両替手数料の分です。' + (s.fxOk ? 'レートは' + esc(s.fxAge) + '前に更新しました。' : 'いまレートを取得できていません。') + '</p></form>' +
-      '<h2>ページ</h2>' + pages.map(function(p){ return '<a class="li" href="#page/' + p.slug + '"><span class="g">' + esc(p.title) + '</span>' + (p.live && p.text ? '' : '<span class="tag todo">未記入</span>') + '<span aria-hidden="true">→</span></a>'; }).join('') +
+      '<h2>ページ</h2><a class="bar" href="#info" style="margin-bottom:0"><span><b style="font-weight:500">お店の情報からまとめて作る</b><br><span style="font-size:12px;color:var(--sub)">氏名や住所を入れると、法律の表示・返品・プライバシー・Contactの文章ができます</span></span><span>→</span></a>' + pages.map(function(p){ return '<a class="li" href="#page/' + p.slug + '"><span class="g">' + esc(p.title) + '</span>' + (p.live && p.text ? '' : '<span class="tag todo">未記入</span>') + '<span aria-hidden="true">→</span></a>'; }).join('') +
       '<h2>支払い方法</h2><p class="hint" style="margin:0 0 10px">' + km + '</p><div style="border-bottom:1px solid var(--line)">' + s.gateways.map(function(g){ return sw('g:' + esc(g.id), esc(g.name), g.on); }).join('') + '</div>' +
       '<div class="row" style="margin-top:36px">' + (B.admin ? '<a class="btn s" href="' + esc(B.admin) + '">WordPressを開く</a>' : '') + '<button class="btn s" id="lo">ログアウト</button></div>')) return;
     $$('.sw').forEach(function(b){ b.onclick = function(){

@@ -46,6 +46,18 @@ while ( have_posts() ) :
 		?>
 		<p class="mta-note">Shipped from Tokyo by tracked express mail. Orders to the United States include prepaid import duties. In all other countries outside Japan, import duties and taxes are paid by the recipient on delivery.</p>
 		<?php
+		$links = array();
+		foreach ( array( 'returns' => 'Returns / 返品について', 'privacy-policy' => 'Privacy Policy', 'legal' => '特定商取引法に基づく表示' ) as $slug => $label ) {
+			$pg = get_page_by_path( $slug );
+			if ( $pg && 'publish' === $pg->post_status && trim( $pg->post_content ) ) {
+				$links[] = '<a href="' . esc_url( get_permalink( $pg ) ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a>';
+			}
+		}
+		if ( isset( $links[0] ) ) {
+			echo '<p class="mta-note">All pieces are one of one. No returns or cancellations for a change of mind.<br>お客様のご都合による返品・キャンセルはお受けしていません。<br>' . implode( ' · ', $links ) . '</p>'; // phpcs:ignore
+		}
+		?>
+		<?php
 	endif;
 endwhile;
 ?>

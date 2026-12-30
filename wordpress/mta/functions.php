@@ -25,11 +25,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MTA_VERSION', '1.3.6' );
+define( 'MTA_VERSION', '1.3.7' );
 
 require get_template_directory() . '/inc/trim.php';
 require get_template_directory() . '/inc/world.php';
 require get_template_directory() . '/inc/studio.php';
+require get_template_directory() . '/inc/shopinfo.php';
 
 /* ---------- theme setup ---------- */
 
